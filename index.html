@@ -1998,6 +1998,314 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
 .ta-xls{font:inherit;font-size:13px;font-weight:600;border:0;background:#15803d;color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
 .ta-empty{color:#7a869c;text-align:center;padding:20px 0;margin:0}
 @media(max-width:560px){.ta-ctl{width:100%}.ta-ctl input{min-width:0;flex:1 1 100%}.ta-ctl select{flex:1 1 100%}.ta-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ta-kpi{padding:10px}.ta-kpi b{font-size:22px}.ta-kpi b.t{font-size:14px}}
+/* ===== Menu Download Report ===== */
+.rp-top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rp-stat{display:flex;gap:6px;flex-wrap:wrap}
+.rp-chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid #d5dce8;background:#f6f8fb;color:#55627a}
+.rp-chip.ok{border-color:#9fdcb4;background:#e8f7ee;color:#15803d}
+.rp-chip.err{border-color:#f5b4b4;background:#fdecec;color:#b91c1c}
+.xls.rp-main{background:#12306b;color:#fff;border-color:#12306b}
+.rp-nav{display:flex;gap:6px;flex-wrap:wrap}
+.rp-nav button{font-size:12.5px;padding:6px 10px;border-radius:9px}
+.rp-nav em{font-style:normal;font-weight:800;color:#12306b;margin-right:5px}
+.rp-pv{display:flex;flex-direction:column;gap:18px}
+.rp-fit{position:relative;width:100%;overflow:hidden;border:2px solid #9aa7bd;border-radius:10px;background:#fff;box-shadow:0 4px 18px rgba(15,27,61,.08)}
+.rp-in{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.rp-shot{position:fixed;left:-20000px;top:0;width:1280px;height:720px;overflow:hidden;background:#fff;z-index:-1}
+/* --- slide --- */
+.rp-s{width:1280px;height:720px;box-sizing:border-box;background:#fff;color:#0f1b3d;font-family:"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative;text-align:left;line-height:1.3}
+.rp-s *{box-sizing:border-box}
+.rp-s a{text-decoration:none;color:inherit}
+.rp-s h2,.rp-s h3,.rp-s h4,.rp-s p{margin:0}
+.rp-h{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 30px 14px;border-bottom:4px solid #12306b}
+.rp-hl{display:flex;align-items:center;gap:14px;min-width:0}
+.rp-hi{width:52px;height:52px;border-radius:13px;background:#12306b;display:flex;align-items:center;justify-content:center;flex:none}
+.rp-hl em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;color:#d97706}
+.rp-hl h2{font-size:27px;font-weight:800;color:#0f1b3d;letter-spacing:-.01em}
+.rp-hl p{font-size:13.5px;color:#55627a;margin-top:2px}
+.rp-src{display:flex;align-items:center;gap:8px;border:2px solid #9db8ee;background:#eef4ff;border-radius:10px;padding:7px 11px;max-width:420px;flex:none}
+.rp-src span{display:flex;flex-direction:column;min-width:0}
+.rp-src small{font-size:10.5px;color:#55627a;font-weight:600}
+.rp-src b{font-size:13px;color:#1d4ed8}
+.rp-src u{font-size:10.5px;color:#1d4ed8;text-decoration:underline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
+.rp-b{flex:1;padding:16px 30px 10px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.rp-f{display:flex;justify-content:space-between;gap:20px;padding:8px 30px;border-top:2px solid #c3ccda;font-size:11px;color:#55627a;background:#f6f8fb}
+.rp-f span:first-child{max-width:740px}
+.rp-f b{color:#12306b}
+/* kpi */
+.rp-ks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rp-k{display:flex;gap:11px;align-items:flex-start;border:2px solid #c3ccda;border-left:6px solid var(--c);border-radius:11px;padding:11px 13px;background:#fff}
+.rp-ki{width:38px;height:38px;border-radius:10px;background:#f1f4f9;display:flex;align-items:center;justify-content:center;flex:none}
+.rp-k span{display:block;font-size:12.5px;font-weight:700;color:#55627a}
+.rp-k b{display:block;font-size:29px;font-weight:800;color:var(--c);line-height:1.1;margin-top:2px}
+.rp-k small{display:block;font-size:11.5px;color:#55627a;margin-top:2px}
+/* box */
+.rp-bx{border:2px solid #c3ccda;border-radius:12px;padding:12px 14px;background:#fff;min-width:0}
+.rp-bx h3{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:#12306b;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid #e3e8f0}
+.rp-bx h3 small{font-size:11.5px;font-weight:600;color:#55627a;margin-left:4px}
+.rp-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0}
+.rp-g64{grid-template-columns:1.35fr 1fr}
+.rp-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;min-height:0}
+.rp-col2{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rp-cap{font-size:12.5px;color:#55627a;margin:0 0 6px}
+.rp-mut{font-size:13px;color:#55627a}
+/* bars */
+.rp-bl{display:flex;flex-direction:column;gap:7px}
+.rp-br{display:grid;grid-template-columns:205px 1fr 64px 52px;gap:8px;align-items:center;font-size:13px}
+.rp-br .l{font-weight:700;color:#0f1b3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-br .t{height:14px;background:#eef1f6;border-radius:4px;overflow:hidden;display:block}
+.rp-br .t i{display:block;height:100%;border-radius:4px}
+.rp-br b{text-align:right;font-size:14px}
+.rp-br em{font-style:normal;text-align:right;color:#55627a;font-size:12px}
+.rp-stk{display:flex;width:100%;border-radius:7px;overflow:hidden;background:#eef1f6;border:1.5px solid #c3ccda}
+.rp-stk i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12.5px;font-weight:800;height:100%}
+.rp-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:7px;font-size:12.5px;color:#334155}
+.rp-lg span{display:flex;align-items:center;gap:5px}
+.rp-lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.rp-lg b{color:#0f1b3d}
+.rp-na{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;flex:1;padding:30px;color:#55627a;font-size:14px}
+.rp-na b{font-size:19px;color:#0f1b3d}
+/* cover */
+.rp-cv{flex-direction:row}
+.rp-cvl{flex:1.25;background:#12306b;color:#fff;padding:44px 46px;display:flex;flex-direction:column;gap:18px}
+.rp-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:#cfdaf3}
+.rp-cvl h1{font-size:46px;line-height:1.08;margin:6px 0 0;font-weight:800;color:#fff;letter-spacing:-.01em}
+.rp-cvs{font-size:16px;color:#cfdaf3;margin:0}
+.rp-cvd,.rp-cvlink,.rp-cvlive{display:flex;gap:12px;align-items:center;border:2px solid rgba(255,255,255,.35);border-radius:12px;padding:12px 14px}
+.rp-cvd small,.rp-cvlink small{display:block;font-size:12px;color:#cfdaf3}
+.rp-cvd b{font-size:18px;color:#fff}
+.rp-cvlink b{font-size:15px;color:#fff;text-decoration:underline;word-break:break-all}
+.rp-cvlive{background:rgba(126,226,168,.12);border-color:rgba(126,226,168,.6);font-size:14.5px;line-height:1.45}
+.rp-cvlive b{color:#7ee2a8}
+.rp-cvr{flex:1;padding:40px 36px;display:flex;flex-direction:column;gap:9px;background:#f6f8fb;border-left:4px solid #d97706}
+.rp-cvr h3{font-size:15px;font-weight:800;color:#55627a;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.rp-ag{display:flex;align-items:center;gap:12px;border:2px solid #c3ccda;background:#fff;border-radius:11px;padding:10px 14px}
+.rp-ag em{font-style:normal;font-weight:800;color:#d97706;font-size:16px;width:20px}
+.rp-agi{width:36px;height:36px;border-radius:9px;background:#eef2f9;display:flex;align-items:center;justify-content:center}
+.rp-ag b{flex:1;font-size:16px;color:#0f1b3d}
+/* slide 3 */
+.rp-gk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rp-gc{border:2px solid #c3ccda;border-top:6px solid var(--c);border-radius:11px;padding:10px 13px}
+.rp-gc h4{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:#0f1b3d;margin-bottom:8px}
+.rp-gn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rp-gn span{display:block;font-size:12px;color:#55627a;font-weight:600}
+.rp-gn b{font-size:25px;font-weight:800}
+.rp-gp{display:flex;align-items:center;gap:8px;margin-top:8px}
+.rp-gp .t{flex:1;height:12px;background:#eef1f6;border-radius:4px;overflow:hidden;display:block}
+.rp-gp .t i{display:block;height:100%;background:#16a34a}
+.rp-gp b{font-size:18px;color:#15803d}
+.rp-gc small{display:block;font-size:11.5px;color:#55627a;margin-top:5px}
+/* slide 4 */
+.rp-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rp-steps li{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.4}
+.rp-steps svg{flex:none;margin-top:1px}
+.rp-t5{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.rp-t5 li{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid #e3e8f0;padding-bottom:8px}
+.rp-t5 em{font-style:normal;width:28px;height:28px;border-radius:8px;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.rp-t5 .l{flex:1;min-width:0}
+.rp-t5 .l b{display:block;font-size:13.5px;margin-bottom:4px}
+.rp-t5 .t{display:block;height:11px;background:#eef1f6;border-radius:4px;overflow:hidden}
+.rp-t5 .t i{display:block;height:100%;background:var(--c)}
+.rp-t5 .v{text-align:right;width:70px}
+.rp-t5 .v b{display:block;font-size:18px}
+.rp-t5 .v small{font-size:12px;color:#55627a}
+.rp-kpl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rp-kpl div{border:1.5px solid #c3ccda;border-radius:9px;padding:7px 9px}
+.rp-kpl span{display:block;font-size:11.5px;color:#55627a;font-weight:700}
+.rp-kpl b{display:block;font-size:21px}
+.rp-kpl small{font-size:11px;color:#55627a}
+/* slide 5 */
+.rp-wk{display:flex;flex-direction:column}
+.rp-wkk{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;margin-bottom:10px}
+.rp-wkk div{border:1.5px solid #c3ccda;border-radius:8px;padding:6px 8px}
+.rp-wkk span{display:block;font-size:10.5px;color:#55627a;font-weight:700;line-height:1.2}
+.rp-wkk b{font-size:21px;font-weight:800}
+.rp-dl{font-size:19px;font-weight:800;display:block;margin-top:2px}
+.rp-col{display:flex;align-items:flex-end;gap:5px;height:290px;border-bottom:2px solid #9aa7bd;padding-top:4px}
+.rp-cb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;padding-bottom:22px}
+.rp-cb i{width:72%;border-radius:4px 4px 0 0;display:block;opacity:.55}
+.rp-cb.on i{opacity:1}
+.rp-cb em{font-style:normal;font-size:11.5px;font-weight:800;margin-bottom:3px}
+.rp-cb span{position:absolute;bottom:2px;font-size:11px;color:#55627a;white-space:nowrap}
+.rp-cb.on span{color:#0f1b3d;font-weight:800}
+.rp-leg3{display:flex;gap:22px;font-size:12.5px;color:#334155;align-items:center}
+.rp-leg3 span{display:flex;gap:6px;align-items:center}
+.rp-wf{font-size:11px;color:#55627a;margin-top:6px}
+.rp-cvl,.rp-cvr{justify-content:center}
+.rp-bl{gap:10px}
+.rp-hr{display:flex;align-items:center;gap:14px;flex:none}
+.rp-lgo{height:62px;width:auto;display:block}
+.rp-cvlg{height:96px;width:auto;display:block;align-self:flex-start;margin-bottom:6px}
+.rp-g5{flex:1}
+.rp-day{height:300px}
+.rp-day .rp-cb{padding-bottom:38px}
+.rp-day .rp-cb span{font-size:11.5px;text-align:center;line-height:1.35}
+.rp-day .rp-cb span small{font-size:11px;font-weight:800}
+.rp-day .rp-cb em{font-size:13px}
+.rp-avr{display:grid;grid-template-columns:1fr 1fr .9fr;gap:12px;align-items:stretch}
+.rp-av2{border:2px solid #c3ccda;border-left:6px solid var(--c);border-radius:11px;padding:8px 12px}
+.rp-av2 h4{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:800;margin-bottom:4px}
+.rp-av2n{display:flex;align-items:center;gap:10px}
+.rp-av2n span{display:block;font-size:11.5px;color:#55627a;font-weight:700}
+.rp-av2n b{font-size:25px;font-weight:800;color:var(--c)}
+.rp-av2n em{font-style:normal;font-weight:800;color:#94a3b8;font-size:14px}
+.rp-av2n .r{margin-left:auto;text-align:right;border-left:2px solid #e3e8f0;padding-left:10px}
+.rp-av2n .r b{color:#0f1b3d}
+.rp-av2n small{display:block;font-size:10.5px;color:#55627a}
+.rp-arw{display:flex;flex-direction:column;gap:10px}
+.rp-ar{display:grid;grid-template-columns:120px repeat(3,1fr);gap:10px;align-items:stretch}
+.rp-arh{display:flex;flex-direction:column;justify-content:center;gap:3px;border-right:4px solid var(--c);padding-right:8px}
+.rp-arh b{font-size:19px;color:var(--c)}
+.rp-arh small{font-size:11.5px;color:#55627a}
+.rp-ap{border:2px solid #c3ccda;border-radius:10px;padding:7px 11px}
+.rp-apt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #e3e8f0;padding-bottom:4px;margin-bottom:4px}
+.rp-apt b{font-size:13px}
+.rp-apt small{font-size:11px;color:#55627a}
+.rp-apa{display:flex;align-items:baseline;gap:6px}
+.rp-apa strong{font-size:24px;font-weight:800;color:var(--c)}
+.rp-apa span{font-size:12px;color:#334155}
+.rp-apa em{margin-left:auto;font-style:normal;font-weight:800;font-size:15px;color:#0f1b3d}
+.rp-ap u{display:block;height:7px;background:#eef1f6;border-radius:4px;overflow:hidden;margin:3px 0 6px;text-decoration:none}
+.rp-ap u i{display:block;height:100%;background:var(--c)}
+.rp-apv{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.rp-apv b{font-size:15px}
+.rp-apv small{width:100%;padding-left:22px;font-size:11px;color:#55627a}
+.rp-fill{flex:1}
+.rp-all{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;gap:5px 18px}
+.rp-al{display:grid;grid-template-columns:1fr 46px 36px;column-gap:6px;align-items:baseline}
+.rp-al .l{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-al b{font-size:12.5px;text-align:right}
+.rp-al small{font-size:11px;color:#55627a;text-align:right}
+.rp-al u{grid-column:1/-1;display:block;height:5px;background:#eef1f6;border-radius:3px;overflow:hidden;text-decoration:none}
+.rp-al u i{display:block;height:100%;background:var(--c)}
+.rp-hl5{display:flex;gap:9px;align-items:center;border:2.5px solid #d97706;background:#fff4d6;border-radius:10px;padding:7px 11px;font-size:12.5px;line-height:1.4;margin-bottom:6px}
+.rp-hl5 b.hot{color:#b91c1c;font-weight:800}
+.rp-day{height:250px}
+.rp-cb.old{background:#fff8e6;border-top:2px dashed #d97706;border-bottom:0}
+.rp-how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rp-how>div{display:flex;gap:8px;align-items:flex-start;border:1.5px solid #9db8ee;background:#eef4ff;border-radius:10px;padding:6px 9px}
+.rp-how b{display:block;font-size:12.5px;color:#12306b}
+.rp-how small{display:block;font-size:11px;color:#334155;line-height:1.3}
+.rp-m8{padding:7px 12px}
+.rp-m8 h3{padding-bottom:4px;margin-bottom:6px;font-size:14px}
+.rp-m8 .rp-fl{padding:4px 6px;gap:1px}
+.rp-m8 .rp-fli{width:28px;height:28px}
+.rp-s[data-no="8"] .rp-b{gap:8px;padding-top:10px}
+.rp-m8 .rp-fl{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:7px;text-align:left;align-items:center;padding:4px 7px}
+.rp-m8 .rp-fli{grid-row:1/3}
+.rp-m8 .rp-fl b{font-size:12.5px;line-height:1.2}
+.rp-m8 .rp-fl small{font-size:10.5px;line-height:1.2}
+.rp-s[data-no="8"] .rp-g8 .rp-bx{padding:8px 12px}
+.rp-s[data-no="8"] .rp-g8 h3{padding-bottom:5px;margin-bottom:6px}
+.rp-s[data-no="8"] .rp-bob td{padding:3px 8px;line-height:1.2}
+.rp-s[data-no="8"] .rp-exn{margin:5px 0}
+.rp-s[data-no="8"] .rp-tl li{padding:2px 0}
+.rp-g2.rp-g52{grid-template-columns:1.75fr 1fr}
+.rp-g3.rp-g53{grid-template-columns:1.5fr 1fr 1fr}
+.rp-g5 .rp-hl5{margin:8px 0 0}
+.rp-g5 .rp-bx{display:flex;flex-direction:column}
+.rp-wkk.two{grid-template-columns:1fr 1fr}
+.rp-day.rp-day-s{height:212px}
+.rp-pk{border:2px solid #c3ccda;border-radius:10px;padding:6px 9px;margin-top:7px}
+.rp-pk h4{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#0f1b3d;margin-bottom:5px}
+.rp-pk h4 small{margin-left:auto;font-size:11px;color:#55627a;white-space:nowrap}
+.rp-pk>div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rp-pm{border:1.5px solid #e3c9a0;background:#fffaf0;border-radius:8px;padding:4px 6px;display:grid;grid-template-columns:14px 1fr auto;column-gap:4px;align-items:start;align-content:start}
+.rp-pm em{font-style:normal;font-weight:800;font-size:11px;color:#b45309}
+.rp-pm span{grid-column:2/4;font-size:10.5px;font-weight:700;line-height:1.2;height:26px;overflow:hidden}
+.rp-pm b{grid-column:2;font-size:15px;font-weight:800}
+.rp-pm small{grid-column:3;font-size:10.5px;color:#55627a;align-self:end}
+.rp-g5 .rp-pk+*{margin-top:0}
+.rp-day .rp-cb{padding-bottom:50px}
+.rp-day.rp-day-s,.rp-day{height:232px}
+.rp-day .rp-cb span{font-size:11px;line-height:1.3}
+.rp-g5 .rp-wkk small{display:block;font-size:10.5px;color:#55627a;margin-top:1px}
+.rp-g3.rp-g53{grid-template-columns:1.45fr 1fr 1fr;gap:10px}
+.rp-g53 .rp-bx{padding:10px 10px}
+.rp-g53 .rp-day{gap:3px}
+.rp-g53 .rp-cb i{width:80%}
+.rp-g53 .rp-cb span small{font-size:10px}
+.rp-g53 .rp-cb em{font-size:11.5px}
+.rp-s[data-no="5"] .rp-b{gap:9px;padding-top:12px}
+.rp-s[data-no="5"] .rp-pk{margin-top:0}
+.rp-s[data-no="5"] .rp-pm span{height:auto;white-space:nowrap;text-overflow:ellipsis}
+/* slide 6 */
+.rp-agr{border-bottom:1.5px solid #e3e8f0;padding-bottom:10px;margin-bottom:10px}
+.rp-agr:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.rp-agh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rp-agh b{font-size:14.5px}
+.rp-agh strong{font-size:20px;font-weight:800}
+.rp-agh small{font-size:11.5px;color:#55627a;margin-left:auto}
+.rp-dur{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rp-dc{border:2px solid #c3ccda;border-left:6px solid var(--c);border-radius:10px;padding:9px 11px}
+.rp-dc span{display:block;font-size:13px;font-weight:700;color:#334155}
+.rp-dc b{display:block;font-size:27px;font-weight:800;color:var(--c)}
+.rp-dc small{font-size:11.5px;color:#55627a}
+.rp-dc u{display:block;height:8px;background:#eef1f6;border-radius:4px;overflow:hidden;margin-top:6px;text-decoration:none}
+.rp-dc u i{display:block;height:100%;background:var(--c)}
+/* slide 7 */
+.rp-tm{border:2px solid #c3ccda;border-top:6px solid var(--c);border-radius:12px;padding:10px 13px}
+.rp-tm h3{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:800;color:#0f1b3d;margin-bottom:8px}
+.rp-tm h3 span{margin-left:auto;font-size:12.5px;font-weight:600;color:#55627a}
+.rp-tm h3 span b{color:#0f1b3d}
+.rp-t{width:100%;border-collapse:collapse;font-size:13px}
+.rp-t th{background:#eef2f9;color:#12306b;font-weight:800;text-align:left;padding:7px 8px;border:1.5px solid #c3ccda;white-space:normal;font-size:12px}
+.rp-t td{padding:7px 8px;border:1.5px solid #c3ccda;white-space:normal;vertical-align:middle}
+.rp-t .n{text-align:right;white-space:nowrap}
+.rp-s th{text-transform:none;letter-spacing:0}
+.rp-mb{display:inline-block;width:56px;height:8px;background:#eef1f6;border-radius:4px;overflow:hidden;margin-right:6px;vertical-align:middle}
+.rp-mb i{display:block;height:100%}
+.rp-g2c{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px;align-items:center}
+.rp-cmp>b{font-size:15px}
+.rp-cbr{display:grid;grid-template-columns:52px 1fr 60px;gap:6px;align-items:center;margin-top:5px;font-size:12.5px}
+.rp-cbr span{color:#55627a;font-weight:700}
+.rp-cbr i{display:block;height:15px;border-radius:4px}
+.rp-cbr em{font-style:normal;font-weight:800;text-align:right}
+.rp-cmp p{font-size:12.5px;margin-top:6px;color:#334155}
+.rp-cmp strong{font-size:19px}
+.rp-why{display:flex;gap:9px;border:2px solid #f4c98e;background:#fff7ea;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
+.rp-why svg{flex:none}
+/* slide 8 */
+.rp-flow{display:flex;align-items:stretch;gap:6px}
+.rp-fl{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;border:2px solid #c3ccda;border-radius:11px;padding:8px 6px;gap:3px}
+.rp-fli{width:36px;height:36px;border-radius:50%;background:#12306b;display:flex;align-items:center;justify-content:center}
+.rp-fl b{font-size:13.5px}
+.rp-fl small{font-size:11.5px;color:#55627a}
+.rp-fla{display:flex;align-items:center;font-size:26px;font-weight:800;color:#d97706}
+.rp-g8{grid-template-columns:1fr 1fr 1.15fr;flex:1}
+.rp-bob td small{display:block;font-size:10.5px;color:#55627a;font-weight:400}
+.rp-bob td{padding:5px 8px;font-size:12.5px}
+.rp-bob tr.tot td{background:#eef2f9}
+.rp-w{display:inline-block;min-width:34px;text-align:center;font-weight:800;color:#fff;background:#12306b;border-radius:6px;padding:2px 6px}
+.rp-exh b{display:block;font-size:15px}
+.rp-exh span{font-size:11.5px;color:#55627a}
+.rp-exn{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+.rp-exn span{border:1.5px solid #c3ccda;border-radius:8px;padding:4px 6px;font-size:11px;color:#55627a;text-align:center}
+.rp-exn b{display:block;font-size:15px;color:#0f1b3d}
+.rp-tl{list-style:none;margin:0;padding:0}
+.rp-tl li{display:grid;grid-template-columns:40px 22px 1fr;gap:6px;align-items:start;padding:3px 0;border-bottom:1px dashed #d5dce8}
+.rp-tl li:last-child{border-bottom:0}
+.rp-tl em{font-style:normal;font-size:12px;font-weight:800;color:#12306b;padding-top:2px}
+.rp-tl .d{width:22px;height:22px;border-radius:50%;border:2px solid #12306b;display:flex;align-items:center;justify-content:center;background:#fff}
+.rp-tl b{font-size:12.5px;display:block}
+.rp-tl small{font-size:10.5px;color:#55627a;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.rp-rk{display:flex;flex-direction:column;gap:6px}
+.rp-rr{display:grid;grid-template-columns:22px 46px 1fr 54px;gap:8px;align-items:center;border:2px solid #c3ccda;border-radius:10px;padding:5px 8px}
+.rp-rr.t1{border-color:#e0b422;background:#fffbea}
+.rp-rr.t2{border-color:#a8b3c4;background:#f6f8fb}
+.rp-rr.t3{border-color:#d6a06a;background:#fff6ee}
+.rp-rr .no{font-weight:800;font-size:15px;color:#12306b;text-align:center}
+.rp-av{position:relative;width:46px;height:46px;border-radius:12px;background:#dbe4f3;display:flex;align-items:center;justify-content:center;font-weight:800;color:#12306b;font-size:15px}
+.rp-av img{width:46px;height:46px;border-radius:12px;display:block}
+.rp-av em{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:11px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.rp-av em.m1{background:#d4a017}.rp-av em.m2{background:#8a94a6}.rp-av em.m3{background:#b87333}
+.rp-rr .nm{min-width:0}
+.rp-rr .nm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-rr .nm small{display:block;font-size:10.5px;color:#55627a;line-height:1.3}
+.rp-rr .sk{text-align:right}
+.rp-rr .sk b{display:block;font-size:19px;font-weight:800;color:#12306b}
+.rp-rr .sk small{font-size:10px;color:#55627a}
+/* ===== Akhir Download Report ===== */
 .wrap.loading>*:not(header):not(#boot){display:none}
 .boot{background:#fff;border:1.5px solid #d5dce8;border-radius:14px;padding:22px;text-align:center;color:#52607a;font-size:13.5px;line-height:1.7}
 .boot b{color:#0f1b3d;font-size:15px}
@@ -2038,6 +2346,9 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
       </div>
       <div class="mg">
         <div class="mrow"><a class="mi" href="#si" data-v="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 12l2 2 4-4.5M8.5 17.5h7"/></svg><span>Daily Report Internal Sales Starlite FTTH</span></a></div>
+      </div>
+      <div class="mg">
+        <div class="mrow"><a class="mi" href="#rp" data-v="rp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/><path d="M7.5 12.5l3-3 2 2 4-4"/></svg><span>Download Report PPT</span></a></div>
       </div>
       <div class="mg">
         <div class="mrow"><a class="mi" href="#bc" data-v="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M14 8.5a5 5 0 0 1 0 8M17.5 5.5a9.5 9.5 0 0 1 0 14"/></svg><span>Broadcast Notifikasi Form</span></a></div>
@@ -2127,6 +2438,7 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
   <div class="view vcol" id="v-tim" hidden></div>
   <div class="view vcol" id="v-si" hidden></div>
   <div class="view vcol" id="v-bc" hidden></div>
+  <div class="view vcol" id="v-rp" hidden></div>
   <div class="view vcol" id="v-t1" hidden></div>
   <div class="view vcol" id="v-unggah" hidden></div>
   <footer class="appfoot">Dashboard Versi V1.0.0<small class="by">Dashboard by Vendor Management</small></footer>
@@ -2862,9 +3174,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('.mfil'))closeMf()});
 /* ================== MENU, SIDEBAR, ROUTING ================== */
 /* link yang dibagikan (hanya lihat): ?view=t1 menampilkan satu kartu Tier 1 tanpa menu */
 const VIEWONLY=/(^|[?&])view=t1(&|$)/.test(location.search);if(VIEWONLY)document.documentElement.classList.add('vo');
-const VIEWS={isolir:'v-isolir',blast:'v-blast',pencocokan:'v-match',reminder:'v-remind',followup:'v-fu',tolak:'v-tolak',wo:'v-wo',regional:'v-regional',tren:'v-tren',tim:'v-tim',si:'v-si',bc:'v-bc',t1:'v-t1',unggah:'v-unggah'};
+const VIEWS={isolir:'v-isolir',blast:'v-blast',pencocokan:'v-match',reminder:'v-remind',followup:'v-fu',tolak:'v-tolak',wo:'v-wo',regional:'v-regional',tren:'v-tren',tim:'v-tim',si:'v-si',rp:'v-rp',bc:'v-bc',t1:'v-t1',unggah:'v-unggah'};
 const FW={recs:null,at:0,err:'',busy:false,idx:null,idxFor:null};
-const VTITLE={isolir:'Dashboard Isolir (+ RTD)',blast:'Report Broadcast Starlite & IRA',pencocokan:'Status Broadcast FTTH',reminder:'Kirim Reminder ke Mitra',followup:'Hasil Follow Up Mitra',tolak:'Analisis Pelanggan Tidak Bersedia Berlangganan Kembali',wo:'Menunggu Instalasi & WO',regional:'Analisis Per-Regional',tren:'Tren Aktivasi & Registrasi',tim:'Team IKR & Sales',si:'Daily Report Internal Sales Starlite FTTH',t1:'Tren & Analisa Mitra Tier 1 Starlite',bc:'Broadcast Notifikasi',unggah:'Unggah Data Broadcast'};
+const VTITLE={isolir:'Dashboard Isolir (+ RTD)',blast:'Report Broadcast Starlite & IRA',pencocokan:'Status Broadcast FTTH',reminder:'Kirim Reminder ke Mitra',followup:'Hasil Follow Up Mitra',tolak:'Analisis Pelanggan Tidak Bersedia Berlangganan Kembali',wo:'Menunggu Instalasi & WO',regional:'Analisis Per-Regional',tren:'Tren Aktivasi & Registrasi',tim:'Team IKR & Sales',si:'Daily Report Internal Sales Starlite FTTH',t1:'Tren & Analisa Mitra Tier 1 Starlite',bc:'Broadcast Notifikasi',rp:'Download Report PPT',unggah:'Unggah Data Broadcast'};
 let CUR='blast', ISOLIVE=null, BLIVE=null, BERR='';
 const fmtWhen=l=>l?new Date(l).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const pctS=(a,b,d=1)=>(b?a/b*100:0).toFixed(d).replace('.',',')+'%';
@@ -2895,6 +3207,8 @@ function updateHeader(){
     setPills('10 mitra Tier 1 Starlite',TR.rows&&TR.reg?nf(T1LIST.filter(n=>(TR.rows||[]).some(r=>t1k(r.mi)===t1k(n))).length)+' dari 10 mitra ditemukan di data':'Memuat…','Database langsung',!!(TR.rows&&TR.reg));
   }else if(CUR==='si'){
     const SD=SI.data;setPills('Laporan harian sales internal',SD?nf((SD.reports||[]).filter(r=>r.tanggal===(SI.day||todayWib())).length)+' laporan '+fmtD(SI.day||todayWib()):SI.need?'Perlu ADMIN_KEY':SI.err?'Gagal memuat':'Memuat…',SI.demo?'Mode demo (browser ini)':'Web App sales',!!SD&&!SI.demo);
+  }else if(CUR==='rp'){
+    setPills('8 slide Â· PPT & PDF',RP.ready?'Data '+RP.when:'Mengambil dataâ€¦','Data langsung dari dashboard',!!RP.ready);
   }else if(CUR==='regional'){
     setPills('4 regional: Jabar · Jabodebek-Banten · Jateng · Jatim',WO.rows?nf(WO.rows.length)+' pelanggan antrean instalasi':'Memuat…','Database langsung',!!WO.rows);
   }else if(CUR==='followup'||CUR==='tolak'){
@@ -2905,7 +3219,7 @@ function updateHeader(){
     setPills(`${nf(MS.cust)} nomor isolir terjangkau broadcast`,`${nf(FU.length)} mau lanjut, masih isolir`,`Isolir ${ISOLIVE?'langsung':'tersimpan'} · Broadcast ${BLIVE?'langsung':'tersimpan'}`,!!(ISOLIVE&&BLIVE));
   }
 }
-function renderView(){if(CUR==='blast')renderBlast();else if(CUR==='pencocokan')renderMatch();else if(CUR==='reminder')renderRemindView();else if(CUR==='followup')renderFu();else if(CUR==='tolak')renderTolak();else if(CUR==='wo')renderWo();else if(CUR==='regional')renderRegional();else if(CUR==='tren')renderTren();else if(CUR==='tim')renderTim();else if(CUR==='si')renderSi();else if(CUR==='t1')renderT1();else if(CUR==='bc')renderBc();else if(CUR==='unggah')renderUnggah()}
+function renderView(){if(CUR==='blast')renderBlast();else if(CUR==='pencocokan')renderMatch();else if(CUR==='reminder')renderRemindView();else if(CUR==='followup')renderFu();else if(CUR==='tolak')renderTolak();else if(CUR==='wo')renderWo();else if(CUR==='regional')renderRegional();else if(CUR==='tren')renderTren();else if(CUR==='tim')renderTim();else if(CUR==='si')renderSi();else if(CUR==='t1')renderT1();else if(CUR==='bc')renderBc();else if(CUR==='rp')rpRender();else if(CUR==='unggah')renderUnggah()}
 function closeSide(){$('side').classList.remove('open');$('scrim').hidden=true;$('btnMenu').setAttribute('aria-expanded','false')}
 function openSide(){$('side').classList.add('open');$('scrim').hidden=false;$('btnMenu').setAttribute('aria-expanded','true')}
 function show(v){
@@ -2934,12 +3248,12 @@ function show(v){
   });
 })();(function(){
   /* menu bawah di HP: dikelompokkan seperti sidebar, ukuran lebih besar, bisa digeser kanan-kiri */
-  const lab={blast:'Broadcast',isolir:'Isolir',pencocokan:'Status Broadcast',reminder:'Reminder',followup:'Follow Up',tolak:'Analisis',wo:'Instalasi',regional:'Regional',tren:'Tren',bc:'Notifikasi',t1:'Tier 1',tim:'Tim',si:'Daily Report',unggah:'Unggah'};
+  const lab={blast:'Broadcast',isolir:'Isolir',pencocokan:'Status Broadcast',reminder:'Reminder',followup:'Follow Up',tolak:'Analisis',wo:'Instalasi',regional:'Regional',tren:'Tren',bc:'Notifikasi',rp:'Report PPT',t1:'Tier 1',tim:'Tim',si:'Daily Report',unggah:'Unggah'};
   const gname={monitor:'Monitoring',followup:'Follow up'};
   const link=a=>`<a class="ti" href="#${a.dataset.v}" data-v="${a.dataset.v}">${a.querySelector('svg').outerHTML}<span>${lab[a.dataset.v]||''}</span></a>`;
   const groups=[...document.querySelectorAll('.side .menu .mg')].map(g=>{
     const items=[...g.querySelectorAll('.mi')];if(!items.length)return '';
-    const nm=g.dataset.g?gname[g.dataset.g]||'':(items.length===1?({blast:'Broadcast',si:'Sales',bc:'Pesan',unggah:'Data'}[items[0].dataset.v]||''):'');
+    const nm=g.dataset.g?gname[g.dataset.g]||'':(items.length===1?({blast:'Broadcast',si:'Sales',rp:'Laporan',bc:'Pesan',unggah:'Data'}[items[0].dataset.v]||''):'');
     return `<div class="tb-g"><div class="tb-gl">${nm}</div><div class="tb-gi">${items.map(link).join('')}</div></div>`}).join('');
   $('tabbar').innerHTML=`<div class="tb-scroll" id="tbScroll">${groups}</div>`;
   const sc=$('tbScroll'),tb=$('tabbar');
@@ -7481,6 +7795,383 @@ const kan=[['Tanggal','Sales','Mitra','Stasiun','PIC mitra','Jabatan PIC','Data 
   exportSheets(`sales-internal-${C.from}_${C.day}.xlsx`,[{name:'Laporan',aoa:lap,cols:[11,22,22,15,12,26,20,10,9,9,11,9,6,6,8,7,8,7,6,8,18,30]},{name:'Prospek',aoa:pro,cols:[11,7,22,26,20,24,15,30,12,18,18,12]},{name:'Visit',aoa:vis,cols:[11,22,26,20,7,26,24,50,11,11]},{name:'Kantor mitra',aoa:kan,cols:[11,22,26,20,22,18,16,34,9,9,10,10,40,50,40,44,8]},{name:'Issue',aoa:iss,cols:[11,22,26,20,16,9,8,60,10,30]},{name:'Tindak lanjut',aoa:tl,cols:[11,22,26,20,40,40,18,11,10,30]}],lap.length+pro.length-2);
 }
 /* ===== AKHIR MENU SALES INTERNAL ===== */
+/* ================== MENU DOWNLOAD REPORT PPT ==================
+ * 8 slide 16:9 (1280 x 720) dibangun dari data yang sama dengan menu sumbernya, ditampilkan sebagai preview,
+ * lalu diekspor ke PPT (PptxGenJS) atau PDF (jsPDF). Tiap slide difoto dengan html2canvas sehingga hasil
+ * download sama persis dengan preview; link sumber tetap bisa diklik (area link ditambahkan di PPT/PDF). */
+const RP={st:{},err:{},busy:false,at:0,when:'',photos:{},ready:false};
+const RP_SRC=[['iso','Isolir & broadcast'],['akt','Pelanggan aktif'],['fw','Follow up mitra'],['wo','Instalasi & WO'],['dis','Dismantled'],['tm','Tim Sales & IKR'],['si','Daily report sales']];
+const RP_LOGO='data:image/png;base64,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';
+const RPC={navy:'#12306b',ink:'#0f1b3d',mut:'#55627a',line:'#b9c3d3',ok:'#15803d',okL:'#16a34a',warn:'#b45309',warnL:'#d97706',bad:'#b91c1c',badL:'#dc2626',vio:'#7c2d92',blue:'#1d4ed8',teal:'#0f766e',gray:'#64748b'};
+const RPI={
+  bc:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/>',
+  fu:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/>',
+  no:'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
+  iso:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  wo:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 010 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/>',
+  rep:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 12l2 2 4-4.5M8.5 17.5h7"/>',
+  link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  live:'<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/>',
+  pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+  x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/>',
+  chat:'<path d="M4 5h16v11H8l-4 4z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l2-4 4 1 2 3h3M9 8l-3 3"/>',
+  warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  out:'<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+  medal:'<circle cx="12" cy="14" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 11.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/>',
+  scale:'<path d="M12 3v18M5 21h14M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/>',
+  wait:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
+  pay:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+};
+const rpIc=(k,c,s)=>`<svg width="${s||22}" height="${s||22}" style="width:${s||22}px;height:${s||22}px;min-width:${s||22}px;flex:none;display:inline-block" viewBox="0 0 24 24" fill="none" stroke="${c||RPC.navy}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RPI[k]||''}</svg>`;
+const rpBase=()=>location.origin+location.pathname;
+const rpUrl=h=>rpBase()+(h?'#'+h:'');
+const rpP=(a,b)=>b?a/b*100:0;
+const rpPf=(a,b)=>b?pfW(rpP(a,b)):'-';
+const rpDm=d=>d?`${+d.slice(8,10)}/${+d.slice(5,7)}`:'';
+const rpWhen=t=>new Date(t).toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB';
+const rpWait=(fn,ms)=>new Promise(ok=>{if(fn())return ok(true);const t0=Date.now(),iv=setInterval(()=>{const v=fn();if(v||Date.now()-t0>ms){clearInterval(iv);ok(!!v)}},400)});
+
+/* ---------- data dismantled (dismantle.csv): tanggal update status untuk grafik mingguan ---------- */
+const RPDIS={rows:null,at:0};
+const rpWib=s=>{s=s.trim();if(/^\d{4}-\d{2}-\d{2}$/.test(s)||s.length<11)return s.slice(0,10);const t=Date.parse(s.replace(' ','T')+(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?'':'Z'));return isNaN(t)?s.slice(0,10):new Date(t+7*36e5).toISOString().slice(0,10)};
+async function rpLoadDis(){
+  const u=activeUrl();if(!/\/aktif\.csv/.test(u))throw new Error('alamat layanan data belum diatur');
+  const res=await fetch(u.replace('/aktif.csv','/dismantle.csv')+(u.includes('?')?'&':'?')+'_='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const t=parseCsv(await res.text()),h=(t.shift()||[]).map(x=>String(x).trim()),iT=h.indexOf('customer_status'),iU=h.indexOf('customer_updated_at');
+  if(iT<0||iU<0)throw new Error('kolom dismantle.csv tidak lengkap');
+  RPDIS.rows=t.filter(r=>r.length>=5).map(r=>({st:String(r[iT]||'').trim().toLowerCase(),d:rpWib(String(r[iU]||''))}));RPDIS.at=Date.now();
+}
+
+/* ---------- muat semua sumber data (paralel), status tiap sumber tampil di panel ---------- */
+async function rpLoad(force){
+  if(RP.busy)return;RP.busy=true;RP.ready=false;RP.err={};RP_SRC.forEach(([k])=>RP.st[k]='load');rpStat();
+  const step=async(k,fn)=>{try{await fn();RP.st[k]='ok'}catch(e){RP.st[k]='err';RP.err[k]=(e&&e.message)||String(e)}rpStat()};
+  await Promise.all([
+    step('iso',async()=>{if(!await rpWait(()=>!!R&&BREADY,180000))throw new Error(BERR||'data isolir / broadcast belum termuat')}),
+    step('akt',async()=>{await rpWait(()=>!!R,180000);if(force||AKT.state==='idle'||AKT.state==='err')kickActive(force);await rpWait(()=>AKT.state==='ok'||AKT.state==='err',300000);if(AKT.state!=='ok')throw new Error(AKT.err||'pelanggan aktif belum termuat')}),
+    step('fw',async()=>{await fwLoad(force);await rpWait(()=>!FW.busy,180000);if(!FW.recs)throw new Error(FW.err||'laporan follow up belum termuat')}),
+    step('wo',async()=>{await woLoad(force);await rpWait(()=>!WO.busy,240000);if(!WO.rows)throw new Error(WO.err||'data WO belum termuat')}),
+    step('dis',async()=>{if(force||!RPDIS.rows||Date.now()-RPDIS.at>36e5)await rpLoadDis()}),
+    step('tm',async()=>{await tmLoad();await rpWait(()=>!TM.busy,240000);if(!TM.rows)throw new Error(TM.err||'data tim belum termuat')}),
+    step('si',async()=>{await siLoad(force);await rpWait(()=>!SI.busy,180000);if(!SI.data)throw new Error(SI.need?'kunci admin Daily Report belum diisi di browser ini':(SI.err||'data daily report belum termuat'))})
+  ]);
+  /* foto check-in terakhir 5 sales teratas (data URL agar ikut terfoto ke PPT/PDF) */
+  try{if(SI.data)await rpLoadPhotos()}catch(e){}
+  RP.at=Date.now();RP.when=rpWhen(RP.at);RP.busy=false;RP.ready=true;
+  if(CUR==='rp'){rpRender();updateHeader()}
+}
+function rpSquare(url,px){
+  return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const s=Math.min(im.naturalWidth,im.naturalHeight),cv=document.createElement('canvas');cv.width=cv.height=px;const cx=cv.getContext('2d');cx.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/3,s,s,0,0,px,px);ok(cv.toDataURL('image/jpeg',.85))}catch(e){ok('')}};im.onerror=()=>ok('');im.src=url});
+}
+async function rpLoadPhotos(){
+  const C=siCalc(),L=siRank(C).filter(o=>o.lap).slice(0,5),F=siFotoMap(C),ids=[];
+  L.forEach(o=>{const r=F.get(o.h);if(r&&r.checkin&&r.checkin.selfie&&r.checkin.selfie.id&&!RP.photos[r.checkin.selfie.id])ids.push(r.checkin.selfie.id)});
+  if(!ids.length)return;
+  const m=await pdfLoadImgs(ids);
+  for(const id of ids){if(m[id]&&m[id].url)RP.photos[id]=await rpSquare(m[id].url,200)}
+}
+
+/* ---------- potongan tampilan slide ---------- */
+const rpSrcA=(h,l)=>`<a class="rp-src" href="${esc(rpUrl(h))}" data-rpl="${esc(rpUrl(h))}" target="_blank" rel="noopener">${rpIc('link',RPC.blue,16)}<span><small>Sumber menu · klik untuk live report</small><b>${esc(l)}</b><u>${esc(rpUrl(h))}</u></span></a>`;
+function rpShell(no,ic,title,sub,src,body,note){
+  return `<section class="rp-s" data-no="${no}">
+    <div class="rp-h"><div class="rp-hl"><span class="rp-hi">${rpIc(ic,'#ffffff',28)}</span><div><em>${no<10?'0'+no:no}</em><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div></div><div class="rp-hr">${src?rpSrcA(src[0],src[1]):''}${RP_LOGO?`<img class="rp-lgo" src="${RP_LOGO}" alt="Starlite">`:''}</div></div>
+    <div class="rp-b">${body}</div>
+    <div class="rp-f"><span>${note||''}</span><span><b>Dashboard Analisa Homeconnect</b> · data ${esc(RP.when)} · ${no}/8</span></div></section>`;
+}
+const rpK=(l,v,s,c,ic)=>`<div class="rp-k" style="--c:${c||RPC.navy}">${ic?`<span class="rp-ki">${rpIc(ic,c||RPC.navy,22)}</span>`:''}<div><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div></div>`;
+const rpBox=(t,ic,body,cls)=>`<div class="rp-bx${cls?' '+cls:''}"><h3>${ic?rpIc(ic,RPC.navy,18):''}${t}</h3>${body}</div>`;
+function rpBars(items,tot,opt){
+  opt=opt||{};const mx=Math.max(1,...items.map(o=>o[1]));
+  return `<div class="rp-bl">${items.map(([l,n,c,sub])=>`<div class="rp-br"><span class="l">${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</span><span class="t"><i style="width:${Math.max(n?1.5:0,rpP(n,opt.rel?mx:tot)).toFixed(1)}%;background:${c}"></i></span><b>${nf(n)}</b><em>${rpPf(n,tot)}</em></div>`).join('')}</div>`;
+}
+function rpStack(parts,tot,h){
+  return `<div class="rp-stk" style="height:${h||30}px">${parts.filter(p=>p.n>0).map(p=>`<i style="width:${rpP(p.n,tot).toFixed(2)}%;background:${p.c}">${rpP(p.n,tot)>=7?pfW(rpP(p.n,tot)):''}</i>`).join('')}</div>
+  <div class="rp-lg">${parts.map(p=>`<span><i style="background:${p.c}"></i>${esc(p.l)} <b>${nf(p.n)}</b> (${rpPf(p.n,tot)})</span>`).join('')}</div>`;
+}
+const rpErr=(k,what)=>`<div class="rp-na">${rpIc('warn',RPC.warn,40)}<b>Data ${esc(what)} belum tersedia</b><span>${esc(RP.err[k]||'Sumber data gagal dimuat.')} Muat ulang menu ini lalu unduh kembali.</span></div>`;
+function rpDelta(cur,prev,upBad){
+  if(!prev&&!cur)return '<span class="rp-dl" style="color:#64748b">— sama</span>';
+  if(!prev)return `<span class="rp-dl" style="color:${upBad?RPC.bad:RPC.ok}">▲ baru</span>`;
+  const p=(cur-prev)/prev*100,up=p>0,c=p===0?RPC.gray:(up===!!upBad?RPC.bad:RPC.ok);
+  return `<span class="rp-dl" style="color:${c}">${p===0?'— 0%':(up?'▲ ':'▼ ')+pfW(Math.abs(p))}</span>`;
+}
+/* ---------- SLIDE 1: pembukaan ---------- */
+function rpS1(){
+  const ag=[['bc','Broadcast FTTH Starlite','blast'],['fu','Follow up mitra','followup'],['no','Pelanggan tidak bersedia','tolak'],['iso','Suspend & dismantled harian','isolir'],['wo','Instalasi & WO','wo'],['team','Sales & IKR mitra','tim'],['rep','Daily report sales internal','si']];
+  return `<section class="rp-s rp-cv" data-no="1">
+    <div class="rp-cvl">
+      <div class="rp-logo">${rpIc('chart','#ffffff',34)}<span>Homeconnect · FTTH Starlite</span></div>
+      <h1>Laporan Monitoring<br>Homeconnect FTTH</h1>
+      <p class="rp-cvs">Broadcast, follow up mitra, isolir, instalasi, tim mitra, dan daily report sales internal</p>
+      <div class="rp-cvd">${rpIc('cal','#ffd28a',24)}<div><small>Tanggal data diambil</small><b>${esc(RP.when)}</b></div></div>
+      <a class="rp-cvlink" href="${esc(rpBase())}" data-rpl="${esc(rpBase())}" target="_blank" rel="noopener">${rpIc('link','#ffffff',20)}<div><small>Link Dashboard Analisa Homeconnect</small><b>${esc(rpBase())}</b></div></a>
+      <div class="rp-cvlive">${rpIc('live','#7ee2a8',22)}<span>Semua data di laporan ini bisa dilihat secara <b>live report</b> di Dashboard Analisa Homeconnect. Klik link sumber di tiap slide untuk membuka menu aslinya.</span></div>
+    </div>
+    <div class="rp-cvr">${RP_LOGO?`<img class="rp-cvlg" src="${RP_LOGO}" alt="Starlite">`:''}<h3>Isi laporan</h3>${ag.map(([ic,l,h],i)=>`<a class="rp-ag" href="${esc(rpUrl(h))}" data-rpl="${esc(rpUrl(h))}" target="_blank" rel="noopener"><em>${i+2}</em><span class="rp-agi">${rpIc(ic,RPC.navy,22)}</span><b>${l}</b>${rpIc('link',RPC.blue,15)}</a>`).join('')}</div>
+  </section>`;
+}
+/* ---------- SLIDE 2: broadcast FTTH Starlite ---------- */
+function rpS2(){
+  const src=['blast','Report Broadcast Starlite & IRA'],T='Broadcast FTTH Starlite oleh CS',S='Pelanggan ISOLIR & DISMANTLE yang di-broadcast WhatsApp, lalu dicek status pelanggannya sekarang';
+  if(RP.st.iso!=='ok')return rpShell(2,'bc',T,S,src,rpErr('iso','broadcast'));
+  const list=BL.filter(b=>b.pr==='ftth'),m=numMap(list),tot=m.size;
+  if(!tot)return rpShell(2,'bc',T,S,src,'<div class="rp-na"><b>Belum ada data broadcast FTTH Starlite.</b></div>');
+  const days=[...new Set(list.map(dayOfB))].sort(),okA=RP.st.akt==='ok';
+  const cls={aktif:0,iso:0,dis:0},tg={},rs={};
+  m.forEach(o=>{if(okA)cls[clsOf(o)]++;tg[o.g]=(tg[o.g]||0)+1;const s=o.st||'unknown';rs[s]=(rs[s]||0)+1});
+  const tags=OUT.map(o=>[o.label,tg[o.k]||0,o.line]).filter(x=>x[1]>0);
+  const sts=STS.map(([k,l])=>[l,rs[k]||0,{resolved:'#16a34a',assigned:'#2563eb',unassigned:'#d97706',noroom:'#94a3b8',unknown:'#cbd5e1'}[k]]).filter(x=>x[1]>0);
+  const body=`<div class="rp-ks">${rpK('Total nomor di-broadcast',nf(tot),`nomor WhatsApp unik · ${nf(days.length)} hari broadcast`,RPC.navy,'bc')}${okA?rpK('Aktif kembali',nf(cls.aktif),rpPf(cls.aktif,tot)+' dari total broadcast',RPC.ok,'ok')+rpK('Masih isolir',nf(cls.iso),rpPf(cls.iso,tot)+' suspend + ready to dismantle',RPC.warn,'pause')+rpK('Dismantle',nf(cls.dis),rpPf(cls.dis,tot)+' Dismantled',RPC.bad,'x'):rpK('Status pelanggan','-',esc(RP.err.akt||'data pelanggan aktif belum termuat'),RPC.gray,'warn')}</div>
+    ${okA?rpBox('Status pelanggan sekarang dari nomor yang di-broadcast','chart',rpStack([{l:'Aktif kembali',n:cls.aktif,c:RPC.okL},{l:'Masih isolir',n:cls.iso,c:RPC.warnL},{l:'Dismantle',n:cls.dis,c:RPC.badL}],tot,34)):''}
+    <div class="rp-g2">${rpBox('Hasil tag percakapan CS','tag',rpBars(tags,tot))}${rpBox('Status room percakapan','chat',rpBars(sts,tot))}</div>`;
+  return rpShell(2,'bc',T,S+` · periode ${fmtD(days[0])} – ${fmtD(days[days.length-1])}`,src,body,'Satu nomor dihitung satu kali walau di-broadcast berkali-kali. Tag & status room = hasil percakapan terakhir.');
+}
+/* ---------- SLIDE 3: follow up mitra ---------- */
+function rpS3(){
+  const src=['followup','Hasil Follow Up Mitra'],T='Follow up mitra untuk berlangganan kembali',S='Pelanggan isolir & dismantle yang dihubungi mitra melalui form Follow Up Isolir Mitra';
+  if(RP.st.fw!=='ok'||RP.st.iso!=='ok')return rpShell(3,'fu',T,S,src,rpErr(RP.st.fw!=='ok'?'fw':'iso','follow up mitra'));
+  const C=fwCycles(),n=C.length,akt=C.filter(c=>c.now==='aktif').length,cnt=k=>C.filter(c=>c.last.status===k).length;
+  const ts=C.map(c=>c.last.ts).filter(Boolean).sort(),fr=ts.length?taDay(ts[0]):'',to=ts.length?taDay(ts[ts.length-1]):'';
+  const kOf=x=>{const k=x.last.k||'s';return k==='y'?'d':k};
+  const G=[['s','Suspend',RPC.warnL,'pause'],['d','Ready to dismantle (RTD)',RPC.vio,'wait'],['x','Dismantled',RPC.badL,'x']].map(([k,l,c,ic])=>{const a=C.filter(x=>kOf(x)===k);return {k,l,c,ic,n:a.length,ak:a.filter(x=>x.now==='aktif').length}});
+  const mitra=new Set(C.map(c=>c.mitra)).size;
+  const grp=`<div class="rp-gk">${G.map(g=>`<div class="rp-gc" style="--c:${g.c}"><h4>${rpIc(g.ic,g.c,20)}${g.l}</h4><div class="rp-gn"><div><span>Di-follow up</span><b>${nf(g.n)}</b></div><div><span>Aktif kembali</span><b style="color:${RPC.ok}">${nf(g.ak)}</b></div></div><div class="rp-gp"><span class="t"><i style="width:${rpP(g.ak,g.n).toFixed(1)}%"></i></span><b>${rpPf(g.ak,g.n)}</b></div><small>${rpPf(g.n,n)} dari seluruh pelanggan yang di-follow up</small></div>`).join('')}</div>`;
+  const body=`<div class="rp-ks">${rpK('Total pelanggan di-follow up',nf(n),`${nf(mitra)} mitra melapor`,RPC.navy,'fu')}${rpK('Aktif kembali (terverifikasi)',nf(akt),rpPf(akt,n)+' success rate',RPC.ok,'ok')}${rpK('Bersedia lanjut (klaim mitra)',nf(cnt('lanjut')),rpPf(cnt('lanjut'),n)+' dari di-follow up',RPC.blue,'chat')}${rpK('Tidak bersedia',nf(cnt('tidak')),rpPf(cnt('tidak'),n)+' · '+nf(cnt('norespon'))+' tidak merespon',RPC.bad,'no')}</div>
+    ${rpBox('Aktif kembali per kelompok status saat di-follow up','chart',grp)}
+    ${rpBox('Hasil follow up mitra','chat',rpStack([{l:'Bersedia lanjut',n:cnt('lanjut'),c:'#2563eb'},{l:'Tidak bersedia',n:cnt('tidak'),c:RPC.badL},{l:'Tidak merespon',n:cnt('norespon'),c:'#94a3b8'}],n,30))}`;
+  return rpShell(3,'fu',T,S+(fr?` · laporan ${fmtD(fr)} – ${fmtD(to)}`:''),src,body,'Kelompok RTD sudah termasuk Dismantling. Aktif kembali terverifikasi data pelanggan: suspend/RTD = periode isolir berganti atau kode aktif; dismantled = identitas baru aktif sesudah tanggal laporan.');
+}
+/* ---------- SLIDE 4: pelanggan tidak bersedia ---------- */
+function rpS4(){
+  const src=['tolak','Analisis Pelanggan Tidak Bersedia'],T='Alasan pelanggan tidak berlangganan kembali',S='Alasan pelanggan menolak aktif kembali, dari laporan follow up mitra';
+  if(RP.st.fw!=='ok'||RP.st.iso!=='ok')return rpShell(4,'no',T,S,src,rpErr(RP.st.fw!=='ok'?'fw':'iso','follow up mitra'));
+  const C=fwCycles(),n=C.length,Tl=C.filter(c=>c.last.status==='tidak').map(c=>({c,cl:taCls({alasan:c.last.alasan||'',remark:c.last.remark||'',ak:c.last.ak||''})})),nT=Tl.length;
+  const nL=C.filter(c=>c.last.status==='lanjut').length,nN=C.filter(c=>c.last.status==='norespon').length;
+  const by={};Tl.forEach(x=>{by[x.cl.k]=(by[x.cl.k]||0)+1});
+  const tanpa=by.tanpa||0,lain=by.lain||0,named=nT-tanpa;
+  const cats=TA_CAT.filter(c=>c[0]!=='tanpa'&&c[0]!=='lain'&&by[c[0]]).map(c=>({k:c[0],l:c[1],c:c[2],n:by[c[0]]})).sort((a,b)=>b.n-a.n);
+  const top=cats.slice(0,5),rest=named-top.reduce((s,o)=>s+o.n,0);
+  const ts=Tl.map(x=>x.c.last.ts).filter(Boolean).sort(),fr=ts.length?taDay(ts[0]):'',to=ts.length?taDay(ts[ts.length-1]):'';
+  const mx=Math.max(1,...top.map(o=>o.n));
+  const topH=top.length?`<ol class="rp-t5">${top.map((o,i)=>`<li style="--c:${o.c}"><em>${i+1}</em><span class="l"><b>${esc(o.l)}</b><span class="t"><i style="width:${rpP(o.n,mx).toFixed(1)}%"></i></span></span><span class="v"><b>${nf(o.n)}</b><small>${rpPf(o.n,named)}</small></span></li>`).join('')}</ol>`:'<p class="rp-mut">Belum ada alasan yang disebutkan.</p>';
+  const method=`<ul class="rp-steps">
+    <li>${rpIc('fu',RPC.navy,18)}<span>Sumber: laporan mitra di <b>form Follow Up Isolir Mitra</b> dengan status <b>"Tidak bersedia lanjut"</b> (alasan wajib diisi).</span></li>
+
+    <li>${rpIc('cal',RPC.navy,18)}<span>Rentang waktu: <b>${fr?fmtD(fr)+' – '+fmtD(to):'-'}</b> (seluruh laporan).</span></li></ul>`;
+  const lc=TA_CK.lain,all=cats.concat(lain?[{k:'lain',l:'Lainnya',c:lc[2],n:lain}]:[]),mxA=Math.max(1,...all.map(o=>o.n)),half=Math.ceil(all.length/2);
+  const allH=all.length?`<div class="rp-all" style="grid-template-rows:repeat(${half},auto)">${all.map(o=>`<div class="rp-al" style="--c:${o.c}"><span class="l" title="${esc(o.l)}">${esc(o.l.replace(/\s*\(.*\)\s*$/,''))}</span><b>${rpPf(o.n,named)}</b><small>${nf(o.n)}</small><u><i style="width:${rpP(o.n,mxA).toFixed(1)}%"></i></u></div>`).join('')}</div>`:'<p class="rp-mut">Belum ada alasan yang disebutkan.</p>';
+  const body=`<div class="rp-g2 rp-g64">
+    <div class="rp-col2">${rpBox('Metode pengambilan data','rep',method)}
+      ${rpBox(`Seluruh kelompok alasan <small>persentase dari ${nf(named)} pelanggan yang menyebut alasan</small>`,'chart',allH,'rp-fill')}</div>
+    ${rpBox(`5 kelompok alasan terbesar <small>dari ${nf(named)} pelanggan yang menyebut alasan</small>`,'no',topH+`<div class="rp-kpl"><div><span>Tidak bersedia</span><b style="color:${RPC.bad}">${nf(nT)}</b><small>${rpPf(nT,n)} dari di-follow up</small></div><div><span>Menyebut alasan</span><b>${nf(named)}</b><small>${rpPf(named,nT)} dari tidak bersedia</small></div><div><span>Tidak menyebut alasan</span><b style="color:${RPC.gray}">${nf(tanpa)}</b><small>tidak ikut dihitung</small></div></div>`)}
+  </div>`;
+  return rpShell(4,'no',T,S,src,body,'Semua persentase alasan dibanding pelanggan tidak bersedia yang menyebut alasan (tanpa "Tidak menyebutkan alasan").');
+}
+
+/* ---------- SLIDE 6: instalasi & WO ---------- */
+function rpS6(){
+  const src=['wo','Instalasi & WO'],T='Instalasi & WO',S='Pelanggan yang sudah registrasi dan menunggu pemasangan, serta kecepatan registrasi sampai aktif';
+  if(RP.st.wo!=='ok')return rpShell(6,'wo',T,S,src,rpErr('wo','instalasi & WO'));
+  const A=WO.rows.filter(o=>o.s==='wfi'),P=WO.rows.filter(o=>o.s==='wfp'),nw=A.filter(o=>o.wo===''),op=A.filter(o=>o.wo!=='');
+  const ag=(rows,b1,b2)=>{const g=[0,0,0];rows.forEach(o=>{const a=o.age;if(a==null)return;g[a<=b1?0:a<=b2?1:2]++});return g};
+  const AG=[['Belum ada WO','home',nw,7,30,'hari sejak registrasi','#64748b'],['WO open','wo',op,7,30,'hari sejak WO dibuat','#2563eb'],['Waiting first payment','pay',P,3,7,'hari sejak aktivasi','#d97706']];
+  const agCols=['#16a34a','#d97706','#dc2626'];
+  const agH=AG.map(([l,ic,rows,b1,b2,sub,c])=>{const g=ag(rows,b1,b2),t=rows.length,lb=[`0–${b1} hari`,`${b1+1}–${b2} hari`,`> ${b2} hari`];
+    return `<div class="rp-agr"><div class="rp-agh">${rpIc(ic,c,20)}<b>${l}</b><strong style="color:${c}">${nf(t)}</strong><small>${sub}</small></div>${rpStack(g.map((n,i)=>({l:lb[i],n,c:agCols[i]})),t,26)}</div>`}).join('');
+  let dur='';
+  if(WO.dur){const months=[...new Set(WO.dur.map(o=>o.m))].sort(),ms=new Set(months.slice(-3)),Tt=woDurAgg(WO.dur.filter(o=>ms.has(o.m))),rd=Tt.rd,nr=Tt.nr;
+    const D=[['≤ 1 hari',rd[0]+rd[1],'#16a34a'],['2–3 hari',rd[2],'#65a30d'],['4–7 hari',rd[3],'#d97706'],['> 7 hari',rd[4]+rd[5]+rd[6],'#dc2626']];
+    const per=months.length?woMon(months.slice(-3)[0])+' – '+woMon(months[months.length-1]):'';
+    dur=rpBox(`Durasi registrasi → aktif <small>${per} · ${nf(nr)} pelanggan aktif</small>`,'clock',`<div class="rp-dur">${D.map(([l,n,c])=>`<div class="rp-dc" style="--c:${c}"><span>${l}</span><b>${rpPf(n,nr)}</b><small>${nf(n)} pelanggan</small><u><i style="width:${rpP(n,nr).toFixed(1)}%"></i></u></div>`).join('')}</div><p class="rp-cap" style="margin-top:8px">Rata-rata <b>${nr?f1(Tt.sr/nr):'-'} hari</b> dari registrasi sampai aktif.</p>`);
+  }else dur=rpBox('Durasi registrasi → aktif','clock',`<p class="rp-mut">Data durasi belum tersedia${WO.durErr?' ('+esc(WO.durErr)+')':''}.</p>`);
+  const body=`<div class="rp-ks">${rpK('Total menunggu instalasi',nf(A.length),'sudah registrasi, WO belum cancel',RPC.navy,'wait')}${rpK('Belum ada WO',nf(nw.length),rpPf(nw.length,A.length)+' dari menunggu instalasi','#475569','home')}${rpK('WO open',nf(op.length),'pending · assigned · on progress · resched.',RPC.blue,'wo')}${rpK('Waiting first payment',nf(P.length),'sudah terpasang, belum bayar pertama',RPC.warn,'pay')}</div>
+    <div class="rp-g2 rp-g64">${rpBox('Aging per status (3 kelompok umur)','chart',agH)}${dur}</div>`;
+  return rpShell(6,'wo',T,S,src,body,'Aging Belum ada WO & WO open: 0–7 / 8–30 / >30 hari; Waiting first payment: 0–3 / 4–7 / >7 hari (sama dengan batas di menu Instalasi & WO).');
+}
+/* 14 hari terakhir (7 hari tampil + 7 hari pembanding) */
+const RP_HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+function rpDays(dates,N){
+  const end=todayWib(),D=[];for(let i=N*2-1;i>=0;i--)D.push({d:trAdd(end,-i),n:0});
+  const m=new Map(D.map(x=>[x.d,x]));dates.forEach(d=>{const o=m.get(d);if(o)o.n++});return D;
+}
+function rpDayChart(t,ic,c,D,tot,totL,foot,hl,noCmp,totS){
+  const N=D.length/2,L=D.slice(-N),P=D.slice(0,N),sl=L.reduce((s,x)=>s+x.n,0),sp=P.reduce((s,x)=>s+x.n,0),mx=Math.max(1,...L.map(x=>x.n));
+  const dd=(cur,prev)=>{if(!prev)return cur?`<small style="color:${RPC.bad}">▲ baru</small>`:'<small style="color:#64748b">—</small>';const p=(cur-prev)/prev*100;return p===0?'<small style="color:#64748b">— 0%</small>':`<small style="color:${p>0?RPC.bad:RPC.ok}">${p>0?'▲':'▼'}${nf(Math.round(Math.abs(p)))}%</small>`};
+  return `<div class="rp-bx rp-wk"><h3>${rpIc(ic,c,18)}${t}</h3>
+    <div class="rp-wkk${noCmp?' two':''}"><div><span>Total ${N} hari terakhir</span><b style="color:${c}">${nf(sl)}</b></div>${noCmp?'':`<div><span>vs ${N} hari sebelumnya (${nf(sp)})</span>${rpDelta(sl,sp,true)}</div>`}<div><span>${totL}</span><b>${nf(tot)}</b>${totS?`<small>${totS}</small>`:''}</div></div>
+    <div class="rp-col rp-day${noCmp?' rp-day-s':''}">${L.map((x,i)=>{const pv=D[D.length-N+i-1];const dw=new Date(x.d+'T00:00:00Z').getUTCDay();return `<div class="rp-cb${i===N-1?' on':''}${hl&&i<N-2?' old':''}"><em>${nf(x.n)}</em><i style="height:${Math.round(Math.max(x.n?3:0,x.n/mx*(noCmp?132:160)))}px;background:${c}"></i><span><b${dw===0||dw===6?' style="color:#b45309"':''}>${RP_HARI[dw]}</b><br>${rpDm(x.d)}<br>${dd(x.n,pv?pv.n:0)}</span></div>`}).join('')}</div>${foot?`<p class="rp-wf">${foot}</p>`:''}${hl||''}</div>`;
+}
+/* ---------- SLIDE 5: suspend & dismantled per hari ---------- */
+function rpS5(){
+  const src=['isolir','Dashboard Isolir (+ RTD)'],T='Suspend & dismantled per hari',S='Pelanggan baru per hari: suspend 10 hari terakhir, dismantled 7 hari terakhir · persentase di bawah tanggal = dibanding hari sebelumnya';
+  if(RP.st.iso!=='ok')return rpShell(5,'iso',T,S,src,rpErr('iso','isolir'));
+  const all=(RFULL||[]).concat(EXFULL||[]),dOf=r=>String(r.d||'').slice(0,10);
+  const sus=all.filter(r=>r.k!=='d'),rtd=all.filter(r=>r.k==='d');
+  const Ds=rpDays(sus.map(dOf),10),Dr=rtd.length?rpDays(rtd.map(dOf),7):null;
+  const dm=RPDIS.rows?RPDIS.rows.filter(r=>r.st==='dismantled'):null,Dd=dm?rpDays(dm.map(r=>r.d),7):null;
+  const LS=Ds.slice(-10),hl=`<div class="rp-hl5">${rpIc('warn','#b45309',24)}<span><b>Perhatian:</b> 3 hari ke belakang dan sebelumnya (<b>${rpDm(LS[0].d)} – ${rpDm(LS[7].d)}</b>, area bergaris putus-putus) <b>umumnya terlihat lebih sedikit</b> daripada 2 hari terakhir (<b>${rpDm(LS[8].d)} – ${rpDm(LS[9].d)}</b>) karena pelanggan <b class="hot">BERHASIL AKTIF KEMBALI</b>.</span></div>`;
+  /* hari dengan suspend tertinggi pada 10 hari yang tampil, beserta 5 mitra penyumbang terbesar */
+  const pk=LS.reduce((a,x)=>x.n>a.n?x:a,LS[0]),pm=new Map();sus.forEach(r=>{if(dOf(r)!==pk.d)return;const k=MI[r.m]||'(Tanpa mitra)';pm.set(k,(pm.get(k)||0)+1)});
+  const pt=[...pm].sort((a,b)=>b[1]-a[1]).slice(0,5),p5=pt.reduce((t,x)=>t+x[1],0);
+  const pkH=pk.n?`<div class="rp-pk"><h4>${rpIc('team','#b45309',17)}<span>5 mitra penyumbang suspend terbesar di hari tertinggi: <b>${RP_HARI[new Date(pk.d+'T00:00:00Z').getUTCDay()]} ${rpDm(pk.d)}</b> (${nf(pk.n)} suspend)</span><small>5 mitra = ${rpPf(p5,pk.n)} · total ${nf(pm.size)} mitra</small></h4><div>${pt.map(([m,v],i)=>`<div class="rp-pm"><em>${i+1}</em><span title="${esc(m)}">${esc(m)}</span><b>${nf(v)}</b><small>${rpPf(v,pk.n)}</small></div>`).join('')}</div></div>`:'';
+  const charts=[rpDayChart('Suspend','pause',RPC.warnL,Ds,sus.length+rtd.length,'Total suspend + RTD saat ini','Tanggal = tanggal isolir (created at), sama dengan Dashboard Isolir',hl,true,'Suspend '+nf(sus.length)+' · RTD '+nf(rtd.length))]
+    .concat(Dr?[rpDayChart('Ready to dismantle','wait',RPC.vio,Dr,rtd.length,'Total RTD saat ini','Tanggal = tanggal isolir, sama dengan Dashboard Isolir')]:[])
+    .concat([Dd?rpDayChart('Dismantled','x',RPC.badL,Dd,dm.length,'Total dismantled','Tanggal = tanggal status berubah menjadi dismantled (WIB)'):`<div class="rp-bx">${rpErr('dis','dismantled')}</div>`]);
+  const body=`<div class="${charts.length===3?'rp-g3 rp-g53':'rp-g2 rp-g52'} rp-g5">${charts.join('')}</div>
+    ${pkH}`;
+  return rpShell(5,'iso',T,S,src,body,'▲ merah = naik, ▼ hijau = turun; batang paling kanan = hari ini. Dihitung dari pelanggan yang saat ini masih suspend / RTD menurut tanggal isolirnya.'+(Dr?'':' Ready to dismantle tidak ditampilkan karena tidak ada pelanggan RTD di data saat ini.'));
+}
+/* ---------- SLIDE 7: sales & IKR mitra ---------- */
+function rpS7(){
+  const src=['tim','Team IKR & Sales'],T='Sales & IKR mitra',S='Total akun vs orang, lalu berapa orang yang aktif bekerja dan hasil kerjanya';
+  if(RP.st.tm!=='ok')return rpShell(7,'team',T,S,src,rpErr('tm','tim'));
+  const mg=TM.mg;TM.mg='';let out='';
+  try{
+    const end=tmEnd(),use=tmUseM(),yest=trAdd(end,-1);
+    const P=[[1,'1 bulan terakhir',`${rpDm(trAdd(end,-29))} – ${rpDm(end)}`],[2,'1 minggu terakhir',`${rpDm(trAdd(end,-6))} – ${rpDm(end)}`],[3,'Kemarin',fmtD(yest)]];
+    const get=role=>{const o=[...tmCount(tmF(role),()=>'a',r=>r.p).values()][0],m=use?tmM(role,'*','*'):null;return {o,tot:m?m.orang:(o?o.tot.size:0),ak:m?m.akun:(o?o.ak.size:0)}};
+    const S_=get('S'),I_=get('I');
+    /* 1. akun vs orang (bagian awal slide) */
+    const cmp=(role,x)=>{const c=TMR[role].c,n=TMR[role].n;return `<div class="rp-av2" style="--c:${c}"><h4>${rpIc(role==='S'?'user':'wo',c,20)}${n} mitra</h4>
+      <div class="rp-av2n"><div><span>Total akun</span><b>${nf(x.ak)}</b></div><em>vs</em><div><span>Total orang</span><b>${nf(x.tot)}</b></div><div class="r"><span>Akun per orang</span><b>${x.tot?f1(x.ak/x.tot):'-'}</b><small>${nf(Math.max(0,x.ak-x.tot))} akun lebih banyak dari orang</small></div></div></div>`};
+    const top=`<div class="rp-avr">${cmp('S',S_)}${cmp('I',I_)}<div class="rp-why">${rpIc('warn',RPC.warn,22)}<span><b>Akun lebih banyak dari orang</b> → satu orang memiliki beberapa akun (mis. akun di beberapa mitra). Orang dihitung dari nama unik.</span></div></div>`;
+    /* 2. orang aktif & achievement per periode */
+    const row=(role,x)=>{const c=TMR[role].c,n=TMR[role].n,v=TMR[role].v.toLowerCase();
+      return `<div class="rp-ar" style="--c:${c}"><div class="rp-arh">${rpIc(role==='S'?'user':'wo',c,22)}<b>${n}</b><small>dari ${nf(x.tot)} orang</small></div>
+        ${P.map(([i,l,d])=>{const a=x.o?x.o.w[i].size:0,val=x.o?x.o.v[i]:0;return `<div class="rp-ap"><div class="rp-apt"><b>${l}</b><small>${d}</small></div>
+          <div class="rp-apa"><strong>${nf(a)}</strong><span>orang aktif</span><em>${rpPf(a,x.tot)}</em></div><u><i style="width:${Math.min(100,rpP(a,x.tot)).toFixed(1)}%"></i></u>
+          <div class="rp-apv">${rpIc('trend',c,16)}<span>Achievement <b>${nf(val)}</b> ${v}</span><small>${a?f1(val/a):'-'} per orang aktif</small></div></div>`}).join('')}</div>`};
+    const body=`${rpBox('Total akun vs total orang','id',top)}
+      ${rpBox('Orang aktif & achievement per periode','team',`<div class="rp-arw">${row('S',S_)}${row('I',I_)}</div>`)}`;
+    out=rpShell(7,'team',T,S+` · data s.d. ${fmtD(end)}`,src,body,`Orang aktif = sales dengan minimal 1 registrasi / IKR dengan minimal 1 aktivasi pada periode. Persen = orang aktif ÷ total orang. Achievement = jumlah registrasi (sales) / aktivasi (IKR). ${use?'Total akun & orang dari master akun.':'Total dari data pelanggan.'}`);
+  }finally{TM.mg=mg}
+  return out;
+}
+
+/* ---------- SLIDE 8: daily report sales internal ---------- */
+function rpS8(){
+  const src=['si','Daily Report Internal Sales Starlite FTTH'],T='Daily report sales internal',S='Cara petugas sales internal melapor, pembobotan peringkat, dan contoh hasilnya';
+  if(RP.st.si!=='ok')return rpShell(8,'rep',T,S,src,rpErr('si','daily report'));
+  const C=siCalc(),L=siRank(C).filter(o=>o.lap),F=siFotoMap(C);
+  const how=[['rep','Aplikasi Daily Report Sales','Tiap sales melapor dari HP lewat form web; pilih nama & jabatan, tersimpan di HP'],['cam','Foto kamera aplikasi','Selfie & foto tempat kerja diberi cap waktu dan lokasi GPS'],['clock','Waktu otomatis','Jam check-in, tiap visit, dan check-out tercatat otomatis'],['live','Langsung ke dashboard','Data masuk Google Spreadsheet, foto ke Google Drive, lalu tampil di Dashboard']];
+  const howH=`<div class="rp-how">${how.map(([ic,l,s])=>`<div>${rpIc(ic,RPC.blue,22)}<span><b>${l}</b><small>${s}</small></span></div>`).join('')}</div>`;
+  const flow=[['pin','Check-in','selfie + foto tempat kerja + GPS'],['rep','Rencana','kegiatan & target hari ini'],['walk','Visit','join visit, lingkungan, ODP, penawaran'],['warn','Issue & evaluasi','kendala, solusi, issue mitra'],['out','Check-out','laporan lengkap']];
+  const flowH=`<div class="rp-flow">${flow.map(([ic,l,s],i)=>`<div class="rp-fl"><span class="rp-fli">${rpIc(ic,'#ffffff',20)}</span><b>${i+1}. ${l}</b><small>${s}</small></div>`).join('<span class="rp-fla">›</span>')}</div>`;
+  const bob=`<table class="rp-t rp-bob"><tbody>${SI_BOBOT.map(b=>`<tr><td><b>${esc(b.l)}</b><small>${esc(b.d)}</small></td><td class="n"><span class="rp-w">${b.w}</span></td></tr>`).join('')}<tr class="tot"><td><b>Total skor</b><small>skor = nilai sales ÷ nilai tertinggi × bobot</small></td><td class="n"><span class="rp-w">100</span></td></tr></tbody></table>`;
+  /* contoh report: laporan lengkap terbaru dari sales peringkat 1 (cadangan: laporan lengkap terbaru) */
+  const top=L[0],lk=C.per.filter(r=>r.status==='lengkap').sort((a,b)=>String(b.tanggal+b.checkin_at).localeCompare(String(a.tanggal+a.checkin_at)));
+  const ex=(top&&lk.find(r=>siHp(r.hp)===top.h))||lk[0]||C.per[0];
+  let exH='<p class="rp-mut">Belum ada laporan pada periode ini.</p>';
+  if(ex){const v=(ex.visit||[]).slice().sort((a,b)=>String(a.jam).localeCompare(String(b.jam))),cnt=siCounts(ex);
+    const tl=[[siJam(ex.checkin_at),'Check-in',SI_LOK[(ex.checkin||{}).lokasi]||'lokasi tercatat','pin']].concat(v.slice(0,2).map(x=>[siJam(x.jam),SI_VT[x.jenis]||x.jenis,x.nama||x.odp||x.hasil||'','walk'])).concat(v.length>2?[['','+'+(v.length-2)+' kegiatan lain','','walk']]:[]).concat([[siJam(ex.checkout_at),'Check-out',siRepSt(ex.status,ex.tanggal).l,'out']]);
+    exH=`<div class="rp-exh"><b>${esc(ex.nama)}</b><span>${esc(ex.jabatan||'')} · ${esc(ex.mitra||'')} · ${esc(ex.stasiun||'')} · ${fmtD(ex.tanggal)}</span></div>
+      <div class="rp-exn"><span><b>${nf(cnt.v)}</b> visit</span><span><b>${nf(cnt.p)}</b> prospek</span><span><b>${nf(cnt.i)}</b> issue</span><span><b>${siJamTxt(siDur(ex))}</b> kerja</span></div>
+      <ol class="rp-tl">${tl.map(([j,l,s,ic])=>`<li><em>${esc(j||'')}</em><span class="d">${rpIc(ic,RPC.navy,14)}</span><div><b>${esc(l)}</b>${s?`<small>${esc(String(s).slice(0,60))}</small>`:''}</div></li>`).join('')}</ol>`}
+  const av=o=>{const r=F.get(o.h),id=r&&r.checkin&&r.checkin.selfie&&r.checkin.selfie.id,u=id&&RP.photos[id];return `<span class="rp-av">${u?`<img src="${u}" alt="">`:`<span>${esc(siIni(o.n))}</span>`}${o.rank<=3?`<em class="m${o.rank}">${o.rank}</em>`:''}</span>`};
+  const rk=L.slice(0,4).map((o,i)=>Object.assign({},o,{rank:i+1}));
+  const rkH=rk.length?`<div class="rp-rk">${rk.map(o=>`<div class="rp-rr${o.rank<=3?' t'+o.rank:''}"><span class="no">${o.rank}</span>${av(o)}<div class="nm"><b>${esc(o.n)}</b><small>${esc(o.j||'-')} · ${nf(o.lkp)}/${nf(o.lap)} lengkap · ${nf(o.visit)} visit · ${nf(o.pros)} prospek</small></div><div class="sk"><b>${siSkor(o.poin)}</b><small>dari 100</small></div></div>`).join('')}</div>`:'<p class="rp-mut">Belum ada peringkat.</p>';
+  const body=`${rpBox('Metode pengambilan data lewat aplikasi Daily Report Sales','rep',howH,'rp-m8')}
+    ${rpBox('Timeline aktivitas harian','clock',flowH,'rp-m8')}
+    <div class="rp-g3 rp-g8">${rpBox('Pembobotan peringkat','scale',bob)}${rpBox('Contoh hasil report','rep',exH)}${rpBox(`Contoh peringkat sales <small>${fmtD(C.from)} – ${fmtD(C.day)}</small>`,'medal',rkH)}</div>`;
+  return rpShell(8,'rep',T,S,src,body,'Laporan diisi lewat form Daily Report Sales Internal. Jam kerja dihitung bila sudah check-out (maks. 12 jam per laporan).');
+}
+const RP_SLIDES=[rpS1,rpS2,rpS3,rpS4,rpS5,rpS6,rpS7,rpS8];
+const RP_NAMES=['Pembukaan','Broadcast FTTH','Follow up mitra','Tidak bersedia','Suspend & dismantled','Instalasi & WO','Sales & IKR mitra','Daily report sales'];
+
+/* ---------- halaman menu ---------- */
+function rpStat(){
+  const el=$('rpStat');if(!el)return;
+  el.innerHTML=RP_SRC.map(([k,l])=>{const s=RP.st[k]||'load';return `<span class="rp-chip ${s}" title="${esc(RP.err[k]||'')}">${s==='ok'?'✓':s==='err'?'!':'…'} ${esc(l)}</span>`}).join('');
+  const b=RP.busy;['rpPpt','rpPdf'].forEach(id=>{const x=$(id);if(x)x.disabled=b||!RP.ready});const r=$('rpRe');if(r)r.disabled=b;
+}
+function rpRender(){
+  const el=$('v-rp');if(!el)return;
+  if(!el.dataset.init){
+    el.dataset.init='1';
+    el.innerHTML=`<div class="sechead"><div><div class="eyebrow">Laporan</div><h2 class="big">Download Report PPT</h2></div>
+      <div class="ctl"><button id="rpRe">Muat ulang data</button><button id="rpPdf" class="xls" disabled>Download PDF</button><button id="rpPpt" class="xls rp-main" disabled>Download PPT</button></div></div>
+      <section class="card rp-top"><div><b>Preview laporan (8 slide, 16:9)</b><p class="foot" style="margin:2px 0 0">Data selalu diambil langsung dari Dashboard saat menu ini dibuka atau dimuat ulang. Periksa preview di bawah, lalu pilih <b>Download PPT</b> atau <b>Download PDF</b>. Hasil unduhan sama dengan preview, dan link sumber di tiap slide bisa diklik.</p></div><div class="rp-stat" id="rpStat"></div></section>
+      <nav class="rp-nav" id="rpNav"></nav>
+      <div id="rpPv" class="rp-pv"></div>`;
+    $('rpRe').onclick=()=>{rpLoad(true);rpRender()};
+    $('rpPpt').onclick=()=>rpExport('ppt');$('rpPdf').onclick=()=>rpExport('pdf');
+    if(window.ResizeObserver){const ro=new ResizeObserver(()=>rpFit());ro.observe(el)}else window.addEventListener('resize',rpFit);
+  }
+  rpStat();
+  const pv=$('rpPv');
+  if(!RP.ready){pv.innerHTML=`<div class="boot" role="status">${RP.busy?'Mengambil data dari semua menu… kunjungan pertama bisa memakan waktu 1–2 menit.':'Menyiapkan laporan…'}</div>`;$('rpNav').innerHTML='';if(!RP.busy)rpLoad(false);return}
+  pv.innerHTML=RP_SLIDES.map((f,i)=>{let h;try{h=f()}catch(e){console.error(e);h=rpShell(i+1,'warn',RP_NAMES[i],'',null,`<div class="rp-na"><b>Slide gagal dibuat</b><span>${esc((e&&e.message)||e)}</span></div>`)}return `<div class="rp-fit" id="rpF${i+1}"><div class="rp-in">${h}</div></div>`}).join('');
+  $('rpNav').innerHTML=RP_NAMES.map((n,i)=>`<button type="button" data-rpj="${i+1}"><em>${i+1}</em>${n}</button>`).join('');
+  $('rpNav').querySelectorAll('[data-rpj]').forEach(b=>b.onclick=()=>{const t=$('rpF'+b.dataset.rpj);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+  rpFit();
+}
+function rpFit(){document.querySelectorAll('#rpPv .rp-fit').forEach(f=>{const s=f.clientWidth/1280;const i=f.firstElementChild;if(i)i.style.transform=`scale(${s})`;f.style.height=(720*s)+'px'})}
+
+/* ---------- ekspor: foto tiap slide, lalu susun PPT / PDF ---------- */
+function rpPptLib(){
+  return new Promise((ok,bad)=>{
+    if(window.PptxGenJS)return ok(window.PptxGenJS);
+    const urls=['https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'];
+    const tryU=i=>{if(i>=urls.length)return bad(new Error('Pustaka PPT gagal dimuat (periksa koneksi internet)'));const s=document.createElement('script');s.src=urls[i];s.onload=()=>window.PptxGenJS?ok(window.PptxGenJS):tryU(i+1);s.onerror=()=>{s.remove();tryU(i+1)};document.head.appendChild(s)};
+    tryU(0);
+  });
+}
+const RP_PX='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+async function rpShots(onProg){
+  const h2c=await pdfH2C();
+  const box=document.createElement('div');box.className='rp-shot';document.body.appendChild(box);
+  const out=[];
+  try{
+    const src=[...document.querySelectorAll('#rpPv .rp-s')];
+    for(let i=0;i<src.length;i++){
+      box.innerHTML='';const s=src[i].cloneNode(true);box.appendChild(s);
+      await Promise.all([...s.querySelectorAll('img')].map(pdfWait));
+      const base=s.getBoundingClientRect(),links=[...s.querySelectorAll('[data-rpl]')].map(a=>{const r=a.getBoundingClientRect();return {url:a.dataset.rpl,x:(r.left-base.left)/1280,y:(r.top-base.top)/720,w:r.width/1280,h:r.height/720}});
+      const cv=await h2c(s,{scale:1.6,backgroundColor:'#ffffff',useCORS:true,logging:false,width:1280,height:720,windowWidth:1400});
+      out.push({img:cv.toDataURL('image/jpeg',.92),links});
+      if(onProg)onProg(Math.round((i+1)/src.length*80),`Membuat slide ${i+1} dari ${src.length}…`);
+    }
+  }finally{box.remove()}
+  return out;
+}
+async function rpExport(kind){
+  if(!RP.ready){toast('Data laporan belum siap');return}
+  const L=(typeof PWA!=='undefined'&&PWA.load)?PWA.load:null,prog=(p,c)=>{if(L)L.set(p,c)};
+  if(L)L.start(kind==='ppt'?'Menyiapkan PPT…':'Menyiapkan PDF…','Membuat '+(kind==='ppt'?'PowerPoint':'PDF')+' dari preview, mohon menunggu');
+  const name='Report Homeconnect FTTH - '+fmtD(todayWib());
+  try{
+    const shots=await rpShots(prog);
+    if(kind==='ppt'){
+      const P=await rpPptLib(),p=new P();p.layout='LAYOUT_WIDE';p.title=name;p.company='Homeconnect';
+      const W=13.333,H=7.5;
+      shots.forEach(s=>{const sl=p.addSlide();sl.addImage({data:s.img,x:0,y:0,w:W,h:H});s.links.forEach(l=>sl.addImage({data:RP_PX,x:l.x*W,y:l.y*H,w:Math.max(.05,l.w*W),h:Math.max(.05,l.h*H),hyperlink:{url:l.url,tooltip:'Buka di Dashboard Analisa Homeconnect'}}))});
+      prog(92,'Menyimpan PPT…');await p.writeFile({fileName:name+'.pptx'});
+      toast('PPT diunduh: '+name+'.pptx');
+    }else{
+      const J=await pdfLib(),doc=new J.jsPDF({orientation:'landscape',unit:'pt',format:[960,540]});
+      shots.forEach((s,i)=>{if(i)doc.addPage([960,540],'landscape');doc.addImage(s.img,'JPEG',0,0,960,540);s.links.forEach(l=>doc.link(l.x*960,l.y*540,l.w*960,l.h*540,{url:l.url}))});
+      prog(95,'Menyimpan PDF…');doc.save(name+'.pdf');
+      toast('PDF diunduh: '+name+'.pdf');
+    }
+  }catch(e){console.error(e);toast('Gagal membuat file: '+((e&&e.message)||e))}
+  finally{if(L)L.done()}
+}
+/* ===== AKHIR MENU DOWNLOAD REPORT ===== */
 
 /* menu Analisis Pelanggan Tidak Bersedia (admin): semua mitra, status sekarang dari verifikasi follow up */
 function taOpenAdmin(code){
@@ -8897,7 +9588,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261128151930,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261128195101,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
