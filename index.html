@@ -1782,8 +1782,8 @@ td.mc{font-size:11px;line-height:1.4;min-width:230px;white-space:nowrap}td.mc b{
 .fwatt:hover{background:#dbe7ff}
 .mtscroll{max-height:520px;overflow-y:auto;overflow-x:hidden;margin-top:8px}
 .mtl{display:flex;flex-direction:column}
-.mrh,.mrw{display:grid;grid-template-columns:36px 44px minmax(150px,1fr) 124px 212px 112px 94px;align-items:stretch}
-.mtl{min-width:790px}.mtscroll{overflow-x:auto}
+.mrh,.mrw{display:grid;grid-template-columns:36px 44px minmax(150px,1fr) 212px 112px 94px;align-items:stretch}
+.mtl{min-width:670px}.mtscroll{overflow-x:auto}
 .mrh{position:sticky;top:0;z-index:1;background:#12306b;border:1px solid #12306b;border-radius:11px 11px 0 0;min-height:46px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;line-height:1.25;color:#fff}
 .mrh>div{display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;border-right:1px solid rgba(255,255,255,.28)}.mrh>div:last-child{border-right:0}.mrh>.h-m{justify-content:flex-start;padding-left:10px}
 .mrh>.h-st{flex-direction:column;align-items:stretch;padding:5px 0 0}.h-st i{display:grid;grid-template-columns:repeat(4,1fr);font-style:normal;margin-top:5px;border-top:1px solid rgba(255,255,255,.28)}.h-st em{font-style:normal;font-size:9.5px;letter-spacing:0;text-transform:none;line-height:2.1;white-space:nowrap;border-right:1px solid #c9d0dc}.h-st em:last-child{border-right:0}.h-st em.t{background:#dbe7ff;color:#1740a8}.h-st em.g{background:#dcf5e5;color:#116631}.h-st em.r{background:#fde2de;color:#9f1d12}.h-st em.n{background:#e8ecf3;color:#334155}
@@ -1804,7 +1804,7 @@ td.mc{font-size:11px;line-height:1.4;min-width:230px;white-space:nowrap}td.mc b{
   .mrw>.c-ak{grid-column:4;grid-row:1;padding:0 9px}
   .mrw>.c-st{grid-column:2/5;border-top:1px solid #c9d0dc;border-right:0}.c-st span{flex-direction:column;padding:3px 0}.c-st span::before{content:attr(data-l);font-size:9px;font-weight:600;color:#64748b}
   .mrw>.c-cv{grid-column:2/4;grid-row:3;border-top:1px solid #c9d0dc;min-height:28px}.mrw>.c-cv::before{content:"Cakupan";font-size:10px}
-  .mrw>.c-sr{grid-column:4;grid-row:3;border-top:1px solid #c9d0dc}.c-sr i{display:none}
+  .mrw>.c-sr{grid-column:2/5;grid-row:3;border-top:1px solid #c9d0dc;min-height:28px}.mrw>.c-sr::before{content:"Success rate";font-size:10px;color:#52607a}
 }button.fwr{font:inherit;text-align:left;cursor:pointer;background:none;border:0;padding:6px 8px;margin:-6px -8px;border-radius:10px}
 button.fwr:hover{background:rgba(37,99,235,.08)}
 .fwtiles button.rmk:hover{box-shadow:0 2px 10px rgba(18,48,107,.18);transform:translateY(-1px)}
@@ -2034,11 +2034,11 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
 .rp-f b{color:#12306b}
 /* kpi */
 .rp-ks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.rp-k{display:flex;gap:11px;align-items:flex-start;border:2px solid #c3ccda;border-left:6px solid var(--c);border-radius:11px;padding:11px 13px;background:#fff}
+.rp-kc{display:flex;gap:11px;align-items:flex-start;border:2px solid #c3ccda;border-left:6px solid var(--c);border-radius:11px;padding:11px 13px;background:#fff}
 .rp-ki{width:38px;height:38px;border-radius:10px;background:#f1f4f9;display:flex;align-items:center;justify-content:center;flex:none}
-.rp-k span{display:block;font-size:12.5px;font-weight:700;color:#55627a}
-.rp-k b{display:block;font-size:29px;font-weight:800;color:var(--c);line-height:1.1;margin-top:2px}
-.rp-k small{display:block;font-size:11.5px;color:#55627a;margin-top:2px}
+.rp-kc span{display:block;font-size:12.5px;font-weight:700;color:#55627a}
+.rp-kc b{display:block;font-size:29px;font-weight:800;color:var(--c);line-height:1.1;margin-top:2px}
+.rp-kc small{display:block;font-size:11.5px;color:#55627a;margin-top:2px}
 /* box */
 .rp-bx{border:2px solid #c3ccda;border-radius:12px;padding:12px 14px;background:#fff;min-width:0}
 .rp-bx h3{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:#12306b;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid #e3e8f0}
@@ -2079,10 +2079,10 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
 .rp-cvlive b{color:#7ee2a8}
 .rp-cvr{flex:1;padding:40px 36px;display:flex;flex-direction:column;gap:9px;background:#f6f8fb;border-left:4px solid #d97706}
 .rp-cvr h3{font-size:15px;font-weight:800;color:#55627a;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
-.rp-ag{display:flex;align-items:center;gap:12px;border:2px solid #c3ccda;background:#fff;border-radius:11px;padding:10px 14px}
-.rp-ag em{font-style:normal;font-weight:800;color:#d97706;font-size:16px;width:20px}
-.rp-agi{width:36px;height:36px;border-radius:9px;background:#eef2f9;display:flex;align-items:center;justify-content:center}
-.rp-ag b{flex:1;font-size:16px;color:#0f1b3d}
+.rp-toc{display:flex;align-items:center;gap:12px;border:2px solid #c3ccda;background:#fff;border-radius:11px;padding:10px 14px}
+.rp-toc em{font-style:normal;font-weight:800;color:#d97706;font-size:16px;width:20px}
+.rp-toci{width:36px;height:36px;border-radius:9px;background:#eef2f9;display:flex;align-items:center;justify-content:center}
+.rp-toc b{flex:1;font-size:16px;color:#0f1b3d}
 /* slide 3 */
 .rp-gk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .rp-gc{border:2px solid #c3ccda;border-top:6px solid var(--c);border-radius:11px;padding:10px 13px}
@@ -2217,7 +2217,7 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
 .rp-pm small{grid-column:3;font-size:10.5px;color:#55627a;align-self:end}
 .rp-g5 .rp-pk+*{margin-top:0}
 .rp-day .rp-cb{padding-bottom:50px}
-.rp-day.rp-day-s,.rp-day{height:232px}
+.rp-day.rp-day-s,.rp-day{height:206px}
 .rp-day .rp-cb span{font-size:11px;line-height:1.3}
 .rp-g5 .rp-wkk small{display:block;font-size:10.5px;color:#55627a;margin-top:1px}
 .rp-g3.rp-g53{grid-template-columns:1.45fr 1fr 1fr;gap:10px}
@@ -2229,6 +2229,9 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
 .rp-s[data-no="5"] .rp-b{gap:9px;padding-top:12px}
 .rp-s[data-no="5"] .rp-pk{margin-top:0}
 .rp-s[data-no="5"] .rp-pm span{height:auto;white-space:nowrap;text-overflow:ellipsis}
+.rp-proof{display:flex;align-items:center;gap:12px;border:2.5px solid #d97706;background:#fff4d6;border-radius:12px;padding:12px 16px;font-size:17px;font-weight:800;color:#0f1b3d}
+.rp-proof mark{background:#ffe27a;color:#0f1b3d;padding:2px 8px;border-radius:5px}
+.rp-g53 .rp-hl5{font-size:11.5px;padding:6px 8px;gap:7px}
 /* slide 6 */
 .rp-agr{border-bottom:1.5px solid #e3e8f0;padding-bottom:10px;margin-bottom:10px}
 .rp-agr:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
@@ -2248,10 +2251,10 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
 .rp-tm h3{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:800;color:#0f1b3d;margin-bottom:8px}
 .rp-tm h3 span{margin-left:auto;font-size:12.5px;font-weight:600;color:#55627a}
 .rp-tm h3 span b{color:#0f1b3d}
-.rp-t{width:100%;border-collapse:collapse;font-size:13px}
-.rp-t th{background:#eef2f9;color:#12306b;font-weight:800;text-align:left;padding:7px 8px;border:1.5px solid #c3ccda;white-space:normal;font-size:12px}
-.rp-t td{padding:7px 8px;border:1.5px solid #c3ccda;white-space:normal;vertical-align:middle}
-.rp-t .n{text-align:right;white-space:nowrap}
+.rp-tb{width:100%;border-collapse:collapse;font-size:13px}
+.rp-tb th{background:#eef2f9;color:#12306b;font-weight:800;text-align:left;padding:7px 8px;border:1.5px solid #c3ccda;white-space:normal;font-size:12px}
+.rp-tb td{padding:7px 8px;border:1.5px solid #c3ccda;white-space:normal;vertical-align:middle}
+.rp-tb .n{text-align:right;white-space:nowrap}
 .rp-s th{text-transform:none;letter-spacing:0}
 .rp-mb{display:inline-block;width:56px;height:8px;background:#eef1f6;border-radius:4px;overflow:hidden;margin-right:6px;vertical-align:middle}
 .rp-mb i{display:block;height:100%}
@@ -2306,6 +2309,24 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
 .rp-rr .sk b{display:block;font-size:19px;font-weight:800;color:#12306b}
 .rp-rr .sk small{font-size:10px;color:#55627a}
 /* ===== Akhir Download Report ===== */
+.fwcol{border:1.5px solid #c7d6f5;border-radius:12px;background:#fff;min-width:0}
+.fwcol>summary{display:flex;align-items:center;gap:9px;padding:10px 14px;cursor:pointer;list-style:none;user-select:none;flex-wrap:wrap}
+.fwcol>summary::-webkit-details-marker{display:none}
+.fwcol>summary b{font-size:13.5px;color:#12306b}
+.fwcol>summary .fwcol-c{width:16px;height:16px;flex:none;color:#1d4ed8;transition:transform .15s}
+.fwcol[open]>summary .fwcol-c{transform:rotate(90deg)}
+.fwcol-h{font-size:11.5px;color:#64748b}
+.fwcol>summary em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#1d4ed8}
+.fwcol>summary em::after{content:"Tampilkan"}
+.fwcol[open]>summary em::after{content:"Sembunyikan"}
+.fwcol>.fwtop{padding:0 10px 10px}
+.fwrate>.fwr.ok{grid-column:1/-1}
+.rmk.fwstar{position:relative;border:2.5px solid #15803d;background:linear-gradient(150deg,#16a34a,#12733a);box-shadow:0 6px 16px rgba(21,128,61,.28)}
+.rmk.fwstar span,.rmk.fwstar b,.rmk.fwstar i{color:#fff}
+.rmk.fwstar span{padding-right:36px}
+.rmk.fwstar b{font-size:28px}
+.fwstar-i{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:#ffd84d;color:#7a4b00;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 0 0 4px rgba(255,216,77,.3)}
+.fwstar-i svg{width:20px;height:20px}
 .wrap.loading>*:not(header):not(#boot){display:none}
 .boot{background:#fff;border:1.5px solid #d5dce8;border-radius:14px;padding:22px;text-align:center;color:#52607a;font-size:13.5px;line-height:1.7}
 .boot b{color:#0f1b3d;font-size:15px}
@@ -3208,7 +3229,7 @@ function updateHeader(){
   }else if(CUR==='si'){
     const SD=SI.data;setPills('Laporan harian sales internal',SD?nf((SD.reports||[]).filter(r=>r.tanggal===(SI.day||todayWib())).length)+' laporan '+fmtD(SI.day||todayWib()):SI.need?'Perlu ADMIN_KEY':SI.err?'Gagal memuat':'Memuat…',SI.demo?'Mode demo (browser ini)':'Web App sales',!!SD&&!SI.demo);
   }else if(CUR==='rp'){
-    setPills('8 slide Â· PPT & PDF',RP.ready?'Data '+RP.when:'Mengambil dataâ€¦','Data langsung dari dashboard',!!RP.ready);
+    setPills('8 slide \u00b7 PPT & PDF',RP.ready?'Data '+RP.when:'Mengambil data\u2026','Data langsung dari dashboard',!!RP.ready);
   }else if(CUR==='regional'){
     setPills('4 regional: Jabar · Jabodebek-Banten · Jateng · Jatim',WO.rows?nf(WO.rows.length)+' pelanggan antrean instalasi':'Memuat…','Database langsung',!!WO.rows);
   }else if(CUR==='followup'||CUR==='tolak'){
@@ -5157,12 +5178,12 @@ const FU_HTML=`
 <div id="fwMain" class="vcol" hidden>
   <div class="sechead"><div><div class="eyebrow">Follow up mitra</div><h2 class="big">Hasil Follow Up Mitra</h2></div>
     <div class="ctl"><select id="fwMi" aria-label="Filter mitra"></select><select id="fwPer" aria-label="Periode laporan"></select><button id="fwAudit" title="Periksa apakah semua stasiun mitra masuk di form">Audit stasiun</button><button id="fwRf">Muat ulang</button><button id="fwXls" class="xls">Download Excel</button></div></div>
-  <section class="fwtop" id="fwTop" aria-label="Gambaran pelanggan dan broadcast"></section>
+  <details class="fwcol"><summary><svg class="fwcol-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Gambaran pelanggan isolir &amp; broadcast</b><span class="fwcol-h">Isolir · Dismantled · Broadcast · Aktif kembali</span><em></em></summary><section class="fwtop" id="fwTop" aria-label="Gambaran pelanggan dan broadcast"></section></details>
   <section class="fwhero" id="fwHero" aria-label="Ringkasan follow up"></section>
   <section class="card" id="fwDay" aria-label="Tren follow up per hari"></section>
   <section class="card" id="fwRank" aria-label="Peringkat mitra"></section>
   <section class="card">
-    <div class="head"><h2>Hasil per mitra</h2><span class="foot">klik kartu untuk memfilter mitra · cakupan = pelanggan isolir saat ini yang sudah dilaporkan pada periode isolirnya</span></div>
+    <div class="head"><h2>Hasil per mitra</h2><span class="foot">klik kartu untuk memfilter mitra</span></div>
     <div class="mtscroll"><div id="fwMT" class="mtl"></div></div>
   </section>
   <section class="card">
@@ -7012,7 +7033,7 @@ function t1Export(D){
 /* ================== MENU SALES INTERNAL (monitoring Daily Report Sales Internal Starlite) ================== */
 const SI={data:null,busy:false,err:'',at:0,demo:false,day:'',per:'7',q:'',open:'',set:false};
 const SI_DEF='https://script.google.com/macros/s/AKfycbxaak82utIbXtR_U9EqeYqz_yaoDbkCAL1D9l2pib2hpgrgPefKRa8MjoBgVxmbUuxybA/exec';
-/*CORE-BEGIN*/const SI_LOK={mitra:'Kantor mitra',lapangan:'Lapangan',kantor:'Kantor',lain:'Lainnya'};/*CORE-END*/
+/*CORE-BEGIN*/const SI_LOK={mitra:'Kantor mitra',lapangan:'Lapangan',ho:'Kantor Head Office Surge',kantor:'Kantor',lain:'Lainnya'};/*CORE-END*/
 const SI_KEY='9b56a213a8804a0d8e1af64c814e14ea';
 const siCfg=()=>{let c=null;try{c=JSON.parse(localStorage.getItem('siCfg')||'null')}catch(e){}return {url:(c&&c.url)||SI_DEF||'',key:(c&&c.key)||SI_KEY||''}};
 /*CORE-BEGIN*/const SI_ISS={community:'Community case',apps:'Apps issue',network:'Network',mitra:'Internal mitra',lain:'Lainnya'};
@@ -7535,6 +7556,7 @@ function siTlEvents(r){
   Object.keys(r.stepT||{}).forEach(k=>{const s=r.stepT[k],i=+k;if(!s||!s.a||!SI_STEPN[i])return;const a=siJam(s.a),b=siJam(s.b);
     const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),d=a!=='-'&&b!=='-'?mm(b)-mm(a):0;
     E.push({t:a,c:'#6366f1',h:'Mengisi '+SI_STEPN[i],d:d>0?`sampai ${b} (${d} menit)`:'',step:1})});
+  if(c.berangkat&&c.berangkat.jam)E.push({t:siJam(c.berangkat.jam),c:'#0891b2',h:'Berangkat ke tempat kerja',d:''});
   if(r.checkin_at)E.push({t:siJam(r.checkin_at),c:'#1d4ed8',h:'Check-in',d:join([SI_LOK[c.lokasi]||'',c.kota||'',r.mitra,r.stasiun])});
   (r.visit||[]).forEach(v=>{
     const who=v.jenis==='odp'?(v.odp?'ODP '+v.odp+(v.pot==='ya'?' (potensial)':v.pot==='tidak'?' (tidak potensial)':''):''):v.jenis==='tawar'?[v.nama,v.hasil].filter(Boolean).join(' · '):(v.nama||'');
@@ -7544,6 +7566,7 @@ function siTlEvents(r){
   if(r.checkout_at)E.push({t:siJam(r.checkout_at),c:'#15803d',h:'Check-out · laporan dikirim',d:''});
   return E.filter(e=>e.t&&e.t!=='-').sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
 }
+function siTravel(a,b){const x=siJam(a),y=siJam(b);if(x==='-'||y==='-')return '-';const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),m=mm(y)-mm(x);return m<0?'-':m>=60?Math.floor(m/60)+' jam '+(m%60)+' menit':m+' menit'}
 function siTimeline(r){
   const E=siTlEvents(r);if(!E.length)return '';
   const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),gap=(a,b)=>{const m=mm(b)-mm(a);return m>0?(m>=60?Math.floor(m/60)+' j'+(m%60?' '+m%60+' m':''):m+' m'):''};
@@ -7571,7 +7594,7 @@ function siReport(r,o){
     <h5>Ringkasan</h5>${rows}<h5 style="margin-top:12px">Perlu perhatian atasan</h5><ul class="si-ul">${A.P.length?li(A.P):'<li>Tidak ada hal mendesak.</li>'}</ul>
     <div class="rp-note">Analisis dibuat otomatis dari isi laporan, bukan pengganti penilaian atasan.</div></section>
     ${tiles.length?`<div class="si-tiles rp-k">${tiles.join('')}</div>`:''}    <h4 class="rg-h4">1 · Absensi & rencana hari ini</h4>${siPhotos([['Selfie check-in',c.selfie],['Tempat kerja',c.tempat],['Selfie check-out',(r.checkout||{}).selfie]])}
-    <div class="si-kv"><span>Lokasi kerja</span><b>${esc(SI_LOK[c.lokasi]||c.lokasi||'-')}</b><span>Jabatan</span><b>${esc(r.jabatan||'-')}</b><span>Region</span><b>${esc(r.region||r.regional||'-')}</b><span>Kota / Kab. check-in</span><b>${esc(c.kota||'-')}</b><span>Mitra</span><b>${esc(r.mitra||'-')}</b><span>Stasiun target</span><b>${esc(r.stasiun||'-')}</b><span>Check-in</span><b>${siJam(r.checkin_at)}</b><span>Check-out</span><b>${siJam(r.checkout_at)}</b></div>
+    <div class="si-kv"><span>Lokasi kerja</span><b>${esc(SI_LOK[c.lokasi]||c.lokasi||'-')}</b><span>Jabatan</span><b>${esc(r.jabatan||'-')}</b><span>Region</span><b>${esc(r.region||r.regional||'-')}</b><span>Kota / Kab. check-in</span><b>${esc(c.kota||'-')}</b><span>Mitra</span><b>${esc(r.mitra||'-')}</b><span>Stasiun target</span><b>${esc(r.stasiun||'-')}</b>${c.berangkat&&c.berangkat.jam?`<span>Berangkat kerja</span><b>${siJam(c.berangkat.jam)}</b><span>Lama perjalanan</span><b>${siTravel(c.berangkat.jam,r.checkin_at)}</b>`:''}<span>Check-in</span><b>${siJam(r.checkin_at)}</b><span>Check-out</span><b>${siJam(r.checkout_at)}</b></div>
     <h5>Rencana kegiatan${((r.rencana||{}).review||[]).length?' &amp; review pelaksanaan':''}</h5>${((r.rencana||{}).review||[]).length?`<table class="rp-t"><thead><tr><th style="width:28px">No</th><th>Rencana</th><th style="width:112px">Pelaksanaan</th><th>Remark</th></tr></thead><tbody>${r.rencana.review.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.t)}</td><td><span class="si-st ${(SI_RV[x.s]||['','mid'])[1]}">${esc((SI_RV[x.s]||['Belum direview'])[0])}</span></td><td>${esc(x.r||'-')}</td></tr>`).join('')}</tbody></table>`:siOl((r.rencana||{}).kegiatan)}
     <h4 class="rg-h4">2 · Briefing: data WO & pelanggan</h4>${siWoTable(sn,w.age)}
     <h5>Prioritas tindak lanjut</h5>${(w.prior||[]).length?`<ul class="si-ul">${w.prior.map(p=>`<li><b>${esc(p.item==='lain'?(p.lain||'Lainnya'):(SI_ITEM[p.item]||p.item))}</b>: ${esc(p.tindakan)}${p.pic?` <span class="wo-mut">(PIC ${esc(p.pic)})</span>`:''}</li>`).join('')}</ul>`:'<span class="wo-mut">-</span>'}
@@ -7893,7 +7916,7 @@ function rpShell(no,ic,title,sub,src,body,note){
     <div class="rp-b">${body}</div>
     <div class="rp-f"><span>${note||''}</span><span><b>Dashboard Analisa Homeconnect</b> · data ${esc(RP.when)} · ${no}/8</span></div></section>`;
 }
-const rpK=(l,v,s,c,ic)=>`<div class="rp-k" style="--c:${c||RPC.navy}">${ic?`<span class="rp-ki">${rpIc(ic,c||RPC.navy,22)}</span>`:''}<div><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div></div>`;
+const rpK=(l,v,s,c,ic)=>`<div class="rp-kc" style="--c:${c||RPC.navy}">${ic?`<span class="rp-ki">${rpIc(ic,c||RPC.navy,22)}</span>`:''}<div><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div></div>`;
 const rpBox=(t,ic,body,cls)=>`<div class="rp-bx${cls?' '+cls:''}"><h3>${ic?rpIc(ic,RPC.navy,18):''}${t}</h3>${body}</div>`;
 function rpBars(items,tot,opt){
   opt=opt||{};const mx=Math.max(1,...items.map(o=>o[1]));
@@ -7922,7 +7945,7 @@ function rpS1(){
       <a class="rp-cvlink" href="${esc(rpBase())}" data-rpl="${esc(rpBase())}" target="_blank" rel="noopener">${rpIc('link','#ffffff',20)}<div><small>Link Dashboard Analisa Homeconnect</small><b>${esc(rpBase())}</b></div></a>
       <div class="rp-cvlive">${rpIc('live','#7ee2a8',22)}<span>Semua data di laporan ini bisa dilihat secara <b>live report</b> di Dashboard Analisa Homeconnect. Klik link sumber di tiap slide untuk membuka menu aslinya.</span></div>
     </div>
-    <div class="rp-cvr">${RP_LOGO?`<img class="rp-cvlg" src="${RP_LOGO}" alt="Starlite">`:''}<h3>Isi laporan</h3>${ag.map(([ic,l,h],i)=>`<a class="rp-ag" href="${esc(rpUrl(h))}" data-rpl="${esc(rpUrl(h))}" target="_blank" rel="noopener"><em>${i+2}</em><span class="rp-agi">${rpIc(ic,RPC.navy,22)}</span><b>${l}</b>${rpIc('link',RPC.blue,15)}</a>`).join('')}</div>
+    <div class="rp-cvr">${RP_LOGO?`<img class="rp-cvlg" src="${RP_LOGO}" alt="Starlite">`:''}<h3>Isi laporan</h3>${ag.map(([ic,l,h],i)=>`<a class="rp-toc" href="${esc(rpUrl(h))}" data-rpl="${esc(rpUrl(h))}" target="_blank" rel="noopener"><em>${i+2}</em><span class="rp-toci">${rpIc(ic,RPC.navy,22)}</span><b>${l}</b>${rpIc('link',RPC.blue,15)}</a>`).join('')}</div>
   </section>`;
 }
 /* ---------- SLIDE 2: broadcast FTTH Starlite ---------- */
@@ -7954,7 +7977,8 @@ function rpS3(){
   const body=`<div class="rp-ks">${rpK('Total pelanggan di-follow up',nf(n),`${nf(mitra)} mitra melapor`,RPC.navy,'fu')}${rpK('Aktif kembali (terverifikasi)',nf(akt),rpPf(akt,n)+' success rate',RPC.ok,'ok')}${rpK('Bersedia lanjut (klaim mitra)',nf(cnt('lanjut')),rpPf(cnt('lanjut'),n)+' dari di-follow up',RPC.blue,'chat')}${rpK('Tidak bersedia',nf(cnt('tidak')),rpPf(cnt('tidak'),n)+' · '+nf(cnt('norespon'))+' tidak merespon',RPC.bad,'no')}</div>
     ${rpBox('Aktif kembali per kelompok status saat di-follow up','chart',grp)}
     ${rpBox('Hasil follow up mitra','chat',rpStack([{l:'Bersedia lanjut',n:cnt('lanjut'),c:'#2563eb'},{l:'Tidak bersedia',n:cnt('tidak'),c:RPC.badL},{l:'Tidak merespon',n:cnt('norespon'),c:'#94a3b8'}],n,30))}`;
-  return rpShell(3,'fu',T,S+(fr?` · laporan ${fmtD(fr)} – ${fmtD(to)}`:''),src,body,'Kelompok RTD sudah termasuk Dismantling. Aktif kembali terverifikasi data pelanggan: suspend/RTD = periode isolir berganti atau kode aktif; dismantled = identitas baru aktif sesudah tanggal laporan.');
+  const proof=`<div class="rp-proof">${rpIc('cam','#b45309',30)}<span><mark>Bukti screenshot chat atau mendatangi rumah pelanggan, terdokumentasi dalam Dashboard</mark></span></div>`;
+  return rpShell(3,'fu',T,S+(fr?` · laporan ${fmtD(fr)} – ${fmtD(to)}`:''),src,body+proof,'Kelompok RTD sudah termasuk Dismantling. Aktif kembali terverifikasi data pelanggan: suspend/RTD = periode isolir berganti atau kode aktif; dismantled = identitas baru aktif sesudah tanggal laporan.');
 }
 /* ---------- SLIDE 4: pelanggan tidak bersedia ---------- */
 function rpS4(){
@@ -8014,7 +8038,7 @@ function rpDayChart(t,ic,c,D,tot,totL,foot,hl,noCmp,totS){
   const dd=(cur,prev)=>{if(!prev)return cur?`<small style="color:${RPC.bad}">▲ baru</small>`:'<small style="color:#64748b">—</small>';const p=(cur-prev)/prev*100;return p===0?'<small style="color:#64748b">— 0%</small>':`<small style="color:${p>0?RPC.bad:RPC.ok}">${p>0?'▲':'▼'}${nf(Math.round(Math.abs(p)))}%</small>`};
   return `<div class="rp-bx rp-wk"><h3>${rpIc(ic,c,18)}${t}</h3>
     <div class="rp-wkk${noCmp?' two':''}"><div><span>Total ${N} hari terakhir</span><b style="color:${c}">${nf(sl)}</b></div>${noCmp?'':`<div><span>vs ${N} hari sebelumnya (${nf(sp)})</span>${rpDelta(sl,sp,true)}</div>`}<div><span>${totL}</span><b>${nf(tot)}</b>${totS?`<small>${totS}</small>`:''}</div></div>
-    <div class="rp-col rp-day${noCmp?' rp-day-s':''}">${L.map((x,i)=>{const pv=D[D.length-N+i-1];const dw=new Date(x.d+'T00:00:00Z').getUTCDay();return `<div class="rp-cb${i===N-1?' on':''}${hl&&i<N-2?' old':''}"><em>${nf(x.n)}</em><i style="height:${Math.round(Math.max(x.n?3:0,x.n/mx*(noCmp?132:160)))}px;background:${c}"></i><span><b${dw===0||dw===6?' style="color:#b45309"':''}>${RP_HARI[dw]}</b><br>${rpDm(x.d)}<br>${dd(x.n,pv?pv.n:0)}</span></div>`}).join('')}</div>${foot?`<p class="rp-wf">${foot}</p>`:''}${hl||''}</div>`;
+    <div class="rp-col rp-day${noCmp?' rp-day-s':''}">${L.map((x,i)=>{const pv=D[D.length-N+i-1];const dw=new Date(x.d+'T00:00:00Z').getUTCDay();return `<div class="rp-cb${i===N-1?' on':''}${hl&&i<N-2?' old':''}"><em>${nf(x.n)}</em><i style="height:${Math.round(Math.max(x.n?3:0,x.n/mx*(noCmp?118:132)))}px;background:${c}"></i><span><b${dw===0||dw===6?' style="color:#b45309"':''}>${RP_HARI[dw]}</b><br>${rpDm(x.d)}<br>${dd(x.n,pv?pv.n:0)}</span></div>`}).join('')}</div>${foot?`<p class="rp-wf">${foot}</p>`:''}${hl||''}</div>`;
 }
 /* ---------- SLIDE 5: suspend & dismantled per hari ---------- */
 function rpS5(){
@@ -8029,8 +8053,9 @@ function rpS5(){
   const pk=LS.reduce((a,x)=>x.n>a.n?x:a,LS[0]),pm=new Map();sus.forEach(r=>{if(dOf(r)!==pk.d)return;const k=MI[r.m]||'(Tanpa mitra)';pm.set(k,(pm.get(k)||0)+1)});
   const pt=[...pm].sort((a,b)=>b[1]-a[1]).slice(0,5),p5=pt.reduce((t,x)=>t+x[1],0);
   const pkH=pk.n?`<div class="rp-pk"><h4>${rpIc('team','#b45309',17)}<span>5 mitra penyumbang suspend terbesar di hari tertinggi: <b>${RP_HARI[new Date(pk.d+'T00:00:00Z').getUTCDay()]} ${rpDm(pk.d)}</b> (${nf(pk.n)} suspend)</span><small>5 mitra = ${rpPf(p5,pk.n)} · total ${nf(pm.size)} mitra</small></h4><div>${pt.map(([m,v],i)=>`<div class="rp-pm"><em>${i+1}</em><span title="${esc(m)}">${esc(m)}</span><b>${nf(v)}</b><small>${rpPf(v,pk.n)}</small></div>`).join('')}</div></div>`:'';
-  const charts=[rpDayChart('Suspend','pause',RPC.warnL,Ds,sus.length+rtd.length,'Total suspend + RTD saat ini','Tanggal = tanggal isolir (created at), sama dengan Dashboard Isolir',hl,true,'Suspend '+nf(sus.length)+' · RTD '+nf(rtd.length))]
-    .concat(Dr?[rpDayChart('Ready to dismantle','wait',RPC.vio,Dr,rtd.length,'Total RTD saat ini','Tanggal = tanggal isolir, sama dengan Dashboard Isolir')]:[])
+  const LR=Dr?Dr.slice(-7):null,hlR=LR?`<div class="rp-hl5">${rpIc('warn','#b45309',22)}<span><b>Perhatian:</b> angka <b>${rpDm(LR[0].d)} – ${rpDm(LR[4].d)}</b> (area bergaris putus-putus) hanya menghitung pelanggan yang masih RTD, karena sebagian pelanggan <b class="hot">BERHASIL AKTIF KEMBALI</b>.</span></div>`:'';
+  const charts=[rpDayChart('Suspend','pause',RPC.warnL,Ds,sus.length,'Total suspend saat ini','Tanggal = tanggal isolir (created at), sama dengan Dashboard Isolir',hl,true)]
+    .concat(Dr?[rpDayChart('Ready to dismantle','wait',RPC.vio,Dr,rtd.length,'Total RTD saat ini','Tanggal = tanggal isolir, sama dengan Dashboard Isolir',hlR)]:[])
     .concat([Dd?rpDayChart('Dismantled','x',RPC.badL,Dd,dm.length,'Total dismantled','Tanggal = tanggal status berubah menjadi dismantled (WIB)'):`<div class="rp-bx">${rpErr('dis','dismantled')}</div>`]);
   const body=`<div class="${charts.length===3?'rp-g3 rp-g53':'rp-g2 rp-g52'} rp-g5">${charts.join('')}</div>
     ${pkH}`;
@@ -8072,7 +8097,7 @@ function rpS8(){
   const howH=`<div class="rp-how">${how.map(([ic,l,s])=>`<div>${rpIc(ic,RPC.blue,22)}<span><b>${l}</b><small>${s}</small></span></div>`).join('')}</div>`;
   const flow=[['pin','Check-in','selfie + foto tempat kerja + GPS'],['rep','Rencana','kegiatan & target hari ini'],['walk','Visit','join visit, lingkungan, ODP, penawaran'],['warn','Issue & evaluasi','kendala, solusi, issue mitra'],['out','Check-out','laporan lengkap']];
   const flowH=`<div class="rp-flow">${flow.map(([ic,l,s],i)=>`<div class="rp-fl"><span class="rp-fli">${rpIc(ic,'#ffffff',20)}</span><b>${i+1}. ${l}</b><small>${s}</small></div>`).join('<span class="rp-fla">›</span>')}</div>`;
-  const bob=`<table class="rp-t rp-bob"><tbody>${SI_BOBOT.map(b=>`<tr><td><b>${esc(b.l)}</b><small>${esc(b.d)}</small></td><td class="n"><span class="rp-w">${b.w}</span></td></tr>`).join('')}<tr class="tot"><td><b>Total skor</b><small>skor = nilai sales ÷ nilai tertinggi × bobot</small></td><td class="n"><span class="rp-w">100</span></td></tr></tbody></table>`;
+  const bob=`<table class="rp-tb rp-bob"><tbody>${SI_BOBOT.map(b=>`<tr><td><b>${esc(b.l)}</b><small>${esc(b.d)}</small></td><td class="n"><span class="rp-w">${b.w}</span></td></tr>`).join('')}<tr class="tot"><td><b>Total skor</b><small>skor = nilai sales ÷ nilai tertinggi × bobot</small></td><td class="n"><span class="rp-w">100</span></td></tr></tbody></table>`;
   /* contoh report: laporan lengkap terbaru dari sales peringkat 1 (cadangan: laporan lengkap terbaru) */
   const top=L[0],lk=C.per.filter(r=>r.status==='lengkap').sort((a,b)=>String(b.tanggal+b.checkin_at).localeCompare(String(a.tanggal+a.checkin_at)));
   const ex=(top&&lk.find(r=>siHp(r.hp)===top.h))||lk[0]||C.per[0];
@@ -8381,14 +8406,13 @@ function fwDayRender(){
   $('fwHero').innerHTML=`
     <div class="fwrate">
       <button class="fwr ok" data-pop="aktif" title="Lihat daftar pelanggan"><span>Success rate terverifikasi ›</span><b>${n?pctS(nAkt,n):'-'}</b><i>${nf(nAkt)} dari ${nf(n)} pelanggan yang di-follow up sudah <b>aktif kembali</b></i></button>
-      <button class="fwr" data-pop="lanjut" title="Lihat daftar pelanggan"><span>Rate klaim mitra ›</span><b>${n?pctS(nL,n):'-'}</b><i>${nf(nL)} pelanggan dilaporkan <b>bersedia lanjut</b>${nL?` · ${pctS(nLA,nL)} di antaranya sudah aktif`:''}</i></button>
       <div class="fwrbar" role="img" aria-label="Komposisi status hasil follow up">${bar}</div>
       <div class="fwleg">${Object.keys(FWST).map(k=>fwPill(FWST[k],`${FWST[k].l} ${nf(cnt(k))}`)).join('')}</div>
     </div>
     <div class="fwtiles">
       <button class="rmk" data-pop="all"><span>Di-follow up ›</span><b>${nf(n)}</b><i>pelanggan · ${nf(nRec)} laporan</i></button>
       <button class="rmk rmk-w" data-pop="cov"><span>Mitra sudah follow up ›</span><b>${nf(nMiFu)}</b><i>cakupan isolir ${isoN?pctS(isoDone,isoN):'-'}</i></button>
-      <button class="rmk rmk-ok" data-pop="aktif"><span>Aktif kembali</span><b>${nf(nAkt)}</b><i>terverifikasi data pelanggan</i></button>
+      <button class="rmk rmk-ok fwstar" data-pop="aktif" title="Lihat daftar pelanggan aktif kembali"><u class="fwstar-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3.5 3.5 0 0 0 3.8 4M16 6h3.5a3.5 3.5 0 0 1-3.8 4M12 13v4M8.5 20h7M10 17h4"/></svg></u><span>Total aktif kembali ›</span><b>${nf(nAkt)}</b><i>terverifikasi data pelanggan</i></button>
       <button class="rmk rmk-ok" data-pop="lanjut"><span>Bersedia lanjut</span><b>${nf(nL)}</b><i>${pctS(nL,n||1)} dari di-follow up</i></button>
       <button class="rmk rmk-bad" data-pop="tidak"><span>Tidak bersedia</span><b>${nf(nT)}</b><i>${pctS(nT,n||1)} · wajib ada alasan</i></button>
       <button class="rmk rmk-mut" data-pop="norespon"><span>Tidak merespon</span><b>${nf(nN)}</b><i>${pctS(nN,n||1)} dari di-follow up</i></button>
@@ -8410,14 +8434,13 @@ function fwDayRender(){
       <div class="c-no${r.n&&i<3?' t'+(i+1):''}">${i+1}</div>
       <div class="c-at">${fwAttBtn(r.recs,'data-m="'+esc(r.m)+'"')}</div>
       <div class="c-nm">${esc(r.m)}</div>
-      <div class="c-cv" title="Cakupan isolir: ${nf(r.done)} dari ${nf(r.iso)} pelanggan"><i><u style="width:${cov.toFixed(1)}%"></u></i><span>${nf(r.done)}/${nf(r.iso)}</span></div>
       <div class="c-st"><span class="t" data-l="Total" title="Total di-follow up: ${nf(r.n)}">${nf(r.n)}</span><span class="g" data-l="Bersedia" title="Bersedia lanjut: ${nf(r.l)}">${nf(r.l)}</span><span class="r" data-l="Tidak" title="Tidak bersedia: ${nf(r.t)}">${nf(r.t)}</span><span class="n" data-l="No respon" title="Tidak merespon: ${nf(r.r)}">${nf(r.r)}</span></div>
       <div class="c-sr"><i><u style="width:${r.n?Math.min(100,r.akt/r.n*100).toFixed(1):0}%"></u></i><em>${sr}</em></div>
       <div class="c-ak" title="Aktif kembali: ${nf(r.akt)} pelanggan">${okSvg}<b>${nf(r.akt)}</b></div>
     </div>`};
   /* urutan tabel = urutan peringkat (aktif kembali, success rate, jumlah follow up); mitra tanpa follow up di bawah */
   const mtRows=rows.slice().sort((a,b)=>(b.n>0)-(a.n>0)||b.akt-a.akt||(b.n?b.akt/b.n:0)-(a.n?a.akt/a.n:0)||b.n-a.n||b.iso-a.iso||a.m.localeCompare(b.m));
-  $('fwMT').innerHTML=`<div class="mrh"><div>#</div><div>Hasil</div><div class="h-m">Mitra</div><div>Cakupan isolir</div><div class="h-st">Status follow up<i><em class="t">Total</em><em class="g">Bersedia</em><em class="r">Tidak</em><em class="n">No respon</em></i></div><div>Success rate</div><div>Aktif kembali</div></div>`+mtRows.map((r,i)=>tr(r,'click'+(r.m===FWF.mi?' sel':''),i)).join('');
+  $('fwMT').innerHTML=`<div class="mrh"><div>#</div><div>Hasil</div><div class="h-m">Mitra</div><div class="h-st">Status follow up<i><em class="t">Total</em><em class="g">Bersedia</em><em class="r">Tidak</em><em class="n">No respon</em></i></div><div>Success rate</div><div>Aktif kembali</div></div>`+mtRows.map((r,i)=>tr(r,'click'+(r.m===FWF.mi?' sel':''),i)).join('');
   $('fwMT').querySelectorAll('.mrw.click').forEach(t=>{const go=()=>{FWF.mi=FWF.mi===t.dataset.m?'':t.dataset.m;FWF.page=0;fillFu()};t.onclick=go;t.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===t){e.preventDefault();go()}}});
 
   $('fwMT').querySelectorAll('.fwatt').forEach(b=>b.onclick=e=>{e.stopPropagation();const r=rows.find(x=>x.m===b.dataset.m);if(r)openGal(r.m,`${nf(r.rec)} laporan follow up${FWF.per?' · '+BLN[+FWF.per.slice(5,7)-1]+' '+FWF.per.slice(0,4):''}`,r.recs)});
@@ -9588,7 +9611,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261128195101,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261128203301,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
