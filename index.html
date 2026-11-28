@@ -8156,7 +8156,8 @@ function rpPptLib(){
     tryU(0);
   });
 }
-const RP_PX='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+/* piksel bening total untuk area klik link di PPT: dibuat dari kanvas kosong (alpha 0) */
+const rpPx=()=>{const c=document.createElement('canvas');c.width=c.height=2;return c.toDataURL('image/png')};
 async function rpShots(onProg){
   const h2c=await pdfH2C();
   const box=document.createElement('div');box.className='rp-shot';document.body.appendChild(box);
@@ -8184,7 +8185,7 @@ async function rpExport(kind){
     if(kind==='ppt'){
       const P=await rpPptLib(),p=new P();p.layout='LAYOUT_WIDE';p.title=name;p.company='Homeconnect';
       const W=13.333,H=7.5;
-      shots.forEach(s=>{const sl=p.addSlide();sl.addImage({data:s.img,x:0,y:0,w:W,h:H});s.links.forEach(l=>sl.addImage({data:RP_PX,x:l.x*W,y:l.y*H,w:Math.max(.05,l.w*W),h:Math.max(.05,l.h*H),hyperlink:{url:l.url,tooltip:'Buka di Dashboard Analisa Homeconnect'}}))});
+      const RP_PX=rpPx();shots.forEach(s=>{const sl=p.addSlide();sl.addImage({data:s.img,x:0,y:0,w:W,h:H});s.links.forEach(l=>sl.addImage({data:RP_PX,x:l.x*W,y:l.y*H,w:Math.max(.05,l.w*W),h:Math.max(.05,l.h*H),hyperlink:{url:l.url,tooltip:'Buka di Dashboard Analisa Homeconnect'}}))});
       prog(92,'Menyimpan PPT…');await p.writeFile({fileName:name+'.pptx'});
       toast('PPT diunduh: '+name+'.pptx');
     }else{
@@ -9611,7 +9612,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261128203301,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261128205327,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
