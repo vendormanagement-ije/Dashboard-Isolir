@@ -2598,6 +2598,41 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
 .rp-reko .s u{text-decoration:none;color:#d97706;font-weight:800}
 .rp-reko small{display:block;font-size:12px;color:#55627a}
 .rp-reko #rpRekoGo{background:#12306b;color:#fff;border-color:#12306b;font-weight:700;font-size:13px;border-radius:10px;padding:8px 14px}
+.rp-ks.rp-ks2{grid-template-columns:1fr 1fr}
+.rp-s[data-no="dur"] .rp-ks2 .rp-kc{align-items:center;padding:10px 20px;gap:16px}
+.rp-s[data-no="dur"] .rp-ks2 .rp-kc b{font-size:34px}
+.rp-s[data-no="dur"] .rp-ks2 .rp-kc span{font-size:14px}
+.rp-s[data-no="dur"] .rp-ks2 .rp-kc small{font-size:12.5px}
+.rp-s[data-no="dur"] .rp-ks2 .rp-ki{width:46px;height:46px}
+/* --- presentasi layar penuh --- */
+.rp-fsbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #12306b;color:#12306b;font-weight:800}
+.rp-fsbtn svg{width:15px;height:15px;flex:none}
+.rp-fsbtn:disabled{opacity:.5}
+body.rp-showing{overflow:hidden}
+.rp-show{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#0a1228}
+.rp-shst{position:relative;flex:1;min-height:0;overflow:hidden;cursor:pointer}
+.rp-shin{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.rp-shin .rp-s{cursor:pointer}
+.rp-shbar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:#0f1b3d;border-top:1px solid rgba(255,255,255,.18)}
+.rp-shbar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.rp-shbar button:hover:not(:disabled){background:rgba(255,255,255,.22);color:#fff}
+.rp-shbar button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.rp-shbar button:disabled{opacity:.35;cursor:default}
+.rp-shbar button svg{width:17px;height:17px;flex:none}
+.rp-shbar button.nx{background:#fff;border-color:#fff;color:#12306b;min-width:150px;font-size:15px;font-weight:800}
+.rp-shbar button.nx:hover:not(:disabled){background:#dde8fd;color:#12306b}
+.rp-shbar button.x{justify-self:start}
+.rp-shbar kbd{font:inherit;font-size:10.5px;border:1px solid rgba(255,255,255,.4);border-radius:5px;padding:0 5px;opacity:.75}
+.rp-shinfo{text-align:center;color:#fff;line-height:1.25;min-width:0}
+.rp-shinfo b{display:block;font-size:15px}
+.rp-shinfo span{display:block;font-size:12px;color:#bcd0f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-shnav{display:flex;gap:10px;justify-self:end}
+@media(max-width:640px){
+  .rp-shbar{grid-template-columns:1fr 1fr;padding-left:10px;padding-right:10px}
+  .rp-shinfo{grid-column:1/-1;grid-row:1}
+  .rp-shbar kbd,.rp-shbar [data-a="prev"] span{display:none}
+  .rp-shbar button.nx{min-width:96px}
+}
 /* ===== akhir garis pembatas ===== */
 /* ===== Akhir Download Report ===== */
 .fwcol{border:1.5px solid #c7d6f5;border-radius:12px;background:#fff;min-width:0}
@@ -2618,6 +2653,33 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
 .rmk.fwstar b{font-size:28px}
 .fwstar-i{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:#ffd84d;color:#7a4b00;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 0 0 4px rgba(255,216,77,.3)}
 .fwstar-i svg{width:20px;height:20px}
+/* ===== Sidebar diperkecil ===== */
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sidemin{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:9px;padding:5px 9px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.sidemin svg{width:15px;height:15px;flex:none;transition:transform .15s ease}
+.sidemin:hover{background:rgba(255,255,255,.2);color:#fff}
+.sidemin:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media screen and (min-width:901px){
+  .app.mini{grid-template-columns:70px minmax(0,1fr)}
+  .app.mini main.wrap{max-width:1440px}
+  .app.mini .side{padding:16px 8px;gap:10px;overflow-x:hidden;scrollbar-width:none}
+  .app.mini .side::-webkit-scrollbar{display:none}
+  .app.mini .brand{justify-content:center;padding:0 0 4px}
+  .app.mini .brand>div,.app.mini .mlabel,.app.mini .sidemin span,.app.mini .mi span,.app.mini .mgh>span,.app.mini .mgc,.app.mini .pwbtn span,.app.mini .sidefoot{display:none}
+  .app.mini .mhead{justify-content:center}
+  .app.mini .sidemin{padding:7px 12px}
+  .app.mini .sidemin svg{transform:rotate(180deg)}
+  .app.mini .mi,.app.mini .mgh{justify-content:center;gap:0;padding:11px 0}
+  .app.mini .mi svg,.app.mini .mgh>svg:first-child{width:21px;height:21px}
+  .app.mini .mchild{margin:2px 0 6px;padding:3px;border-left:0;border-radius:12px;background:rgba(255,255,255,.09)}
+  .app.mini .mchild .mi{padding:9px 0}
+  .app.mini .mchild .mi svg{width:17px;height:17px}
+  .app.mini .mgh[aria-expanded=true]{background:rgba(255,255,255,.14);color:#fff}
+  .app.mini .pwbtn{justify-content:center;padding:10px 0}
+}
+@media(max-width:900px){.sidemin{display:none}}
+@media(prefers-reduced-motion:reduce){.sidemin svg{transition:none}}
+/* ===== Akhir sidebar diperkecil ===== */
 .wrap.loading>*:not(header):not(#boot){display:none}
 .boot{background:#fff;border:1.5px solid #d5dce8;border-radius:14px;padding:22px;text-align:center;color:#52607a;font-size:13.5px;line-height:1.7}
 .boot b{color:#0f1b3d;font-size:15px}
@@ -2632,7 +2694,7 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-7 4 4 7-10"/></svg></span>
       <div><b>Dashboard Analisa Homeconnect</b><small>Monitoring dan broadcast</small></div>
     </div>
-    <div class="mlabel">Menu</div>
+    <div class="mhead"><div class="mlabel">Menu</div><button type="button" class="sidemin" id="btnSideMin" aria-pressed="false" aria-label="Kecilkan sidebar" title="Kecilkan sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg><span>Kecilkan</span></button></div>
     <nav class="menu">
       <div class="mg">
         <div class="mrow"><a class="mi" href="#blast" data-v="blast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Report Broadcast Starlite &amp; IRA</span></a></div>
@@ -2672,7 +2734,7 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
       </div>
     </nav>
     <div class="pwside"><button type="button" class="pwbtn" data-pwinstall hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><rect x="5" y="18" width="14" height="3" rx="1.2"/></svg><span>Instal di HP</span></button></div>
-    <div class="sidefoot">Dashboard Versi V1.0.0<small class="by">Dashboard by Vendor Management</small></div>
+    <div class="sidefoot">Dashboard by Vendor Management</div>
   </aside>
   <nav class="tabbar" id="tabbar" aria-label="Menu utama seluler"></nav>
   <div class="scrim" id="scrim" hidden></div>
@@ -2753,7 +2815,7 @@ button.fwr:hover{background:rgba(37,99,235,.08)}
   <div class="view vcol" id="v-rp" hidden></div>
   <div class="view vcol" id="v-t1" hidden></div>
   <div class="view vcol" id="v-unggah" hidden></div>
-  <footer class="appfoot">Dashboard Versi V1.0.0<small class="by">Dashboard by Vendor Management</small></footer>
+  <footer class="appfoot">Dashboard by Vendor Management</footer>
   </main>
 </div>
 
@@ -3580,6 +3642,20 @@ function show(v){
 function route(){show(VIEWONLY?'t1':(location.hash||'').replace(/^#/,''))}
 window.addEventListener('hashchange',route);
 $('btnMenu').addEventListener('click',()=>$('side').classList.contains('open')?closeSide():openSide());
+/* sidebar diperkecil: pilihan disimpan di browser ini */
+(function(){
+  const KEY='sideMini.v1',app=$('app'),btn=$('btnSideMin');if(!app||!btn)return;
+  const items=[...document.querySelectorAll('.side .mi,.side .mgh,.side .pwbtn')];
+  const set=on=>{
+    app.classList.toggle('mini',on);btn.setAttribute('aria-pressed',String(on));
+    const l=on?'Lebarkan sidebar':'Kecilkan sidebar';btn.title=l;btn.setAttribute('aria-label',l);
+    /* saat kecil hanya ikon yang tampil, jadi nama menu muncul saat kursor diarahkan */
+    items.forEach(x=>{const t=(x.querySelector('span')||{}).textContent||'';if(on){x.title=t;x.setAttribute('aria-label',t)}else{x.removeAttribute('title');x.removeAttribute('aria-label')}});
+  };
+  let on=false;try{on=localStorage.getItem(KEY)==='1'}catch(e){}
+  set(on);
+  btn.addEventListener('click',()=>{on=!on;set(on);try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}setTimeout(()=>window.dispatchEvent(new Event('resize')),60)});
+})();
 $('scrim').addEventListener('click',closeSide);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('open'))closeSide()});
 
@@ -8349,7 +8425,7 @@ function rpSDUR(){
   const regName=r=>RGL.some(x=>x[0]===r)?rgName(r):(r==='OTHER'?'Lainnya':r);
   const col=a=>a==null?'#64748b':a<=3?'#15803d':a<=7?'#b45309':'#b91c1c';
   const tb=`<table class="rp-tb rp-wot"><thead><tr><th>Regional</th><th class="n">Pelanggan</th><th class="n">Rata-rata</th><th class="n">≤ 3 hari</th><th class="n">&gt; 7 hari</th></tr></thead><tbody>${RG.map(x=>`<tr><td><b>${esc(regName(x.k))}</b></td><td class="n">${nf(x.n)}</td><td class="n" style="color:${col(x.avg)};font-weight:800">${hr(x.avg)}</td><td class="n">${pfW(x.p3)}</td><td class="n">${nf(x.slow)} <small>${rpPf(x.slow,x.n)}</small></td></tr>`).join('')}</tbody></table>`;
-  const body=`<div class="rp-ks">${rpK('Rata-rata registrasi → aktif',hr(avg),`${nf(nr)} pelanggan · seluruh data`,col(avg),'clock')}${rpK('Aktif ≤ 3 hari',rpPf(fast,nr),`${nf(fast)} pelanggan`,RPC.ok,'ok')}${rpK('Registrasi → WO dibuat',hr(avRw),`rata-rata ${nf(Tt.nx)} pelanggan`,RPC.blue,'rep')}${rpK('WO dibuat → aktif',hr(avWo),`target ≤ 1 hari · ${rpPf(within,Tt.n)} sesuai target`,avWo!=null&&avWo<=1?RPC.ok:RPC.bad,'wo')}</div>
+  const body=`<div class="rp-ks rp-ks2">${rpK('Rata-rata registrasi → aktif',hr(avg),`${nf(nr)} pelanggan · seluruh data`,col(avg),'clock')}${rpK('Aktif ≤ 3 hari',rpPf(fast,nr),`${nf(fast)} pelanggan`,RPC.ok,'ok')}</div>
     ${rpBox(`Sebaran lama registrasi → aktif <small>seluruh data ${per} · ${nf(nr)} pelanggan</small>`,'scale',cats)}
     <div class="rp-g2">${rpBox('Tren rata-rata durasi, 6 bulan terakhir','trend',trend)}${rpBox(`Per regional <small>seluruh data ${per}</small>`,'pin',tb)}</div>`;
   return rpShell('dur','clock',T,S,src,body,`Durasi dari tanggal registrasi sampai tanggal aktif (selisih hari kalender). Seluruh data ${per} (pilihan "Semua" di menu Instalasi & WO); hanya tren 6 bulan terakhir, bulan berjalan belum penuh.`);
@@ -8730,21 +8806,21 @@ function rpArrange(el){
 function rpStat(){
   const el=$('rpStat');if(!el)return;
   el.innerHTML=RP_SRC.map(([k,l])=>{const s=RP.st[k]||'load';return `<span class="rp-chip ${s}" title="${esc(RP.err[k]||'')}">${s==='ok'?'✓':s==='err'?'!':'…'} ${esc(l)}</span>`}).join('');
-  const b=RP.busy,ns=RP.sel.size;[['rpPpt','Download PPT'],['rpPdf','Download PDF']].forEach(([id,l])=>{const x=$(id);if(x){x.disabled=b||!RP.ready||!ns;x.textContent=ns&&ns<RP_SLIDES.length?`${l} (${ns} slide)`:l}});const r=$('rpRe');if(r)r.disabled=b;
+  const b=RP.busy,ns=RP.sel.size;[['rpPpt','Download PPT'],['rpPdf','Download PDF']].forEach(([id,l])=>{const x=$(id);if(x){x.disabled=b||!RP.ready||!ns;x.textContent=ns&&ns<RP_SLIDES.length?`${l} (${ns} slide)`:l}});const r=$('rpRe');if(r)r.disabled=b;const fs=$('rpFs');if(fs)fs.disabled=b||!RP.ready||!ns;
 }
 function rpRender(){
   const el=$('v-rp');if(!el)return;
   if(!el.dataset.init){
     el.dataset.init='1';
     el.innerHTML=`<div class="sechead"><div><div class="eyebrow">Laporan</div><h2 class="big">Download Report PPT</h2></div>
-      <div class="ctl"><button id="rpRe">Muat ulang data</button><button id="rpPdf" class="xls" disabled>Download PDF</button><button id="rpPpt" class="xls rp-main" disabled>Download PPT</button></div></div>
+      <div class="ctl"><button id="rpRe">Muat ulang data</button><button id="rpFs" class="rp-fsbtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><button id="rpPdf" class="xls" disabled>Download PDF</button><button id="rpPpt" class="xls rp-main" disabled>Download PPT</button></div></div>
       <section class="card rp-top"><div><b>Preview laporan (${RP_SLIDES.length} slide, 16:9)</b><p class="foot" style="margin:2px 0 0">Data selalu diambil langsung dari Dashboard saat menu ini dibuka atau dimuat ulang. Centang slide yang ingin diunduh, periksa preview di bawah, lalu pilih <b>Download PPT</b> atau <b>Download PDF</b>. Hasil unduhan sama dengan preview, dan link sumber di tiap slide bisa diklik.</p></div><div class="rp-stat" id="rpStat"></div></section>
       <div class="rp-selbar" id="rpSelBar" hidden><b id="rpSelN"></b><button type="button" id="rpAll">Pilih semua</button><button type="button" id="rpNone">Kosongkan</button><button type="button" id="rpOrdDef">Urutan awal</button><span class="foot">Geser tombol slide atau pakai ‹ › untuk mengubah urutan. Nomor halaman dan daftar isi mengikuti.</span></div>
       <div id="rpReko"></div>
       <nav class="rp-nav" id="rpNav"></nav>
       <div id="rpPv" class="rp-pv"></div>`;
     $('rpRe').onclick=()=>{rpLoad(true);rpRender()};
-    $('rpPpt').onclick=()=>rpExport('ppt');$('rpPdf').onclick=()=>rpExport('pdf');
+    $('rpPpt').onclick=()=>rpExport('ppt');$('rpPdf').onclick=()=>rpExport('pdf');$('rpFs').onclick=rpShow;
     $('rpAll').onclick=()=>{RP.sel=new Set(RP_SLIDES.map((f,i)=>i+1));rpApplySel()};$('rpNone').onclick=()=>{RP.sel.clear();rpApplySel()};
     if(window.ResizeObserver){const ro=new ResizeObserver(()=>rpFit());ro.observe(el)}else window.addEventListener('resize',rpFit);
   }
@@ -8781,6 +8857,63 @@ function rpApplySel(){
   rpStat();
 }
 function rpFit(){document.querySelectorAll('#rpPv .rp-fit').forEach(f=>{const s=f.clientWidth/1280;const i=f.firstElementChild;if(i)i.style.transform=`scale(${s})`;f.style.height=(720*s)+'px'})}
+
+/* ---------- presentasi layar penuh: slide terpilih, sesuai urutan di preview ---------- */
+let RPSH=null;
+function rpShow(){
+  if(RPSH)return;
+  if(!RP.ready){toast('Data laporan belum siap');return}
+  const src=[...document.querySelectorAll('#rpPv .rp-item:not(.off) .rp-s')];
+  if(!src.length){toast('Pilih minimal satu slide');return}
+  const names=src.map(s=>RP_NAMES[+s.closest('.rp-item').dataset.n-1]||'');
+  const ar=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const box=document.createElement('div');box.id='rpShow';box.className='rp-show';
+  box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Presentasi layar penuh');
+  box.innerHTML=`<div class="rp-shst"><div class="rp-shin"></div></div>
+    <div class="rp-shbar"><button type="button" data-a="exit" class="x">Keluar <kbd>Esc</kbd></button>
+      <div class="rp-shinfo" aria-live="polite"><b></b><span></span></div>
+      <div class="rp-shnav"><button type="button" data-a="prev">${ar('M15 5l-7 7 7 7')}<span>Sebelumnya</span></button><button type="button" data-a="next" class="nx"><span>Next</span>${ar('M9 5l7 7-7 7')}</button></div></div>`;
+  document.body.appendChild(box);document.body.classList.add('rp-showing');
+  const st=box.querySelector('.rp-shst'),inn=box.querySelector('.rp-shin'),bP=box.querySelector('[data-a="prev"]'),bN=box.querySelector('[data-a="next"]');
+  let i=0,wasFs=false;
+  const fit=()=>{const k=Math.min(st.clientWidth/1280,st.clientHeight/720);inn.style.transform=`translate(-50%,-50%) scale(${k})`};
+  const go=n=>{
+    i=Math.max(0,Math.min(src.length-1,n));inn.innerHTML='';inn.appendChild(src[i].cloneNode(true));
+    box.querySelector('.rp-shinfo b').textContent=`${i+1} / ${src.length}`;box.querySelector('.rp-shinfo span').textContent=names[i];
+    bP.disabled=i===0;bN.disabled=i===src.length-1;
+    if(document.activeElement===document.body)(bN.disabled?bP:bN).focus();
+  };
+  const close=()=>{
+    if(!RPSH)return;RPSH=null;
+    document.removeEventListener('keydown',key,true);document.removeEventListener('fullscreenchange',fsc);document.removeEventListener('webkitfullscreenchange',fsc);
+    window.removeEventListener('resize',fit);window.removeEventListener('hashchange',close);
+    if(document.fullscreenElement||document.webkitFullscreenElement){const x=document.exitFullscreen||document.webkitExitFullscreen;try{const p=x.call(document);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+    box.remove();document.body.classList.remove('rp-showing');const b=$('rpFs');if(b)b.focus({preventScroll:true});
+  };
+  /* Esc di mode layar penuh ditangani browser: begitu keluar dari layar penuh, presentasi ditutup */
+  const fsc=()=>{if(document.fullscreenElement||document.webkitFullscreenElement){wasFs=true;setTimeout(fit,60)}else if(wasFs)close()};
+  const key=e=>{
+    const k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest('#rpShow button,#rpShow a');
+    if(k==='Escape'){e.preventDefault();e.stopPropagation();close();return}
+    if(onBtn&&(k==='Enter'||k===' '))return;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(i+1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(i-1)}
+    else if(k==='Home'){e.preventDefault();go(0)}
+    else if(k==='End'){e.preventDefault();go(src.length-1)}
+  };
+  box.querySelector('[data-a="exit"]').onclick=close;bP.onclick=()=>go(i-1);bN.onclick=()=>go(i+1);
+  /* klik di slide = lanjut; link sumber tetap membuka halaman datanya */
+  st.onclick=e=>{if(!e.target.closest('a'))go(i+1)};
+  let tx=null;st.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  st.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50){e.preventDefault();go(i+(d<0?1:-1))}});
+  document.addEventListener('keydown',key,true);document.addEventListener('fullscreenchange',fsc);document.addEventListener('webkitfullscreenchange',fsc);
+  window.addEventListener('resize',fit);window.addEventListener('hashchange',close);
+  RPSH={go,close};
+  go(0);fit();bN.focus();
+  /* bila browser menolak layar penuh (mis. iPhone), tampilan tetap memenuhi jendela */
+  const rq=box.requestFullscreen||box.webkitRequestFullscreen;
+  if(rq){try{const p=rq.call(box);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+}
 
 /* ---------- ekspor: foto tiap slide, lalu susun PPT / PDF ---------- */
 function rpPptLib(){
@@ -10248,7 +10381,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261129211524,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261129213107,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
