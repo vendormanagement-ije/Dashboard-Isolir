@@ -2680,6 +2680,19 @@ body.rp-showing{overflow:hidden}
 @media(max-width:900px){.sidemin{display:none}}
 @media(prefers-reduced-motion:reduce){.sidemin svg{transition:none}}
 /* ===== Akhir sidebar diperkecil ===== */
+/* ===== Menu Guide Book ===== */
+.gb-share .gb-t b{font-size:15px}
+.gb-share .gb-t p{margin:2px 0 10px}
+.gb-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gb-row input{flex:1 1 280px;min-width:0;max-width:none;font:inherit;font-size:13px;border:1.5px solid #9aa7bd;border-radius:10px;padding:9px 12px;background:#f6f8fb;color:#0f1b3d}
+.gb-btn{display:inline-flex;align-items:center;border:1.5px solid #9aa7bd;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:700;color:#12306b;background:#fff;text-decoration:none}
+.gb-btn:hover{background:#e6eefe}
+.xls.gb-main{background:#12306b;color:#fff;border-color:#12306b}
+.gb-warn{margin:10px 0 0;border:1.5px solid #e6c27c;background:#fff4df;color:#8a4d07;border-radius:10px;padding:8px 12px;font-size:12.5px}
+.gb-frame{width:100%;height:calc(100vh - 150px);min-height:520px;border:2px solid #9aa7bd;border-radius:14px;background:#e9edf4}
+@media(max-width:900px){.gb-frame{height:calc(100vh - 170px);height:calc(100dvh - 170px);min-height:440px}.gb-row .gb-btn,.gb-row button{flex:1 1 140px;justify-content:center}}
+/* ===== Akhir Menu Guide Book ===== */
+
 .wrap.loading>*:not(header):not(#boot){display:none}
 .boot{background:#fff;border:1.5px solid #d5dce8;border-radius:14px;padding:22px;text-align:center;color:#52607a;font-size:13.5px;line-height:1.7}
 .boot b{color:#0f1b3d;font-size:15px}
@@ -2724,8 +2737,12 @@ body.rp-showing{overflow:hidden}
       <div class="mg">
         <div class="mrow"><a class="mi" href="#rp" data-v="rp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/><path d="M7.5 12.5l3-3 2 2 4-4"/></svg><span>Download Report PPT</span></a></div>
       </div>
-      <div class="mg">
-        <div class="mrow"><a class="mi" href="#bc" data-v="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M14 8.5a5 5 0 0 1 0 8M17.5 5.5a9.5 9.5 0 0 1 0 14"/></svg><span>Broadcast Notifikasi Form</span></a></div>
+      <div class="mg mgrp" data-g="info">
+        <button type="button" class="mgh" aria-expanded="false" aria-controls="mc-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><span>Informasi &amp; Panduan Team</span><svg class="mgc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mchild" id="mc-info" hidden>
+          <div class="mrow"><a class="mi" href="#gb" data-v="gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h14v-4M9 8h7M9 12h5"/></svg><span>Guide Book Team Civil</span></a></div>
+          <div class="mrow"><a class="mi" href="#bc" data-v="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M14 8.5a5 5 0 0 1 0 8M17.5 5.5a9.5 9.5 0 0 1 0 14"/></svg><span>Broadcast Notifikasi Form</span></a></div>
+        </div>
       </div>
     </nav>
     <nav class="menu menu-bottom">
@@ -2813,6 +2830,7 @@ body.rp-showing{overflow:hidden}
   <div class="view vcol" id="v-si" hidden></div>
   <div class="view vcol" id="v-bc" hidden></div>
   <div class="view vcol" id="v-rp" hidden></div>
+  <div class="view vcol" id="v-gb" hidden></div>
   <div class="view vcol" id="v-t1" hidden></div>
   <div class="view vcol" id="v-unggah" hidden></div>
   <footer class="appfoot">Dashboard by Vendor Management</footer>
@@ -3548,9 +3566,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('.mfil'))closeMf()});
 /* ================== MENU, SIDEBAR, ROUTING ================== */
 /* link yang dibagikan (hanya lihat): ?view=t1 menampilkan satu kartu Tier 1 tanpa menu */
 const VIEWONLY=/(^|[?&])view=t1(&|$)/.test(location.search);if(VIEWONLY)document.documentElement.classList.add('vo');
-const VIEWS={isolir:'v-isolir',blast:'v-blast',pencocokan:'v-match',reminder:'v-remind',followup:'v-fu',tolak:'v-tolak',wo:'v-wo',regional:'v-regional',tren:'v-tren',tim:'v-tim',si:'v-si',rp:'v-rp',bc:'v-bc',t1:'v-t1',unggah:'v-unggah'};
+const VIEWS={isolir:'v-isolir',blast:'v-blast',pencocokan:'v-match',reminder:'v-remind',followup:'v-fu',tolak:'v-tolak',wo:'v-wo',regional:'v-regional',tren:'v-tren',tim:'v-tim',si:'v-si',rp:'v-rp',gb:'v-gb',bc:'v-bc',t1:'v-t1',unggah:'v-unggah'};
 const FW={recs:null,at:0,err:'',busy:false,idx:null,idxFor:null};
-const VTITLE={isolir:'Dashboard Isolir (+ RTD)',blast:'Report Broadcast Starlite & IRA',pencocokan:'Status Broadcast FTTH',reminder:'Kirim Reminder ke Mitra',followup:'Hasil Follow Up Mitra',tolak:'Analisis Pelanggan Tidak Bersedia Berlangganan Kembali',wo:'Menunggu Instalasi & WO',regional:'Analisis Per-Regional',tren:'Tren Aktivasi & Registrasi',tim:'Team IKR & Sales',si:'Daily Report Internal Sales Starlite FTTH',t1:'Tren & Analisa Mitra Tier 1 Starlite',bc:'Broadcast Notifikasi',rp:'Download Report PPT',unggah:'Unggah Data Broadcast'};
+const VTITLE={isolir:'Dashboard Isolir (+ RTD)',blast:'Report Broadcast Starlite & IRA',pencocokan:'Status Broadcast FTTH',reminder:'Kirim Reminder ke Mitra',followup:'Hasil Follow Up Mitra',tolak:'Analisis Pelanggan Tidak Bersedia Berlangganan Kembali',wo:'Menunggu Instalasi & WO',regional:'Analisis Per-Regional',tren:'Tren Aktivasi & Registrasi',tim:'Team IKR & Sales',si:'Daily Report Internal Sales Starlite FTTH',t1:'Tren & Analisa Mitra Tier 1 Starlite',bc:'Broadcast Notifikasi',rp:'Download Report PPT',gb:'Guide Book Team Civil',unggah:'Unggah Data Broadcast'};
 let CUR='blast', ISOLIVE=null, BLIVE=null, BERR='';
 const fmtWhen=l=>l?new Date(l).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const pctS=(a,b,d=1)=>(b?a/b*100:0).toFixed(d).replace('.',',')+'%';
@@ -3583,6 +3601,8 @@ function updateHeader(){
     const SD=SI.data;setPills('Laporan harian sales internal',SD?nf((SD.reports||[]).filter(r=>r.tanggal===(SI.day||todayWib())).length)+' laporan '+fmtD(SI.day||todayWib()):SI.need?'Perlu ADMIN_KEY':SI.err?'Gagal memuat':'Memuat…',SI.demo?'Mode demo (browser ini)':'Web App sales',!!SD&&!SI.demo);
   }else if(CUR==='rp'){
     setPills('12 slide \u00b7 PPT & PDF',RP.ready?'Data '+RP.when:'Mengambil data\u2026','Data langsung dari dashboard',!!RP.ready);
+  }else if(CUR==='gb'){
+    setPills('Draft v0.2 \u00b7 belum berlaku','Dokumen panduan','Link bisa dibagikan',false);
   }else if(CUR==='regional'){
     setPills('4 regional: Jabar · Jabodebek-Banten · Jateng · Jatim',WO.rows?nf(WO.rows.length)+' pelanggan antrean instalasi':'Memuat…','Database langsung',!!WO.rows);
   }else if(CUR==='followup'||CUR==='tolak'){
@@ -3593,7 +3613,34 @@ function updateHeader(){
     setPills(`${nf(MS.cust)} nomor isolir terjangkau broadcast`,`${nf(FU.length)} mau lanjut, masih isolir`,`Isolir ${ISOLIVE?'langsung':'tersimpan'} · Broadcast ${BLIVE?'langsung':'tersimpan'}`,!!(ISOLIVE&&BLIVE));
   }
 }
-function renderView(){if(CUR==='blast')renderBlast();else if(CUR==='pencocokan')renderMatch();else if(CUR==='reminder')renderRemindView();else if(CUR==='followup')renderFu();else if(CUR==='tolak')renderTolak();else if(CUR==='wo')renderWo();else if(CUR==='regional')renderRegional();else if(CUR==='tren')renderTren();else if(CUR==='tim')renderTim();else if(CUR==='si')renderSi();else if(CUR==='t1')renderT1();else if(CUR==='bc')renderBc();else if(CUR==='rp')rpRender();else if(CUR==='unggah')renderUnggah()}
+function renderView(){if(CUR==='blast')renderBlast();else if(CUR==='pencocokan')renderMatch();else if(CUR==='reminder')renderRemindView();else if(CUR==='followup')renderFu();else if(CUR==='tolak')renderTolak();else if(CUR==='wo')renderWo();else if(CUR==='regional')renderRegional();else if(CUR==='tren')renderTren();else if(CUR==='tim')renderTim();else if(CUR==='si')renderSi();else if(CUR==='t1')renderT1();else if(CUR==='bc')renderBc();else if(CUR==='rp')rpRender();else if(CUR==='gb')renderGb();else if(CUR==='unggah')renderUnggah()}
+/* ================== MENU GUIDE BOOK TEAM CIVIL ================== */
+const gbLink=()=>new URL('guidebook-civil.html',location.href.split('#')[0].split('?')[0]).href;
+function gbCopy(text,input){
+  const ok=()=>toast('Link guide book disalin');
+  const manual=()=>{input.focus();input.select();let r=false;try{r=document.execCommand('copy')}catch(e){}if(r)ok();else toast('Salin manual: link sudah diblok')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,manual);else manual();
+}
+function renderGb(){
+  const el=$('v-gb');if(!el||el.dataset.init)return;el.dataset.init='1';
+  const url=gbLink(),local=true;
+  const wa='https://wa.me/?text='+encodeURIComponent('Guide Book Team Civil Homeconnect (draft, belum berlaku):\n'+url);
+  el.innerHTML=`<div class="sechead"><div><div class="eyebrow">Panduan</div><h2 class="big">Guide Book Team Civil</h2></div></div>
+    <section class="card gb-share">
+      <div class="gb-t"><b>Link share mandiri</b><p class="foot">Membuka guide book saja, tanpa menu dashboard. Siapa pun yang punya link bisa membacanya, jadi bagikan hanya kepada team terkait.</p></div>
+      <div class="gb-row"><input type="text" id="gbUrl" readonly aria-label="Link share guide book" value="${esc(url)}">
+        <button type="button" id="gbCopy" class="xls gb-main">Salin link</button>
+        <a class="gb-btn" id="gbWa" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Bagikan ke WhatsApp</a>
+        <button type="button" id="gbSh" hidden>Bagikan…</button>
+        <a class="gb-btn" id="gbOpen" href="${esc(url)}" target="_blank" rel="noopener">Buka di tab baru</a></div>
+      ${local?'<p class="gb-warn">Anda sedang membuka versi komputer ini (localhost), jadi link di atas tidak bisa dibuka orang lain. Link untuk dibagikan muncul bila menu ini dibuka dari alamat dashboard yang sudah online.</p>':''}
+    </section>
+    <iframe class="gb-frame" id="gbFrame" src="guidebook-civil.html" title="Guide Book Team Civil Homeconnect"></iframe>`;
+  const inp=$('gbUrl');
+  inp.onfocus=()=>inp.select();
+  $('gbCopy').onclick=()=>gbCopy(url,inp);
+  if(navigator.share){const b=$('gbSh');b.hidden=false;b.onclick=()=>navigator.share({title:'Guide Book Team Civil Homeconnect',url}).catch(()=>{})}
+}
 function closeSide(){$('side').classList.remove('open');$('scrim').hidden=true;$('btnMenu').setAttribute('aria-expanded','false')}
 function openSide(){$('side').classList.add('open');$('scrim').hidden=false;$('btnMenu').setAttribute('aria-expanded','true')}
 function show(v){
@@ -3622,12 +3669,12 @@ function show(v){
   });
 })();(function(){
   /* menu bawah di HP: dikelompokkan seperti sidebar, ukuran lebih besar, bisa digeser kanan-kiri */
-  const lab={blast:'Broadcast',isolir:'Isolir',pencocokan:'Status Broadcast',reminder:'Reminder',followup:'Follow Up',tolak:'Analisis',wo:'Instalasi',regional:'Regional',tren:'Tren',bc:'Notifikasi',rp:'Report PPT',t1:'Tier 1',tim:'Tim',si:'Daily Report',unggah:'Unggah'};
-  const gname={monitor:'Monitoring',followup:'Follow up'};
+  const lab={blast:'Broadcast',isolir:'Isolir',pencocokan:'Status Broadcast',reminder:'Reminder',followup:'Follow Up',tolak:'Analisis',wo:'Instalasi',regional:'Regional',tren:'Tren',bc:'Notifikasi',rp:'Report PPT',gb:'Guide Book',t1:'Tier 1',tim:'Tim',si:'Daily Report',unggah:'Unggah'};
+  const gname={monitor:'Monitoring',followup:'Follow up',info:'Info & Panduan'};
   const link=a=>`<a class="ti" href="#${a.dataset.v}" data-v="${a.dataset.v}">${a.querySelector('svg').outerHTML}<span>${lab[a.dataset.v]||''}</span></a>`;
   const groups=[...document.querySelectorAll('.side .menu .mg')].map(g=>{
     const items=[...g.querySelectorAll('.mi')];if(!items.length)return '';
-    const nm=g.dataset.g?gname[g.dataset.g]||'':(items.length===1?({blast:'Broadcast',si:'Sales',rp:'Laporan',bc:'Pesan',unggah:'Data'}[items[0].dataset.v]||''):'');
+    const nm=g.dataset.g?gname[g.dataset.g]||'':(items.length===1?({blast:'Broadcast',si:'Sales',rp:'Laporan',gb:'Panduan',bc:'Pesan',unggah:'Data'}[items[0].dataset.v]||''):'');
     return `<div class="tb-g"><div class="tb-gl">${nm}</div><div class="tb-gi">${items.map(link).join('')}</div></div>`}).join('');
   $('tabbar').innerHTML=`<div class="tb-scroll" id="tbScroll">${groups}</div>`;
   const sc=$('tbScroll'),tb=$('tabbar');
@@ -10381,7 +10428,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261129213107,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261129222417,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */

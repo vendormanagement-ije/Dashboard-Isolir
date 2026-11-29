@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Guide Book Team Civil Homeconnect (Draft)">
+<meta property="og:description" content="Alur pembangunan sampai Homeconnect untuk Mitra, Mandor, dan Team Civil.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2312306b%27/%3E%3Cpath d=%27M8 8h7a3 3 0 0 1 1 1 3 3 0 0 1 1-1h7v15h-7a2 2 0 0 0-1 1 2 2 0 0 0-1-1H8z%27 stroke=%27%23fff%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E">
+<title>Guide Book Civil Homeconnect (Draft v0.2)</title>
+<style>
+:root{--navy:#12306b;--ink:#0f1b3d;--mut:#55627a;--line:#9aa7bd;--red:#b42318;--redbg:#fdecec;--amb:#8a4d07;--ambbg:#fff4df;--grn:#126b37;--grnbg:#e8f6ee;--blu:#1d4ed8;--blubg:#e7eefd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:#e9edf4;color:var(--ink);font:15px/1.6 "Segoe UI",Roboto,Arial,sans-serif}
+.cover{background:linear-gradient(160deg,#12306b,#0b1d45);color:#fff;padding:30px 16px 24px}
+.wrap{max-width:900px;margin:0 auto}
+.cover h1{margin:8px 0 6px;font-size:29px;line-height:1.2}
+.cover p{margin:4px 0;color:#cfdcf7}
+.draft{display:inline-block;background:#fbbf24;color:#3a2400;font-weight:800;border-radius:6px;padding:2px 10px;font-size:12px;letter-spacing:.04em}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--navy)}
+.bar .wrap{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:thin}
+.bar a{flex:none;border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;text-decoration:none;color:var(--navy);font-size:12.5px;font-weight:700;white-space:nowrap}
+.bar a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+main{max-width:900px;margin:0 auto;padding:6px 12px 50px}
+section.ch{background:#fff;border:2px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+section.ch>header{background:var(--navy);color:#fff;padding:12px 16px}
+section.ch>header h2{margin:0;font-size:19px;line-height:1.3}
+section.ch>header small{display:block;color:#bcd0f5;font-size:12.5px}
+.bd{padding:6px 16px 18px}
+h3{font-size:16.5px;color:var(--navy);margin:20px 0 6px;border-bottom:2px solid #dfe6f3;padding-bottom:4px}
+p{margin:8px 0}
+ul,ol{margin:6px 0;padding-left:21px}
+li{margin:4px 0}
+a{color:var(--blu)}
+code{background:#eef2fa;border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+.box{border:2px solid var(--line);border-radius:10px;padding:10px 13px;margin:10px 0}
+.box>b.t{display:block;margin-bottom:3px}
+.box.red{border-color:#d9665c;background:var(--redbg)}
+.box.grn{border-color:#3f9d65;background:var(--grnbg)}
+.box.blu{border-color:#6d92e6;background:var(--blubg)}
+.wait{border:2px dashed #c77d10;background:var(--ambbg);border-radius:10px;padding:10px 13px;margin:12px 0}
+.wait .k{display:inline-block;background:#c77d10;color:#fff;border-radius:6px;padding:1px 9px;font-size:11.5px;font-weight:800;letter-spacing:.03em;margin-bottom:4px}
+.wait p{margin:4px 0}
+.wait .isi{border-top:1.5px dashed #c77d10;margin-top:8px;padding-top:6px;color:var(--amb);font-size:13.5px}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:11px;font-weight:800;white-space:nowrap;background:var(--blubg);color:var(--blu);border:1.5px solid #a9bff0;vertical-align:1px}
+.tw{overflow-x:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#dfe6f3;color:var(--navy)}
+table.w{min-width:620px}
+.flow{counter-reset:none;list-style:none;padding:0;margin:10px 0}
+.flow li{border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 6px;display:flex;gap:11px;align-items:flex-start}
+.flow li>i{flex:none;width:34px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-style:normal;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.flow li b{display:block;line-height:1.35}
+.flow li span{display:block;font-size:12.8px;color:var(--mut);line-height:1.45}
+.flow li.gate{background:var(--navy);border-color:var(--navy);color:#fff}
+.flow li.gate>i{background:#fbbf24;color:#3a2400}
+.flow li.gate span{color:#cfdcf7}
+.cl{border:2px solid var(--navy);border-radius:11px;margin:12px 0;overflow:hidden}
+.cl>div{background:var(--blubg);padding:7px 12px;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.cl>div em{font-style:normal;font-size:12px;border-radius:999px;padding:2px 10px;background:#fff;border:1.5px solid var(--line)}
+.cl.done{border-color:#16803c}
+.cl.done>div{background:var(--grnbg);color:var(--grn)}
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-top:1.5px solid #dfe6f3;cursor:pointer}
+.cl input{width:19px;height:19px;flex:none;margin-top:3px;accent-color:#16803c}
+.cl label:has(input:checked) span{color:var(--mut)}
+button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:9px;padding:7px 13px;cursor:pointer}
+button:hover{background:var(--blubg)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dont li::marker{content:"\2715\00a0\00a0";color:var(--red);font-weight:800}
+.do li::marker{content:"\2713\00a0\00a0";color:var(--grn);font-weight:800}
+.foot{color:var(--mut);font-size:12.5px}
+@media(max-width:640px){body{font-size:14.5px}.cover h1{font-size:23px}.two{grid-template-columns:1fr}.bd{padding:4px 11px 14px}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11.5px}
+  .bar,.btns{display:none}
+  .cover,section.ch>header,th,.wait,.box,.flow li,.flow li>i,.draft,.cl>div{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section.ch{border-width:1px;overflow:visible}
+  .box,.wait,.cl,tr,.flow li{break-inside:avoid}
+  .tw{overflow:visible}table.w{min-width:0}table{font-size:10.5px}
+}
+.kfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;border-radius:999px;background:#fbbf24;border:2px solid #12306b;color:#12306b;font-weight:800;font-size:14px;padding:11px 18px;box-shadow:0 6px 20px rgba(15,27,61,.35)}
+.kfab:hover{background:#fcd34d}
+.kfab:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+.kfab svg{width:19px;height:19px;flex:none}
+dialog.kd{width:min(680px,calc(100vw - 20px));height:min(640px,calc(100vh - 28px));height:min(640px,calc(100dvh - 28px));max-width:none;max-height:none;padding:0;border:2px solid var(--navy);border-radius:14px;overflow:hidden;color:var(--ink);background:#fff}
+dialog.kd[open]{display:flex;flex-direction:column}
+dialog.kd::backdrop{background:rgba(10,18,40,.65)}
+.kh{background:var(--navy);color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kh h2{margin:0;font-size:18px}
+.kh button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.kh button:hover{background:rgba(255,255,255,.25)}
+.ks{padding:10px 14px 6px;border-bottom:2px solid #dfe6f3}
+.ks input{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink)}
+.ks input:focus{outline:none;border-color:var(--blu)}
+.ks small{display:block;color:var(--mut);margin-top:4px;font-size:12px}
+.kl{flex:1;min-height:0;overflow:auto;padding:0 14px 14px;margin:0;overscroll-behavior:contain}
+.kl>div{padding:9px 0;border-bottom:1.5px solid #dfe6f3}
+.kl dt{font-weight:800;color:var(--navy)}
+.kl dt em{font-style:normal;font-weight:600;color:var(--mut);font-size:13px;margin-left:6px}
+.kl dd{margin:2px 0 0;font-size:14px}
+.kl .kn{color:var(--mut);padding:18px 0;text-align:center}
+body:has(dialog.kd[open]){overflow:hidden}
+.cover+.bar~main{padding-bottom:84px}
+@media print{.kfab,dialog.kd{display:none!important}}
+</style>
+<style>.embed .cover{display:none}</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add("embed")</script>
+</head>
+<body>
+<div class="cover"><div class="wrap">
+  <span class="draft">DRAFT v0.2 · BELUM BERLAKU</span>
+  <h1>Guide Book Team Civil<br>Pembangunan sampai Homeconnect</h1>
+  <p>Versi ringkas untuk Mitra, Mandor, Team Civil, dan Admin. 29 November 2026 · Dokumen internal.</p>
+</div></div>
+<nav class="bar" aria-label="Daftar bab"><div class="wrap">
+<a href="#b1">1 · Alur</a><a href="#b2">2 · Team</a><a href="#b3">3 · Siapkan area</a><a href="#b4">4 · Presale &amp; bayar</a><a href="#b5">5 · Line siap</a><a href="#b6">6 · Pasang &amp; aktivasi</a><a href="#b7">7 · Kendala &amp; laporan</a><a href="#b8">8 · Belum diputuskan</a><a href="#lamp">Lampiran</a>
+</div></nav>
+<main>
+
+<section class="ch" id="b1"><header><h2>1 · Alur dan aturan emas</h2></header><div class="bd">
+<ol class="flow">
+<li><i>A</i><div><b>Siapkan area</b><span>Permit → HPDB → KMZ rumah → DRM → PO → material</span></div></li>
+<li><i>B</i><div><b>Presale (paralel dengan C)</b><span>Sosialisasi → presale / HCDB → KML HCDB</span></div></li>
+<li><i>C</i><div><b>Jaringan, per line</b><span>Server &amp; OLT/OTB → bangun ODC/ODP → datek per line → daftar ODC/ODP → KML radius</span></div></li>
+<li class="gate"><i>✓</i><div><b>Line hijau</b></div></li>
+<li><i>D</i><div><b>Registrasi → bayar → WO</b><span>Pelanggan membayar biaya berlangganan di depan lewat Aplikasi Starlite. <u>WO terbit setelah bayar.</u></span></div></li>
+<li class="gate"><i>✓</i><div><b>Sudah bayar dan WO terbit</b></div></li>
+<li><i>E</i><div><b>Pasang dan aktivasi</b><span>Civil tarik &amp; pasang → mandor aktivasi → uji → BAST → tutup WO</span></div></li>
+</ol>
+<div class="two">
+<div class="box grn"><b class="t">Wajib</b><ul class="do"><li>Bayar hanya lewat Aplikasi Starlite</li><li>Nomor WhatsApp asli pelanggan</li><li>Akun atas nama sendiri</li><li>APD lengkap, ikuti SOP</li><li>Lapor di lokasi saat itu juga</li></ul></div>
+<div class="box red"><b class="t">Dilarang</b><ul class="dont"><li>Menerima uang pelanggan, tunai atau transfer</li><li>Menawarkan gratis bulan pertama</li><li>Menarik kabel sebelum WO terbit</li><li>Aktivasi pada line yang belum hijau</li><li>Menyebar data pelanggan di grup chat</li><li>Menerima suap atau komisi tidak resmi</li></ul></div>
+</div>
+<div class="box blu"><b class="t">Bantuan</b><a href="https://wa.me/62811345222">Mitra Support 0811 345 222</a><br><b>PIC Mitra:</b> ________ · <b>Mandor:</b> ________ · <b>NOC:</b> ________</div>
+</div></section>
+
+<section class="ch" id="b2"><header><h2>2 · Team, akun, dan syarat kerja</h2></header><div class="bd">
+<div class="tw"><table><thead><tr><th>Peran <span class="tag">Usulan</span></th><th>Tugas</th><th>Akun / aplikasi</th></tr></thead><tbody>
+<tr><td><b>Admin / Engineering</b></td><td>HPDB, KMZ, datek, aset, WO, rekonsiliasi</td><td><a href="https://partner.starliteindonesia.com/auth/login">Mitra Dashboard</a></td></tr>
+<tr><td><b>Mandor</b></td><td>Presale, registrasi, aktivasi, BAST, K3</td><td><a href="https://sales.starliteindonesia.com/auth/login">Sales Kit</a>, <a href="https://play.google.com/store/apps/details?id=com.weave.ikr">IKR Kit</a></td></tr>
+<tr><td><b>Team Civil</b></td><td>Bangun, tarik, pasang, foto dan data lapangan</td><td>IKR Kit</td></tr>
+</tbody></table></div>
+<p>Mitra juga wajib punya akun <a href="https://play.google.com/store/apps/details?id=irs.mobile.app.satriastarlite">Satria Starlite</a>. Daftarkan akun Sales dan IKR per team lewat <a href="https://docs.google.com/forms/d/e/1FAIpQLSco6zzI-M1tw3oR7ZhO2u8L55gkDa7DKPeuu48JCkA7umAXqQ/viewform">form pendaftaran</a>. 1 orang 1 akun per peran <span class="tag">Usulan</span>.</p>
+<p><b>Sebelum turun:</b> personel disahkan PIC · paham SOP dan keselamatan kerja · APD dan alat siap · ID card dan surat tugas · akun sudah dicoba login. <span class="tag">Usulan</span></p>
+<p><b>Scope buku mitra:</b> OSP (OTB–ODC–ODP) dan IKR (ODP–ONT) oleh mitra; OLT ke atas oleh IJE (lihat <a href="#b8">K2</a>). Status team dan pembagian jasa: <a href="#b8">K5, K8</a>.</p>
+</div></section>
+
+<section class="ch" id="b3"><header><h2>3 · Siapkan area</h2></header><div class="bd">
+<div class="tw"><table><thead><tr><th>Langkah</th><th>Hasil wajib</th></tr></thead><tbody>
+<tr><td><b>Boundary &amp; SPK</b></td><td><a href="https://short.pmosurge.com/registermitrastarlite">Formulir resmi</a>. SPK New/Expand berlaku 1 bulan</td></tr>
+<tr><td><b>Permit</b></td><td>BA Sosialisasi Permit (SLA estimasi ideal 14 hari)</td></tr>
+<tr><td><b>HPDB</b></td><td>1 baris dan 1 ID per rumah: <code>HP-[MITRA]-[STASIUN]-00001</code> <span class="tag">Usulan</span></td></tr>
+<tr><td><b>KMZ rumah</b></td><td>1 titik per rumah, nama titik = ID HPDB, jumlahnya sama dengan HPDB</td></tr>
+<tr><td><b>DRM</b></td><td>KMZ desain, RAB, BA Sosialisasi Permit, nomor SPK (SLA estimasi ideal 3 hari)</td></tr>
+<tr><td><b>PO &amp; material</b></td><td>Rollout setelah PO. Periksa material sebelum tanda tangan; selisih dilaporkan di hari penerimaan</td></tr>
+</tbody></table></div>
+<p>Material milik IJE; risiko hilang atau rusak di mitra. <a href="https://docs.google.com/forms/u/1/d/196O9q-cuSyz48n7GvM0SG2u3CEjyNHlM2No3aEyQkkg/edit">Stock Opname</a> maksimal 2 minggu sekali, per PO dan site.</p>
+</div></section>
+
+<section class="ch" id="b4"><header><h2>4 · Presale, pembayaran, dan WO</h2></header><div class="bd">
+<div class="tw"><table><thead><tr><th>Paket</th><th>Kecepatan</th><th>Harga per bulan</th></tr></thead><tbody>
+<tr><td><b>Basic</b></td><td>200 Mbps</td><td>Rp100.000</td></tr><tr><td><b>Prime</b></td><td>500 Mbps</td><td>Rp168.000</td></tr><tr><td><b>Super</b> (ONT khusus)</td><td>2 Gbps</td><td>Rp250.000</td></tr>
+</tbody></table></div>
+<p class="foot">Harga menurut buku mitra v4.1.0; periksa angka terbaru sebelum sosialisasi.</p>
+<div class="box grn" id="bayar"><b class="t">Aturan pembayaran (sudah diputuskan)</b>Pelanggan <b>membayar biaya berlangganan di depan lewat <a href="https://play.google.com/store/apps/details?id=com.starlite.weave">Aplikasi Starlite</a></b>. <b>WO terbit setelah pembayaran.</b> Belum bayar berarti belum ada WO dan belum ada penarikan.<br><b>Promo gratis bulan pertama dihapus.</b> Jangan menawarkannya, termasuk lewat flyer atau materi lama.</div>
+<ol class="flow">
+<li><i>1</i><div><b>Sosialisasi</b><span>Tunjukkan ID card. Jelaskan paket, bayar di depan, dan tidak ada gratis bulan pertama. Jangan janjikan tanggal pasang sebelum line hijau.</span></div></li>
+<li><i>2</i><div><b>Presale ke HCDB</b><span>Cocok dengan ID HPDB · WhatsApp asli terverifikasi · paket dipilih · setuju datanya dicatat · kode mitra dan team · tidak ganda</span></div></li>
+<li><i>3</i><div><b>KML HCDB</b><span>Titik, ID presale, ID HPDB, ODP rencana, status. Tanpa nama, nomor HP, atau NIK.</span></div></li>
+<li><i>4</i><div><b>Registrasi setelah line hijau</b><span>Sementara menunggu <a href="#b8">K3</a>.</span></div></li>
+<li><i>5</i><div><b>Pelanggan bayar di Aplikasi Starlite</b><span>Mandor membantu memasang aplikasi dengan nomor WhatsApp asli. Pelanggan membayar sendiri.</span></div></li>
+<li><i>6</i><div><b>WO terbit, lalu tugaskan ke IKR</b><span>Pastikan lewat status di sistem, bukan tangkapan layar bukti bayar. Sudah bayar tetapi WO tidak muncul: lapor Mitra Support.</span></div></li>
+</ol>
+<p><b>Status HCDB</b> <span class="tag">Usulan</span>: BERMINAT → TERVALIDASI → MENUNGGU BAYAR → WO TERBIT → AKTIF · atau BATAL (wajib isi alasan).</p>
+<div class="wait"><span class="k">BELUM DIPUTUSKAN</span><p>Aturan batal dan pengembalian dana belum ditetapkan. Sampai ada ketetapan, <b>jangan menjanjikan pengembalian dana.</b></p></div>
+</div></section>
+
+<section class="ch" id="b5"><header><h2>5 · Line siap aktivasi</h2><small>Dihitung per line ODP</small></header><div class="bd">
+<ol class="flow">
+<li><i>1</i><div><b>Server, OLT, OTB</b><span>Siapkan sejak PO (<a href="#b8">K2</a>).</span></div></li>
+<li><i>2</i><div><b>Bangun ODC/ODP</b><span><a href="https://drive.google.com/file/d/1dTsE2D49g7qBOrhY6srGY8lFu-Ygaznu/view?usp=sharing">SOP OSP</a>. Foto setiap tahap untuk ATP.</span></div></li>
+<li><i>3</i><div><b>Ukur dan lapor datek per line</b><span><a href="https://docs.google.com/spreadsheets/d/1FpeSfwAYFwX9iw0f-EtLbipWub_Dl1Qw/edit?usp=sharing">Template Datek resmi</a>, koordinasi Coorsite.</span></div></li>
+<li><i>4</i><div><b>Daftar ODC/ODP</b><span><code>W1_XXX_XX.XXX_001_L1/L2/L3/L4</code>. Email ke PIC registrasi ODP (alamat ada di Buku Panduan Mitra bagian 7.2), subject <code>Registrasi ODP_[Mitra]_[Stasiun]_[Jumlah HP]</code>, template resmi, nama dan telepon PIC. <b>Minimal H-1</b> (Minggu: kirim Sabtu).</span></div></li>
+<li><i>5</i><div><b>KML radius</b><span><a href="https://short.pmosurge.com/registermitrastarlite">Formulir resmi</a>, jenis Aktivasi (kesamaan istilah perlu dikonfirmasi). Real-time: <a href="#b8">K4</a>.</span></div></li>
+</ol>
+<div class="cl"><div>Line hijau <em></em></div>
+<label><input type="checkbox"><span>OLT/OTB terkonfirmasi siap</span></label>
+<label><input type="checkbox"><span>Hasil ukur sesuai SOP, datek dan foto lengkap</span></label>
+<label><input type="checkbox"><span>ODC/ODP terdaftar</span></label>
+<label><input type="checkbox"><span>KML radius aktif</span></label>
+<label><input type="checkbox"><span>ONT sesuai paket tersedia</span></label>
+</div>
+<p class="foot">Aktivasi bertahap tidak menggantikan ATP, KMZ aktual, ABD, Redline, OTDR, dan BA Stock Opname.</p>
+</div></section>
+
+<section class="ch" id="b6"><header><h2>6 · Pasang, aktivasi, dan same day</h2></header><div class="bd">
+<div class="cl"><div>Boleh tarik <em></em></div>
+<label><input type="checkbox"><span>Line hijau</span></label>
+<label><input type="checkbox"><span>Pelanggan sudah bayar lewat Aplikasi Starlite</span></label>
+<label><input type="checkbox"><span>WO terbit dan masuk akun IKR</span></label>
+<label><input type="checkbox"><span>Rumah, ODP, line, dan port cocok</span></label>
+</div>
+<ol class="flow">
+<li><i>1</i><div><b>Tarik dan pasang</b><span>Briefing K3, izin pemilik rumah, <a href="https://drive.google.com/file/d/1gs9paWbB5-qLyW5zsZfJjY7VRQ4ZwTv-/view?usp=sharing">SOP IKR</a>. Foto, catat port, panjang drop wire, SN ONT.</span></div></li>
+<li><i>2</i><div><b>Aktivasi dan uji</b><span><a href="https://drive.google.com/file/d/1hAEIxfSnCfm8DKKyj_emPiM7nj1koY_Q/view?usp=sharing">Video aktivasi</a>. Redaman sesuai SOP, internet menyala di HP pelanggan. Jangan factory reset ONT yang sudah dikonfigurasi.</span></div></li>
+<li><i>3</i><div><b>Cek Aplikasi Starlite</b><span>Akun pelanggan aktif dengan nomor WhatsApp asli.</span></div></li>
+<li><i>4</i><div><b>BAST dan tutup WO</b><span>Pelanggan setuju. Unggah bukti di IKR Kit (<a href="#b8">K7</a>). Perbarui HCDB, KML, dan catatan material.</span></div></li>
+</ol>
+<div class="box red"><b class="t">Stop kerja <span class="tag">Usulan, cocokkan SOP K3</span></b>Hujan lebat atau petir · kabel listrik terlalu dekat atau terkelupas · tiang rapuh · APD atau tangga tidak layak · warga menolak.</div>
+<h3>Same day</h3>
+<div class="box blu"><b>Line hijau → registrasi → bayar di Aplikasi Starlite → WO terbit → tarik &amp; pasang → aktivasi → BAST</b><br>Selama pendaftaran ODP masih H-1, hanya untuk ODP yang <b>sudah terdaftar</b>. Tidak selesai hari itu: isi alasan di WO, jadwalkan ulang, beri tahu pelanggan. <span class="tag">Usulan</span></div>
+</div></section>
+
+<section class="ch" id="b7"><header><h2>7 · Kendala dan laporan</h2></header><div class="bd">
+<div class="tw"><table><thead><tr><th>Kendala</th><th>Tindakan</th></tr></thead><tbody>
+<tr><td>Error <b style="color:#1d4ed8">biru</b> / <b style="color:#a16207">kuning</b> / <b style="color:#b91c1c">merah</b></td><td>Customer Service / IT Tech / Helpdesk-NOC</td></tr>
+<tr><td>Error tanpa warna</td><td>Agent PMO, 09.00–18.00</td></tr>
+<tr><td>Port penuh atau beda data</td><td>Jangan pindah tanpa persetujuan; Admin perbarui data</td></tr>
+<tr><td>Redaman di luar standar</td><td><a href="https://drive.google.com/file/d/11kGTbtf28tS74u8whj9DFghIUYdBWt9q/view?usp=sharing">SOP Troubleshooting</a>; WO jangan ditutup</td></tr>
+<tr><td>Sudah bayar tetapi batal pasang</td><td>Lapor Admin dan Mitra Support; jangan janjikan pengembalian dana</td></tr>
+<tr><td>Data bocor atau HP berisi data hilang</td><td>Lapor PIC segera; ke IJE maksimal 1×24 jam</td></tr>
+</tbody></table></div>
+<p>Saat melapor sertakan ID pelanggan, WO, ODP/port, SN ONT, dan tangkapan layar.</p>
+<p><b>Tutup hari</b> <span class="tag">Usulan</span>: presale · sudah bayar · WO terbit · ditarik · aktif · BAST · tertunda dan alasannya · ONT dibawa/terpasang/kembali · meter drop wire. Selisih ONT dijelaskan hari itu. ONT rusak atau dismantle dikembalikan sesuai prosedur resmi.</p>
+</div></section>
+
+<section class="ch" id="b8"><header><h2>8 · Belum diputuskan</h2><small>Aturan sementara adalah usulan dan perlu disetujui</small></header><div class="bd">
+<div class="tw"><table><thead><tr><th>Kode</th><th>Yang belum diputuskan</th><th>Aturan sementara</th></tr></thead><tbody>
+<tr><td><b>K1</b></td><td>Batal pasang setelah bayar dan pengembalian dana (cara bayar sudah diputuskan)</td><td>Jangan menjanjikan pengembalian dana; lapor Admin dan Mitra Support</td></tr>
+<tr><td><b>K2</b></td><td>Penanggung jawab kesiapan OLT, OTB, server</td><td>Tanpa konfirmasi tertulis atau status sistem, jangan aktivasi</td></tr>
+<tr><td><b>K3</b></td><td>Waktu dan cara input presale di Aplikasi Sales</td><td>Catat di HCDB; registrasi setelah line hijau</td></tr>
+<tr><td><b>K4</b></td><td>Datek, ODC/ODP, KML real-time</td><td>Registrasi ODP minimal H-1</td></tr>
+<tr><td><b>K5</b></td><td>Status team Civil/mandor, pembagian jasa</td><td>Pihak ketiga tidak bekerja tanpa izin tertulis IJE/Surge</td></tr>
+<tr><td><b>K6</b></td><td>Penarikan dua tahap (Tarik-1 dan Tarik-2)</td><td>Satu penarikan, setelah WO terbit</td></tr>
+<tr><td><b>K7</b></td><td>Bentuk BAST PSB / BAST IKR</td><td>Bukti dan tutup WO di IKR Kit; data lain disimpan Admin</td></tr>
+<tr><td><b>K8</b></td><td>Angka jasa IKR yang berlaku</td><td>Jangan mencantumkan atau menjanjikan angka</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="ch" id="lamp"><header><h2>Lampiran · Template data</h2><small>Kolom draft; datek mengikuti template resmi bila berbeda</small></header><div class="bd">
+<p><b>Rantai ID:</b> ID HPDB → ID Presale → ID Pelanggan → bukti bayar di sistem → Nomor WO → ODP/Line/Port → SN ONT → BAST</p>
+<div id="tpl"></div>
+<p class="foot">File berisi data pelanggan tidak boleh disebar di grup. Buku ini ringkasan; bila berbeda dengan dokumen resmi, dokumen resmi berlaku.</p>
+</div></section>
+</main>
+<button type="button" class="kfab" id="kBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h14v-4M9 8h7M9 12h5"/></svg>Kamus istilah</button>
+<dialog class="kd" id="kDlg" aria-labelledby="kTitle">
+  <div class="kh"><h2 id="kTitle">Kamus istilah</h2><button type="button" id="kClose">Tutup ✕</button></div>
+  <div class="ks"><input type="search" id="kQ" placeholder="Cari istilah, contoh: HCDB" aria-label="Cari istilah" autocomplete="off"><small id="kN" aria-live="polite"></small></div>
+  <dl class="kl" id="kList"></dl>
+</dialog>
+<script>
+const TPL=[
+ ['HPDB',['ID HPDB','Kode mitra','Stasiun','Boundary','Alamat','RT/RW','Latitude','Longitude','Jenis bangunan','Rencana ODP','Status rumah']],
+ ['HCDB',['ID Presale','ID HPDB','Nama pelanggan','Nomor WhatsApp','Paket','Tanggal presale','Kode mitra','Team mandor','Akun sales','Persetujuan pelanggan','Status','Alasan batal','ID Pelanggan','Waktu bayar','Nomor WO']],
+ ['Datek per line',['Kode mitra','Stasiun','OLT','Port OLT','OTB','Kabel','Tube','Core','ODC','Port ODC','Line','Kode ODP','Jumlah port','Hasil OPM','Hasil OTDR','Latitude','Longitude','Nama file foto','Pelapor','Waktu lapor','Status pendaftaran']],
+ ['BAST PSB IKR',['Nomor BAST','ID Pelanggan','ID HPDB','Nomor WO','Kode ODP','Line','Port','SN ONT','Paket','Redaman','Panjang drop wire (m)','Nama file foto','Hasil uji','Persetujuan pelanggan','Nama pelaksana','Akun IKR','Waktu selesai']]
+];
+const box=document.getElementById('tpl');
+box.innerHTML='<div class="tw"><table><thead><tr><th>Template</th><th>Kolom</th><th>Unduh</th></tr></thead><tbody>'+TPL.map(([n,c])=>`<tr><td><b>${n}</b></td><td>${c.join(' · ')}</td><td><button type="button">CSV</button></td></tr>`).join('')+'</tbody></table></div>';
+box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+  const [n,cols]=TPL[i],a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+cols.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  a.download='Template '+n+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+document.querySelectorAll('.cl').forEach(c=>{
+  const all=[...c.querySelectorAll('input')],em=c.querySelector('em');
+  const up=()=>{const n=all.filter(x=>x.checked).length;em.textContent=(n===all.length?'Lulus ':'')+n+'/'+all.length;c.classList.toggle('done',n===all.length)};
+  all.forEach(x=>x.onchange=up);up();
+});
+const links=[...document.querySelectorAll('.bar a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let cur=-1;
+function spy(){
+  let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<120)i=k});
+  if(i===cur)return;cur=i;links.forEach((a,k)=>a.classList.toggle('on',k===i));
+  const w=document.querySelector('.bar .wrap'),a=links[i];w.scrollLeft=a.offsetLeft-w.offsetLeft-(w.clientWidth-a.offsetWidth)/2;
+}
+addEventListener('scroll',spy,{passive:true});spy();
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+/* kamus istilah: [istilah, kepanjangan, arti, tanda] ; tanda 1 = definisi usulan / perlu dikonfirmasi */
+const KAMUS=[
+['ABD','As Built Drawing','Gambar jaringan sesuai kondisi yang benar-benar terpasang.'],
+['APD','Alat Pelindung Diri','Perlengkapan keselamatan, misalnya helm, sarung tangan, dan sabuk pengaman.'],
+['Aplikasi Starlite','','Aplikasi untuk pelanggan: daftar, membayar biaya berlangganan, dan mengelola layanan.'],
+['ATP','Acceptance Test Procedure','Uji terima hasil pembangunan.'],
+['BA','Berita Acara','Dokumen resmi yang mencatat suatu kegiatan atau kesepakatan.'],
+['BAST','Berita Acara Serah Terima','Bukti bahwa barang atau pekerjaan sudah diserahkan dan diterima.'],
+['BAST PSB / BAST IKR','','Bukti bahwa pemasangan baru di rumah pelanggan sudah selesai. Bentuk resminya belum diputuskan (K7).',1],
+['Boundary','','Batas wilayah area pembangunan.'],
+['Coorsite','Coordinator Site','Koordinator lapangan dari tim Project.'],
+['Core','','Satu serat optik di dalam kabel.'],
+['Datek','Data Teknis','Data jaringan terpasang, misalnya jalur core, ODC, ODP, port, dan hasil ukur.'],
+['DRM','Design Review Meeting','Rapat pemeriksaan desain jaringan dan biaya sebelum PO.'],
+['Drop wire','','Kabel dari ODP ke rumah pelanggan.'],
+['HC / Homeconnect','','Pelanggan yang layanannya sudah aktif.'],
+['HCDB','Homeconnect Database','Daftar calon pelanggan (presale) beserta statusnya sampai menjadi pelanggan aktif.',1],
+['HP / Homepass','','Rumah yang sudah dilewati jaringan dan bisa dipasangi layanan.'],
+['HPDB','Homepass Database','Daftar semua rumah di area pembangunan. Setiap rumah punya satu ID.'],
+['IJE','PT Integrasi Jaringan Ekosistem','Perusahaan yang menjalankan layanan STARLITE dan bekerja sama dengan mitra.'],
+['IKR','Instalasi Kabel Rumah','Pemasangan dari ODP sampai ONT di rumah pelanggan.'],
+['IKR Kit','','Aplikasi tim IKR untuk menerima WO, mengunggah bukti, dan menutup WO.'],
+['K1 sampai K8','','Kode hal yang belum diputuskan. Daftarnya ada di Bab 8.'],
+['K3','Keselamatan dan Kesehatan Kerja','Aturan agar pekerjaan aman. Berbeda dengan kode keputusan "K3" di Bab 8.'],
+['KML / KMZ','','File peta berisi titik, jalur, atau area, bisa dibuka di Google Earth. KMZ adalah versi terkompres.'],
+['KML HCDB','','Peta titik calon pelanggan beserta statusnya, tanpa nama, nomor HP, atau NIK.',1],
+['KML radius','','Peta jangkauan layanan di sekitar ODP untuk sistem atau aplikasi. Istilah ini perlu dikonfirmasi.',1],
+['Line','','Jalur jaringan yang ditandai L1 sampai L4 pada kode ODP. Kesiapan aktivasi dihitung per line.',1],
+['Line hijau','','Line yang sudah lulus semua checklist siap aktivasi (Bab 5).',1],
+['Mandor','','Pemimpin team di lapangan: presale, registrasi, aktivasi, BAST, dan keselamatan kerja.',1],
+['Mitra Dashboard','','Web untuk Admin Mitra: mengelola pelanggan, WO, dan akun Sales atau IKR.'],
+['NOC','Network Operations Center','Tim yang memantau dan menangani jaringan pusat.'],
+['ODC','Optical Distribution Cabinet','Kabinet pembagi serat pertama setelah OLT.'],
+['ODP','Optical Distribution Point','Titik pembagi terakhir sebelum rumah pelanggan.'],
+['OLT','Optical Line Terminal','Perangkat sumber sinyal optik di stasiun atau pusat jaringan.'],
+['ONT','Optical Network Terminal','Perangkat (modem) di rumah pelanggan yang menghasilkan layanan internet.'],
+['OPM','Optical Power Meter','Alat ukur kekuatan sinyal optik.'],
+['OSP','Outside Plant','Pekerjaan jaringan luar rumah, dari OTB sampai ODP.'],
+['OTB','Optical Terminal Box','Kotak terminasi dan penyambungan serat di sisi stasiun.'],
+['OTDR','Optical Time Domain Reflectometer','Alat untuk mengukur jarak, sambungan, dan gangguan pada serat optik.'],
+['Patching','','Menyambungkan port perangkat dengan kabel penghubung agar jalur sinyal tersambung.'],
+['PIC','Person In Charge','Orang yang bertanggung jawab.'],
+['PMO','Project Management Office','Tim pengelola proyek.'],
+['PO','Purchase Order','Pesanan pekerjaan resmi. Rollout dimulai setelah PO terbit.'],
+['Presale','','Rumah yang menyatakan berminat berlangganan sebelum menjadi pelanggan.',1],
+['PSB','Pasang Baru','Pemasangan layanan untuk pelanggan baru.'],
+['RAB','Rencana Anggaran Biaya','Rincian perkiraan biaya pembangunan.'],
+['Redaman','','Pelemahan sinyal pada jalur serat optik. Harus sesuai standar SOP.'],
+['Redline','','Gambar yang menandai perubahan di lapangan dibandingkan rencana.'],
+['Rollout','','Tahap pembangunan jaringan di lapangan.'],
+['Sales Kit','','Aplikasi tim Sales untuk mendata calon pelanggan dan memasukkan order.'],
+['Same day','','Rangkaian registrasi sampai aktivasi selesai pada hari yang sama.'],
+['Satria Starlite','','Aplikasi mitra untuk memantau dan menarik saldo hasil IKR.'],
+['SN','Serial Number','Nomor seri perangkat, misalnya ONT.'],
+['SOP','Standard Operating Procedure','Tata cara kerja baku.'],
+['SPK','Surat Perintah Kerja','Surat penugasan pekerjaan. SPK berbeda dengan PO.'],
+['Splicing','','Penyambungan serat optik.'],
+['Stock Opname','','Pencocokan jumlah material di catatan dengan barang yang ada.'],
+['WO','Work Order','Perintah kerja pemasangan atau kunjungan. Pada pemasangan baru, WO terbit setelah pelanggan membayar.']
+].sort((a,b)=>a[0].localeCompare(b[0],'id'));
+(function(){
+  const dlg=document.getElementById('kDlg'),q=document.getElementById('kQ'),list=document.getElementById('kList'),info=document.getElementById('kN'),btn=document.getElementById('kBtn');
+  const draw=()=>{
+    const s=q.value.trim().toLowerCase();
+    /* cocok pada nama istilah didahulukan, baru yang cocok pada artinya */
+    const rank=r=>!s?0:r[0].toLowerCase().startsWith(s)?0:(r[0]+' '+r[1]).toLowerCase().includes(s)?1:r[2].toLowerCase().includes(s)?2:9;
+    const hit=KAMUS.map(r=>[rank(r),r]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    list.innerHTML=hit.length?hit.map(r=>`<div><dt>${r[0]}${r[1]?`<em>${r[1]}</em>`:''}</dt><dd>${r[2]}${r[3]?' <span class="tag">Usulan</span>':''}</dd></div>`).join(''):'<p class="kn">Istilah tidak ditemukan.</p>';
+    info.textContent=`${hit.length} istilah · tanda "Usulan" berarti definisinya belum resmi`;
+    list.scrollTop=0;
+  };
+  btn.onclick=()=>{q.value='';draw();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');if(matchMedia('(pointer:fine)').matches)q.focus()};
+  const close=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
+  document.getElementById('kClose').onclick=close;
+  dlg.addEventListener('click',e=>{if(e.target===dlg)close()}); /* klik area gelap */
+  q.addEventListener('input',draw);
+})();
+</script>
+</body>
+</html>
