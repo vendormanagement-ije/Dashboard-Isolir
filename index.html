@@ -4836,9 +4836,9 @@ const REMIND_HTML=`
             <div class="wabub"><div class="waatt" id="rmMAtt"></div><div class="watxt" id="rmMB"></div><span class="watime"><span id="rmMTime"></span> ✓✓</span></div>
           </div>
         </div>
-        <p class="foot" id="rmMNote" style="margin:2px 0 0"></p><p class="foot" style="margin:0">Saat menekan <b>Kirim WA</b>, <b>link form laporan follow up</b> mitra ini otomatis masuk ke pesan.</p>
+        <p class="foot" id="rmMNote" style="margin:2px 0 0"></p><p class="foot" style="margin:0">Saat menekan <b>Kirim WA</b>, <b>link download Excel</b> daftar pelanggan mitra ini otomatis masuk ke pesan. Link berlaku 3 hari dan bisa dibuka siapa pun yang memilikinya.</p>
         <div id="rmMSt" class="rmst" hidden aria-live="polite"></div>
-        <div class="rmmact"><button id="rmMLink">Ambil link form</button><button id="rmMCopy">Salin pesan</button><button id="rmMX" title="Untuk arsip internal, tidak dikirim ke mitra">⬇ Download Excel</button><button id="rmMSend" class="rmS"><svg class="sendic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z" fill="currentColor"/></svg>Kirim WA</button></div>
+        <div class="rmmact"><button id="rmMLink">Buat link Excel</button><button id="rmMCopy">Salin pesan</button><button id="rmMX" title="Untuk arsip internal, tidak dikirim ke mitra">⬇ Download Excel</button><button id="rmMSend" class="rmS"><svg class="sendic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z" fill="currentColor"/></svg>Kirim WA</button></div>
       </div>
     </div>
   </div>
@@ -4994,10 +4994,11 @@ function rmText(g,ci,link,mode){
   const c=g.contacts[ci]||null, pic=c&&c[1]?c[1].replace(/^\s*(bapak|bpk\.?|pak|ibu|bu|sdr\.?|sdri\.?)\s+/i,'').trim():'', mitra=(g.info&&g.info.n)||g.mitra;
   /* *teks* = tebal di WhatsApp. Tanpa emoji: daftar memakai tanda "-" */
   const tags=[...OUT.filter(o=>o.k!=='bayar'),OUTK.bayar].filter(o=>g.gc[o.k]).map(o=>`- ${rmLbl[o.k]||o.label}: *${nf(g.gc[o.k])} pelanggan*`).join('\n');
-  /* hanya link form follow up (tetap per mitra, tanpa masa berlaku). mode 'nolink' = pesan tanpa link */
-  const fl=fuLink(g.mitra)||link||'';
-  const fx=fl||(mode==='nolink'?'':(fuFormBase()||'https://…/form.html')+'?t=XXXXXXXXXXXXXXXX');
-  const form=fx?['','*Form laporan hasil follow up mitra:*',fx,'Link berisi daftar lengkap pelanggan isolir mitra Bapak/Ibu (urut per stasiun). Mohon laporkan hasil follow up setiap pelanggan melalui link tersebut: *screenshot chat, status hasil follow up, dan remark*.']:[];
+  /* link download Excel daftar pelanggan mitra (berlaku 3 hari). mode 'nolink' = pesan tanpa link */
+  const fl=link||rmXlLink(g.mitra)||'';
+  const fx=fl||(mode==='nolink'?'':'https://drive.google.com/uc?export=download&id=XXXXXXXXXXXXXXXX');
+  const kel=SFILT==='d'?'ready to dismantle':SFILT==='s'?'isolir (suspend)':'isolir (suspend) dan ready to dismantle';
+  const form=fx?['','*Link download Excel daftar pelanggan:*',fx,`File berisi daftar lengkap pelanggan ${kel} mitra Bapak/Ibu (urut per stasiun). Link berlaku *3 hari*, mohon segera diunduh. File memuat data pelanggan, mohon *tidak diteruskan* kepada pihak yang tidak berkepentingan.`]:[];
   return [
     `Selamat ${sapaan()} Bapak/Ibu`,
     `${pic?'*'+pic+'* – ':''}Mitra *${mitra}*.`,
@@ -5043,15 +5044,48 @@ async function shareRemind(g,ci){
     rmSentSet(g.mitra+'|'+todayWib());renderRemind();
   }catch(e){if(e&&e.name!=='AbortError')toast('Gagal membagikan: '+(e.message||e))}
 }
-/* link form follow up: token tetap per mitra (tersimpan di Apps Script), tidak berubah dan tanpa masa berlaku */
-const RMLINK=new Proxy({},{get:(o,k)=>fuLink(String(k))||undefined}), RMST={busy:false,warm:false};
+/* ---- link download Excel per mitra: file dibuat di browser, diunggah ke Google Drive lewat Apps Script (aksi sharefile).
+   Link dipakai ulang hanya pada hari yang sama selama isi datanya tidak berubah. ---- */
+const RMXL_KEY='rmExcelLink.v1';
+let RMXL={};try{RMXL=JSON.parse(localStorage.getItem(RMXL_KEY)||'{}')||{}}catch(e){RMXL={}}
+const RMXLC={r:null,bl:-1,map:null};
+function rmXlMap(){
+  if(RMXLC.map&&RMXLC.r===R&&RMXLC.bl===BL.length)return RMXLC.map;
+  const m=new Map();R.forEach(r=>{const k=MI[r.m];let a=m.get(k);if(!a)m.set(k,a={rows:[],rooms:0});a.rows.push(r);a.rooms+=(r.rooms||[]).length});
+  RMXLC.r=R;RMXLC.bl=BL.length;RMXLC.map=m;return m;
+}
+const rmXlSig=mitra=>{const a=rmXlMap().get(mitra);return a?[todayWib(),SFILT,a.rows.length,a.rooms].join('|'):''};
+function rmXlLink(mitra){const x=RMXL[mitra];return x&&x.sig===rmXlSig(mitra)&&x.exp-Date.now()>864e5?x.url:''}
+const rmXlHead=['No','Stasiun','Kode pelanggan','Nama pelanggan','Nomor HP','Status pelanggan','Tanggal isolir','Lama aktif (hari)','Hasil broadcast CS','Tag','Waktu room terakhir'];
+function rmXlAoa(mitra){
+  const a=rmXlMap().get(mitra);if(!a)return [rmXlHead];
+  const rows=a.rows.slice().sort((x,y)=>String(ST[x.s]).localeCompare(String(ST[y.s]),'id')||(x.d<y.d?1:x.d>y.d?-1:0));
+  return [rmXlHead,...rows.map((r,i)=>[i+1,ST[r.s],r.code,r.name,r.ph,KLBL[r.k]||'Suspend',r.d||'',r.life,(OUTK[r.g]||OUTK.none).label,[...new Set((r.rooms||[]).flatMap(b=>b.tags))].join('; '),r.last?r.last.at:''])];
+}
+const rmXlName=mitra=>`daftar-pelanggan-${mitra.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}-${todayWib().replace(/-/g,'')}.xlsx`;
+async function rmXlMake(mitra){
+  const have=rmXlLink(mitra);if(have)return have;
+  const sig=rmXlSig(mitra);if(!sig)throw new Error('Tidak ada data pelanggan untuk mitra ini');
+  let X;try{X=await loadXlsx()}catch(e){throw new Error('Pustaka Excel gagal dimuat (periksa koneksi internet)')}
+  const wb=X.utils.book_new(),ws=X.utils.aoa_to_sheet(rmXlAoa(mitra));
+  ws['!cols']=[5,24,16,28,17,20,14,15,22,40,19].map(w=>({wch:w}));
+  X.utils.book_append_sheet(wb,ws,'Daftar pelanggan');
+  const b64=X.write(wb,{bookType:'xlsx',type:'base64',compression:true});
+  let r;try{r=await apiCall('sharefile',{wkey:UPKEY,name:rmXlName(mitra),b64})}catch(e){if(e.code==='bad-write-key')UPKEY='';throw e}
+  if(!r||!/^https:\/\//.test(r.url||''))throw new Error('Link unduhan tidak diterima dari server');
+  RMXL[mitra]={url:r.url,exp:+r.expires||Date.now()+3*864e5,sig};
+  Object.keys(RMXL).forEach(k=>{if(RMXL[k].exp<Date.now())delete RMXL[k]});
+  try{localStorage.setItem(RMXL_KEY,JSON.stringify(RMXL))}catch(e){}
+  return r.url;
+}
+const RMLINK=new Proxy({},{get:(o,k)=>rmXlLink(String(k))||undefined}), RMST={busy:false,warm:false};
 const rmLinkKey=g=>g.mitra;
-const rmWhy=e=>e&&e.code==='bad-write-key'?'Kata sandi unggah salah. Periksa huruf besar/kecil lalu coba lagi.':(e&&(e.code==='bad-action'||/tidak dikenal/i.test(e.message||'')))?'Apps Script belum diperbarui ke versi terbaru (aksi fu_tokens belum ada). Pasang ulang Code.gs lalu Deploy versi baru.':e&&e.code==='noform'?e.message:'Penyebab: '+((e&&e.message)||e)+(e&&e.code?' ['+e.code+']':'');
+const rmWhy=e=>e&&e.code==='bad-write-key'?'Kata sandi unggah salah. Periksa huruf besar/kecil lalu coba lagi.':(e&&(e.code==='bad-action'||/tidak dikenal/i.test(e.message||'')))?'Apps Script belum diperbarui ke versi terbaru. Pasang ulang Code.gs lalu Deploy versi baru.':e&&e.code==='noform'?e.message:'Penyebab: '+((e&&e.message)||e)+(e&&e.code?' ['+e.code+']':'');
 function rmStatus(kind,html){const el=$('rmMSt');if(!el)return;if(!kind){el.hidden=true;el.innerHTML='';el.className='rmst';return}el.hidden=false;el.className='rmst '+kind;el.innerHTML=html}
 function rmAskPw(){
   if(!$('rmMSt'))return new Promise((res,rej)=>{ /* dipanggil dari luar jendela reminder (mis. menu Daily Report): kotak sandi mandiri */
     const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:rgba(15,27,61,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
-    w.innerHTML='<div style="background:#fff;border-radius:14px;padding:18px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)"><b style="font-size:15px">Masukkan kata sandi unggah</b><p class="foot" style="margin:4px 0 10px">Diperlukan sekali untuk mengambil link form follow up mitra. Kata sandi sama dengan di menu Unggah Data.</p><input type="password" id="rmPw2" placeholder="Kata sandi unggah" autocomplete="off" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #d5dce8;border-radius:10px;font:inherit"><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" id="rmPwNo2" class="xls" style="background:#fff;color:#0f1b3d;border:1.5px solid #d5dce8">Batal</button><button type="button" id="rmPwOk2" class="xls">Lanjut</button></div></div>';
+    w.innerHTML='<div style="background:#fff;border-radius:14px;padding:18px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)"><b style="font-size:15px">Masukkan kata sandi unggah</b><p class="foot" style="margin:4px 0 10px">Diperlukan sekali. Kata sandi sama dengan di menu Unggah Data.</p><input type="password" id="rmPw2" placeholder="Kata sandi unggah" autocomplete="off" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #d5dce8;border-radius:10px;font:inherit"><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" id="rmPwNo2" class="xls" style="background:#fff;color:#0f1b3d;border:1.5px solid #d5dce8">Batal</button><button type="button" id="rmPwOk2" class="xls">Lanjut</button></div></div>';
     document.body.appendChild(w);const inp=w.querySelector('#rmPw2');inp.focus();
     const done=()=>w.remove();
     const ok=()=>{const v=inp.value.trim();if(!v){inp.focus();return}done();res(v)};
@@ -5059,7 +5093,7 @@ function rmAskPw(){
     w.querySelector('#rmPwNo2').onclick=()=>{done();rej(Object.assign(new Error('Dibatalkan'),{code:'cancel'}))};
   });
   return new Promise((res,rej)=>{
-    rmStatus('pw','<div class="rmst-t"><b>Masukkan kata sandi unggah</b><small>Diperlukan sekali untuk mengambil link form follow up mitra.</small></div><div class="rmpw"><input type="password" id="rmPw" placeholder="Kata sandi unggah" autocomplete="off"><button id="rmPwOk" class="rmS">Lanjut</button><button id="rmPwNo">Batal</button></div>');
+    rmStatus('pw','<div class="rmst-t"><b>Masukkan kata sandi unggah</b><small>Diperlukan sekali untuk membuat link download Excel.</small></div><div class="rmpw"><input type="password" id="rmPw" placeholder="Kata sandi unggah" autocomplete="off"><button id="rmPwOk" class="rmS">Lanjut</button><button id="rmPwNo">Batal</button></div>');
     const inp=$('rmPw');inp.focus();
     const ok=()=>{const v=inp.value.trim();if(!v){inp.focus();return}res(v)};
     $('rmPwOk').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()};
@@ -5067,15 +5101,12 @@ function rmAskPw(){
   });
 }
 async function rmEnsureLink(g,step){
-  const l0=fuLink(g.mitra);if(l0)return l0;
+  const l0=rmXlLink(g.mitra);if(l0)return l0;
   step=step||(()=>{});
-  if(!fuFormBase())throw Object.assign(new Error('Link form hanya bisa dibuat dari dashboard GitHub Pages (bukan tampilan ini).'),{code:'noform'});
   if(!apiUrl())throw Object.assign(new Error('Alamat Apps Script belum diisi'),{code:'nourl'});
   if(!UPKEY)UPKEY=await rmAskPw();
-  step('Mengambil link form follow up mitra');
-  try{await fuEnsureTokens([g.mitra,...(RMD.groups||[]).map(x=>x.mitra)])}catch(e){if(e.code==='bad-write-key')UPKEY='';throw e}
-  const l=fuLink(g.mitra);if(!l)throw new Error('Token mitra tidak diterima dari server');
-  return l;
+  step('Membuat dan mengunggah file Excel');
+  return rmXlMake(g.mitra);
 }
 /* jalankan pembuatan link dengan status progres / berhasil / gagal di jendela preview. Mengembalikan link ('' bila gagal/batal) */
 async function rmRunLink(g){
@@ -5089,7 +5120,7 @@ async function rmRunLink(g){
     link=await rmEnsureLink(g,m=>{msg=m;paint();if(!tm)tm=setInterval(paint,1000)});
     clearInterval(tm);tm=null;
     rmStatus('ok',rmOkHtml(link)+`<small>Selesai dalam ${((Date.now()-t0)/1000).toFixed(1)} detik.</small>`);
-    toast('Link form follow up siap');
+    toast('Link download Excel siap');
   }catch(e){
     clearInterval(tm);tm=null;link='';
     if(e&&e.code==='cancel'){rmStatus(null)}
@@ -5103,12 +5134,12 @@ async function rmRunLink(g){
   return link;
 }
 function rmFailPanel(g,e){
-  console.error('Link form gagal',e);
-  rmStatus('bad',`<div class="rmst-t"><b>Link form follow up gagal diambil</b><small>${esc(rmWhy(e))}</small><div class="rmpw"><button id="rmRetry" class="rmS">Coba lagi</button><button id="rmNoLinkCopy">Salin pesan tanpa link</button><button id="rmNoLinkWa">Kirim WA tanpa link</button></div></div>`);
+  console.error('Link Excel gagal',e);
+  rmStatus('bad',`<div class="rmst-t"><b>Link download Excel gagal dibuat</b><small>${esc(rmWhy(e))}</small><div class="rmpw"><button id="rmRetry" class="rmS">Coba lagi</button><button id="rmNoLinkCopy">Salin pesan tanpa link</button><button id="rmNoLinkWa">Kirim WA tanpa link</button></div></div>`);
   $('rmRetry').onclick=()=>rmRunLink(g).then(l=>{if(l)renderRmPreview()});
-  $('rmNoLinkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(rmText(g,rmCi(g),'','nolink'));toast('Pesan disalin (tanpa link form)')}catch(x){toast('Tidak bisa menyalin otomatis')}};
+  $('rmNoLinkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(rmText(g,rmCi(g),'','nolink'));toast('Pesan disalin (tanpa link Excel)')}catch(x){toast('Tidak bisa menyalin otomatis')}};
   $('rmNoLinkWa').onclick=()=>openWa(g,rmCi(g),'');
-}const rmOkHtml=l=>`<span class="rmst-ic">✓</span><div class="rmst-t"><b>Link form follow up siap</b><a href="${esc(l)}" target="_blank" rel="noopener noreferrer" class="rmlnk">${esc(l)}</a><small>Sudah masuk ke pesan. Link ini tetap untuk mitra ini dan tidak kedaluwarsa.</small></div>`;
+}const rmOkHtml=l=>`<span class="rmst-ic">✓</span><div class="rmst-t"><b>Link download Excel siap</b><a href="${esc(l)}" target="_blank" rel="noopener noreferrer" class="rmlnk">${esc(l)}</a><small>Sudah masuk ke pesan. Link berlaku 3 hari; bagikan hanya kepada mitra yang dituju.</small></div>`;
 function openWa(g,ci,link){
   if(rmxBlock(g))return;
   const c=g.contacts[ci];if(!c){toast('Mitra ini belum punya nomor WhatsApp terdaftar.');return}
@@ -5117,12 +5148,12 @@ function openWa(g,ci,link){
   try{navigator.clipboard&&navigator.clipboard.writeText(txt)}catch(e){}
   rmSentSet(g.mitra+'|'+todayWib());
   if(!w&&!$('rmM').hidden){rmStatus('ok',`<span class="rmst-ic">✓</span><div class="rmst-t"><b>Pesan siap dikirim</b><small>Browser memblokir pop-up. Klik tombol di bawah untuk membuka WhatsApp.</small><div class="rmpw"><button id="rmOpenWa" class="rmS">${SENDIC}Buka WhatsApp</button></div></div>`);$('rmOpenWa').onclick=()=>window.open(url,'_blank')}
-  else toast(link?`Chat WhatsApp ${c[1]||c[2]} dibuka dengan link form follow up.`:`Chat WhatsApp ${c[1]||c[2]} dibuka (tanpa link form).`);
+  else toast(link?`Chat WhatsApp ${c[1]||c[2]} dibuka dengan link download Excel.`:`Chat WhatsApp ${c[1]||c[2]} dibuka (tanpa link Excel).`);
   renderRemind();
 }
 /* Kirim WA langsung dari kartu: link dibuat otomatis, progres tampil di tombol; jendela preview hanya dibuka bila perlu kata sandi atau terjadi kegagalan */
 const RMBZ={};let rmTick=null;
-function rmTickPaint(){document.querySelectorAll('#rmL .rmS.busy').forEach(b=>{const g=RMD.groups[+b.dataset.i],z=g&&RMBZ[g.mitra];if(z){const sec=Math.round((Date.now()-z.t0)/1000);b.querySelector('.rmbt').textContent=`Mengambil link… ${sec} dtk`}});if(!Object.keys(RMBZ).length){clearInterval(rmTick);rmTick=null}}
+function rmTickPaint(){document.querySelectorAll('#rmL .rmS.busy').forEach(b=>{const g=RMD.groups[+b.dataset.i],z=g&&RMBZ[g.mitra];if(z){const sec=Math.round((Date.now()-z.t0)/1000);b.querySelector('.rmbt').textContent=`Membuat link… ${sec} dtk`}});if(!Object.keys(RMBZ).length){clearInterval(rmTick);rmTick=null}}
 async function sendRemind(g,ci){
   if(rmxBlock(g))return;
   const c=g.contacts[ci];if(!c){toast('Mitra ini belum punya nomor WhatsApp terdaftar.');return}
@@ -5141,7 +5172,7 @@ async function sendRemind(g,ci){
         openRmPreview(g);rmFailPanel(g,e);return;
       }
       delete RMBZ[g.mitra];
-      toast('Link form follow up siap, membuka WhatsApp…');
+      toast('Link download Excel siap, membuka WhatsApp…');
     }
   }
   openWa(g,ci,link);
@@ -5154,7 +5185,7 @@ function fillRemind(){
 }
 const SENDIC='<svg class="sendic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z" fill="currentColor"/></svg>';
 /* ---- CSV untuk blast WhatsApp (format "template wa remainder": satu baris per mitra, kontak terpilih) ---- */
-const RMCSV_HEAD=['phone_number','v1 Nama','v2 Nama Mitra','v3 tanggal isolir per tanggal','v4 Total pelanggan Isolir','v5 Total BC CS','v6 Mau Lanjut','v7 Tidak Mau Lanjut','v8 Tidak Respon','v9 Link Form'];
+const RMCSV_HEAD=['phone_number','v1 Nama','v2 Nama Mitra','v3 tanggal isolir per tanggal','v4 Total pelanggan Isolir','v5 Total BC CS','v6 Mau Lanjut','v7 Tidak Mau Lanjut','v8 Tidak Respon','v9 Link Download Excel'];
 const csvCell=v=>{const s=v==null?'':String(v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 function rmCsvRow(g,ci,link){
   const c=g.contacts[ci]||g.contacts[0];
@@ -5179,7 +5210,7 @@ function csvPanel(){
 }
 const csvBody=(html,sub)=>{const w=csvPanel();w.querySelector('#csvB').innerHTML=html;w.querySelector('#csvS').textContent=sub||'';w.hidden=false;document.body.style.overflow='hidden'};
 function csvBuild(gs,withLinks){
-  const rows=gs.map(g=>rmCsvRow(g,rmCi(g),withLinks?fuLink(g.mitra):''));
+  const rows=gs.map(g=>rmCsvRow(g,rmCi(g),withLinks?rmXlLink(g.mitra):''));
   const text=[RMCSV_HEAD,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n';
   const d=todayWib().replace(/-/g,'');
   const name=gs.length===1?`wa-reminder-${gs[0].mitra.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}-${d}.csv`:`wa-reminder-mitra-${d}.csv`;
@@ -5190,7 +5221,7 @@ function csvDone(gs,noC,withLinks){
   const noLink=o.rows.filter(r=>!r[9]).length;
   const href='data:text/csv;charset=utf-8,'+encodeURIComponent(o.text);
   csvBody(`<div class="ustate ok" style="display:flex;gap:10px;align-items:center"><span class="uic" aria-hidden="true">✓</span><b>Template siap: ${nf(o.rows.length)} baris</b></div>
-    <p class="foot" style="margin:0">Data siap. Pilih format unduhan di bawah (kolom sama dengan template WA). ${noC?`${nf(noC)} mitra tanpa nomor WhatsApp dilewati. `:''}${CSVP.off?`<b>${nf(CSVP.off)} mitra tidak aktif tidak dimasukkan.</b> `:''}${noLink?`<b style="color:#b45309">${nf(noLink)} baris tanpa link form (kolom v9 kosong).</b>`:'Semua baris memuat link form.'}</p>
+    <p class="foot" style="margin:0">Data siap. Pilih format unduhan di bawah (kolom sama dengan template WA). ${noC?`${nf(noC)} mitra tanpa nomor WhatsApp dilewati. `:''}${CSVP.off?`<b>${nf(CSVP.off)} mitra tidak aktif tidak dimasukkan.</b> `:''}${noLink?`<b style="color:#b45309">${nf(noLink)} baris tanpa link Excel (kolom v9 kosong).</b>`:'Semua baris memuat link download Excel (berlaku 3 hari).'}</p>
     <p class="foot" style="margin:0">Unduhan CSV tidak mulai? <a href="${href}" download="${esc(o.name)}">Klik di sini</a>.</p>
     <div class="tw"><table><thead><tr><th>phone_number</th><th>v1 Nama</th><th>v2 Nama Mitra</th><th class="num">v4</th><th class="num">v5</th></tr></thead><tbody>${o.rows.slice(0,5).map(r=>`<tr><td class="mono">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="num">${nf(r[4])}</td><td class="num">${nf(r[5])}</td></tr>`).join('')}</tbody></table></div>
     ${o.rows.length>5?`<p class="foot" style="margin:0">…dan ${nf(o.rows.length-5)} baris lainnya.</p>`:''}
@@ -5201,11 +5232,11 @@ function csvDone(gs,noC,withLinks){
 }
 function csvError(gs,noC,e){
   console.error('CSV gagal',e);
-  csvBody(`<div class="ustate bad" style="display:flex;gap:10px;align-items:center"><span class="uic" aria-hidden="true">!</span><b>Link form belum bisa diambil</b></div>
+  csvBody(`<div class="ustate bad" style="display:flex;gap:10px;align-items:center"><span class="uic" aria-hidden="true">!</span><b>Link download Excel belum lengkap</b></div>
     <p class="foot" style="margin:0">${esc(rmWhy(e))}</p>
-    <p class="foot" style="margin:0">Anda bisa mencoba lagi, atau mengunduh CSV dulu tanpa link form (kolom v9 kosong) dan mengisinya belakangan.</p>
-    <div class="ctl" style="justify-content:flex-end"><button id="csvNoLink">Unduh tanpa link form</button><button id="csvRetry" class="xls">Coba lagi</button></div>`,'');
-  $('csvNoLink').onclick=()=>csvDone(gs,noC,false);
+    <p class="foot" style="margin:0">Coba lagi untuk melanjutkan (link yang sudah jadi tidak dibuat ulang), atau unduh template sekarang. Baris yang belum punya link akan kosong di kolom v9.</p>
+    <div class="ctl" style="justify-content:flex-end"><button id="csvNoLink">Unduh sekarang</button><button id="csvRetry" class="xls">Coba lagi</button></div>`,'');
+  $('csvNoLink').onclick=()=>csvDone(gs,noC,true);
   $('csvRetry').onclick=()=>rmCsvDownload(CSVP.list||gs);
 }
 async function rmCsvDownload(list){
@@ -5218,11 +5249,11 @@ async function rmCsvDownload(list){
   const gs=on.filter(g=>g.contacts.length), noC=on.length-gs.length;CSVP.off=cur.length-on.length;
   if(!gs.length){csvBody(`<p class="foot" style="margin:0">${CSVP.off&&!noC?'Mitra tidak aktif tidak dimasukkan ke template WA.':noC?'Mitra ini belum punya nomor WhatsApp terdaftar (lengkapi di data info perseroan).':'Tidak ada mitra untuk diunduh.'}</p>`,'');return}
   try{
-    const miss=gs.filter(g=>!fuLink(g.mitra));
-    if(miss.length&&fuFormBase()&&apiUrl()){
+    const miss=gs.filter(g=>!rmXlLink(g.mitra));
+    if(miss.length&&apiUrl()){
       if(!UPKEY){
         UPKEY=await new Promise(res=>{
-          csvBody('<p class="foot" style="margin:0">Link form follow up tiap mitra diambil dari Apps Script dan perlu kata sandi unggah (sekali saja). Link ini dimasukkan ke kolom <b>v9 Link Form</b>.</p><input type="password" id="pwdIn" placeholder="Kata sandi unggah" autocomplete="off" style="padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit"><div class="ctl" style="justify-content:flex-end"><button id="pwdNo">Unduh tanpa link form</button><button id="pwdOk" class="xls">Lanjut</button></div>','Kata sandi unggah');
+          csvBody(`<p class="foot" style="margin:0">Akan dibuat <b>${nf(miss.length)} file Excel</b> (satu per mitra) di Google Drive, lalu link-nya dimasukkan ke kolom <b>v9 Link Download Excel</b>. Perlu kata sandi unggah (sekali saja). Link berlaku 3 hari dan bisa dibuka siapa pun yang memilikinya.</p><input type="password" id="pwdIn" placeholder="Kata sandi unggah" autocomplete="off" style="padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit"><div class="ctl" style="justify-content:flex-end"><button id="pwdNo">Unduh tanpa link Excel</button><button id="pwdOk" class="xls">Lanjut</button></div>`,'Kata sandi unggah');
           const inp=$('pwdIn');inp.focus();
           const ok=()=>{const v=inp.value.trim();if(!v){inp.focus();return}res(v)};
           $('pwdOk').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()};
@@ -5231,14 +5262,15 @@ async function rmCsvDownload(list){
         if(my!==CSVP.run)return;
         if(!UPKEY){csvDone(gs,noC,false);return}
       }
-      const t0=Date.now();let tm=null;
-      const paint=()=>csvBody(`<div style="display:flex;gap:12px;align-items:center"><span class="uspin"></span><div><b>Mengambil link form ${nf(miss.length)} mitra…</b><div class="foot">${Math.round((Date.now()-t0)/1000)} detik · mohon tunggu, jangan tutup jendela ini</div></div></div>`,'Memproses');
-      paint();tm=setInterval(()=>{if(my===CSVP.run)paint()},1000);
-      try{
-        await Promise.race([fuEnsureTokens(gs.map(g=>g.mitra)),new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error('Apps Script tidak menjawab dalam 90 detik'),{code:'timeout'})),90000))]);
-      }catch(e){if(e&&e.code==='bad-write-key')UPKEY='';clearInterval(tm);if(my!==CSVP.run)return;csvError(gs,noC,e);return}
+      const t0=Date.now();let done=0,next=0,fail=null;
+      const paint=()=>{if(my===CSVP.run&&!fail)csvBody(`<div style="display:flex;gap:12px;align-items:center"><span class="uspin"></span><div><b>Membuat link Excel ${nf(done)} dari ${nf(miss.length)} mitra…</b><div class="foot">${Math.round((Date.now()-t0)/1000)} detik · mohon tunggu. Menutup jendela ini menghentikan proses.</div></div></div>`,'Memproses')};
+      paint();const tm=setInterval(paint,1000);
+      /* dua unggahan sekaligus; berhenti bila ada galat atau jendela ditutup */
+      const worker=async()=>{while(!fail&&my===CSVP.run&&next<miss.length){const g=miss[next++];try{await rmXlMake(g.mitra);done++;paint()}catch(e){fail=fail||e}}};
+      await Promise.all([worker(),worker()]);
       clearInterval(tm);
       if(my!==CSVP.run)return;
+      if(fail){csvError(gs,noC,fail);return}
     }
     csvDone(gs,noC,true);
   }catch(e){if(my===CSVP.run)csvError(gs,noC,e)}
@@ -5258,7 +5290,7 @@ function renderRemind(){
      <div class="rmk rmk-w"><span>Tanpa nomor WhatsApp</span><b>${nf(noC)}</b><i>lengkapi di data info perseroan</i></div>
    </div>
    <div class="rmfil" role="group" aria-label="Filter mitra">${F.map(([k,l,n])=>`<button data-f="${k}" class="${RMD.f===k?'sel':''}">${l} <b>${nf(n)}</b></button>`).join('')}</div>
-   <p class="foot" style="margin:6px 0 0">Klik <b>Lihat pesan</b> untuk preview. <b>Kirim WA</b> membuka chat WhatsApp kontak terpilih dengan pesan terisi (total pelanggan isolir, jumlah yang sudah di-broadcast CS, rincian hasil broadcast) dan otomatis menyisipkan <b>link form laporan follow up</b> khusus mitra itu. Link form tetap untuk tiap mitra dan tidak kedaluwarsa. Form hanya menampilkan pelanggan isolir milik mitra penerima; hasilnya masuk ke menu <a href="#followup">Hasil Follow Up Mitra</a>.</p>${rmxNote()}`;
+   <p class="foot" style="margin:6px 0 0">Klik <b>Lihat pesan</b> untuk preview. <b>Kirim WA</b> membuka chat WhatsApp kontak terpilih dengan pesan terisi (total pelanggan isolir, jumlah yang sudah di-broadcast CS, rincian hasil broadcast) dan otomatis menyisipkan <b>link download Excel</b> berisi daftar pelanggan khusus mitra itu. Link berlaku 3 hari. Perlu kata sandi unggah (sekali).</p>${rmxNote()}`;
   if($('rmxRetry'))$('rmxRetry').onclick=()=>{RMX.state='idle';rmxLoad(true);renderRemind()};
   $('rmNote').querySelectorAll('.rmfil button').forEach(b=>b.onclick=()=>{RMD.f=b.dataset.f;renderRemind()});
   const q=RMD.q.toLowerCase();
@@ -5373,7 +5405,7 @@ function renderRmPreview(){
   $('rmMC').innerHTML=g.contacts.length?g.contacts.map((x,j)=>`<option value="${j}"${j===ci?' selected':''}>${esc(x[0])}${x[1]?' · '+esc(x[1]):''} · ${esc(x[2])}</option>`).join(''):'<option>Nomor WhatsApp mitra belum terdaftar</option>';
   $('rmMC').disabled=!g.contacts.length;
   $('rmMTo').innerHTML=c?`<b>${esc(c[1]||c[0])}</b><span>${esc(c[0])} · ${esc(c[2])}</span>`:'<b>Belum ada nomor</b><span>lengkapi di data info perseroan</span>';
-  $('rmMAtt').hidden=true;$('rmMLink').hidden=false;$('rmMLink').textContent=RMLINK[rmLinkKey(g)]?'Salin link form':'Ambil link form';$('rmMNote').textContent=RMLINK[rmLinkKey(g)]?'Link form follow up asli sudah dipakai di pesan ini. Link tetap untuk mitra ini, rahasia, dan tidak kedaluwarsa.':'Link form di atas masih contoh. Tekan Ambil link form, atau link diambil otomatis saat Kirim WA / Salin pesan.';
+  $('rmMAtt').hidden=true;$('rmMLink').hidden=false;$('rmMLink').textContent=RMLINK[rmLinkKey(g)]?'Salin link Excel':'Buat link Excel';$('rmMNote').textContent=RMLINK[rmLinkKey(g)]?'Link download Excel asli sudah dipakai di pesan ini. Berlaku 7 hari.':'Link Excel di atas masih contoh. Tekan Buat link Excel, atau link dibuat otomatis saat Kirim WA / Salin pesan.';
   $('rmMB').innerHTML=waFmt(rmText(g,ci,RMLINK[rmLinkKey(g)]||''));
   $('rmMTime').textContent=hhmm(Date.now());
   const isOff=!!rmxOff(g.mitra);$('rmMSend').disabled=!c||isOff;$('rmMCopy').disabled=isOff;
@@ -5387,13 +5419,13 @@ function bindRmPreview(){
   $('rmMLink').onclick=async()=>{
     if(!RMG)return;const l=RMLINK[rmLinkKey(RMG)];
     if(!l){rmRunLink(RMG);return}
-    try{await navigator.clipboard.writeText(l);toast('Link form '+RMG.mitra+' disalin')}
+    try{await navigator.clipboard.writeText(l);toast('Link Excel '+RMG.mitra+' disalin')}
     catch(e){rmStatus('ok',rmOkHtml(l));toast('Tidak bisa menyalin otomatis. Salin link dari kotak di bawah.')}
   };
   $('rmMCopy').onclick=async()=>{
     if(!RMG)return;let l=RMLINK[rmLinkKey(RMG)]||'';
     if(!l){l=await rmRunLink(RMG);if(!l)return}
-    try{await navigator.clipboard.writeText(rmText(RMG,rmCi(RMG),l));toast('Pesan + link form disalin')}catch(e){toast('Tidak bisa menyalin otomatis')}
+    try{await navigator.clipboard.writeText(rmText(RMG,rmCi(RMG),l));toast('Pesan + link Excel disalin')}catch(e){toast('Tidak bisa menyalin otomatis')}
   };  $('rmMX').onclick=()=>RMG&&exportRemind(RMG);
   $('rmMSend').onclick=()=>{if(RMG)sendRemind(RMG,rmCi(RMG))};
 }
@@ -10428,7 +10460,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261129222417,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261130182048,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
