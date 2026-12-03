@@ -7640,7 +7640,7 @@ function siMapData(C){
   if(sel){
     const reps=C.reps.filter(r=>siHp(r.hp)===sel&&r.tanggal<=C.day).sort((a,b)=>a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:0),pts=[],lines=[];
     reps.forEach(r=>{const seq=[],add=(k,g,jam,txt,v,rr)=>{if(!g)return;pts.push({k,g,d:r.tanggal,jam,txt,r:rr||r,v});seq.push([g.lat,g.lng])};
-      (r.sesi||[]).forEach(z=>{const rr=Object.assign({},r,{checkin:z.checkin,checkout:z.checkout,checkin_at:z.checkin_at,checkout_at:z.checkout_at,mitra:z.mitra||r.mitra,stasiun:z.stasiun||r.stasiun,penutup:z.penutup,status:'lengkap'});add('in',siCiGeo(rr),z.checkin_at,'Check-in',null,rr);add('out',siCoGeo(rr),z.checkout_at,'Check-out',null,rr)});
+      (r.sesi||[]).forEach(z=>{const rr=Object.assign({},r,{checkin:z.checkin,checkout:z.checkout,checkin_at:z.checkin_at,checkout_at:z.checkout_at,mitra:z.mitra||r.mitra,stasiun:z.stasiun||r.stasiun,penutup:z.penutup,jarak_rumah:z.jarak_rumah,status:'lengkap'});add('in',siCiGeo(rr),z.checkin_at,'Check-in',null,rr);add('out',siCoGeo(rr),z.checkout_at,'Check-out',null,rr)});
       add('in',siCiGeo(r),r.checkin_at,'Check-in');
       (r.visit||[]).forEach(v=>add('visit',siVGeo(v),v.jam,SI_VT[v.jenis]||v.jenis,v));
       add('out',siCoGeo(r),r.checkout_at,'Check-out');
@@ -7750,7 +7750,7 @@ function siAcOpen(i){
   const r=p.r,c=r.checkin||{},dash=x=>esc(x==null||x===''?'-':x),kv=a=>`<div class="si-kv">${a.map(x=>`<span>${x[0]}</span><b>${x[1]}</b>`).join('')}</div>`;
   const loc=kv([['Titik lokasi',`<a href="${siGm(p.g)}" target="_blank" rel="noopener">Buka di Google Maps</a>`],['Kota / Kab. check-in',dash(c.kota)],['Mitra',dash(r.mitra)],['Stasiun',dash(r.stasiun)]]);
   let b='';
-  if(p.k==='in')b=siPhotos([['Selfie check-in',c.selfie],['Tempat kerja',c.tempat]])+kv([['Lokasi kerja',dash(SI_LOK[c.lokasi]||c.lokasi)],['Check-in',siJam(r.checkin_at)],['Target registrasi',dash((r.rencana||{}).target_reg)],['Region',dash(r.region||r.regional)]])+loc+'<h5>Rencana kegiatan</h5>'+siOl((r.rencana||{}).kegiatan);
+  if(p.k==='in')b=siPhotos([['Selfie check-in',c.selfie],['Tempat kerja',c.tempat]])+kv([['Lokasi kerja',dash(SI_LOK[c.lokasi]||c.lokasi)],['Check-in',siJam(r.checkin_at)],['Jarak dari rumah',r.jarak_rumah!=null?esc(Number(r.jarak_rumah).toLocaleString('id-ID'))+' km':'-'],['Target registrasi',dash((r.rencana||{}).target_reg)],['Region',dash(r.region||r.regional)]])+loc+'<h5>Rencana kegiatan</h5>'+siOl((r.rencana||{}).kegiatan);
   else if(p.k==='visit')b=siVisitBody(p.v)+siPhotos(siVfList(p.v))+loc;
   else b=siPhotos([['Selfie check-out',(r.checkout||{}).selfie]])+kv([['Check-in',siJam(r.checkin_at)],['Check-out',siJam(r.checkout_at)],['Visit',nf((r.visit||[]).length)],['Issue baru',nf((r.issue||[]).length)],['Status laporan',siStatus(r)]])+loc+'<h5>Catatan penutup</h5>'+(r.penutup?`<p>${esc(typeof r.penutup==='string'?r.penutup:JSON.stringify(r.penutup))}</p>`:'<span class="wo-mut">-</span>');
   const el=siAcEl();(document.fullscreenElement||document.body).appendChild(el);
@@ -10657,7 +10657,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261203141712,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261203150245,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */

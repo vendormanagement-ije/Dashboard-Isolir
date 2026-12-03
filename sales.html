@@ -279,7 +279,7 @@ th{background:#f3f5f9;font-size:12px;color:var(--ink2);white-space:nowrap}
 .tm-acl{margin-top:8px;max-height:300px;overflow:auto;border-top:1px solid var(--line2)}.tm-acl button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:8px 2px;margin:0;cursor:pointer}.tm-acl i{flex:none;width:10px;height:10px;border-radius:50%}.tm-acl span{flex:1;min-width:0}.tm-acl b{display:block;font-size:13px}.tm-acl small{display:block;font-size:11.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-acl em{font-style:normal;color:#94a3b8;font-size:18px}
 .tm-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:8px 0}.tm-kv span{color:#64748b}.tm-kv b{font-weight:700;overflow-wrap:anywhere}
 .tm-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0}.tm-ph figure{margin:0}.tm-ph img{display:block;width:100%;height:130px;object-fit:cover;border-radius:10px;background:#e2e8f0}.tm-ph figcaption{font-size:11px;color:#64748b;margin-top:2px}
-#tmMap.tm-fs{position:fixed;inset:0;z-index:9000;margin:0;border-radius:0;overflow:auto;display:flex;flex-direction:column;background:#f4f6fb;padding:12px}#tmMap.tm-fs .tm-host{flex:1;min-height:300px}#tmMap.tm-fs .tm-mapc{height:100%;min-height:300px}#tmMap.tm-fs .tm-acl{max-height:150px}#imPop{z-index:9500}.d-seg{display:flex;background:#e3eafb;border-radius:12px;padding:3px;gap:2px;margin:0 0 12px}
+#tmMap.tm-fs{position:fixed;inset:0;z-index:9000;margin:0;border-radius:0;overflow:auto;display:flex;flex-direction:column;background:#f4f6fb;padding:12px}#tmMap.tm-fs .tm-host{flex:1;min-height:300px}#tmMap.tm-fs .tm-mapc{height:100%;min-height:300px}#tmMap.tm-fs .tm-acl{max-height:150px}#imPop{z-index:9500}.d-home{margin:8px 0 0;font-size:11.5px;color:rgba(255,255,255,.78);text-align:center}.d-seg{display:flex;background:#e3eafb;border-radius:12px;padding:3px;gap:2px;margin:0 0 12px}
 .d-seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:7px 4px;font-weight:700;font-size:13px;color:#475569;cursor:pointer}
 .d-seg button.on{background:#fff;color:#12306b;box-shadow:0 1px 4px rgba(15,42,92,.18)}
 .d-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
@@ -363,7 +363,7 @@ th{background:#f3f5f9;font-size:12px;color:var(--ink2);white-space:nowrap}
 /* achievement registrasi & aktivasi per region (ringkas) */
 .ag-hd{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}.ag-hd h3{margin:0;font-size:13.5px;white-space:nowrap}.ag-hd>div{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden}.ag-hd .sub{margin:1px 0 0;font-size:11.5px;line-height:1.35}
 .ag-fil select{font:inherit;font-size:12px;font-weight:700;color:#12306b;border:1.5px solid #c3ccdb;border-radius:8px;background:#fff;padding:2px 4px;height:28px;width:auto;min-width:0;max-width:100%}.ag-fil{flex:none}
-.ag-lg{display:inline-flex;gap:8px;font-size:11px;color:#64748b;font-weight:600;white-space:nowrap}.ag-lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
+.ag-mg{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}.ag-mg button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:4px 10px;font:700 11.5px system-ui,sans-serif;color:#475569;cursor:pointer;margin:0;width:auto}.ag-mg button.on{background:#12306b;border-color:#12306b;color:#fff}.ag-lg{display:inline-flex;gap:8px;font-size:11px;color:#64748b;font-weight:600;white-space:nowrap}.ag-lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
 .ag-r{display:grid;grid-template-columns:minmax(84px,140px) 1fr;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid var(--line2);border-radius:0;padding:5px 2px;margin:0;cursor:pointer}
 .ag-r:hover,.ag-r:focus-visible{background:#f3f6fd;outline:0}
 .ag-n{display:block;min-width:0;font-size:12.5px;line-height:1.2}.ag-n b{display:block;overflow-wrap:anywhere}.ag-n small{display:block;color:var(--ink3);font-size:10.5px;font-weight:600}
@@ -570,6 +570,9 @@ async function demoApi(a,q){
     const i=D.lap.findIndex(x=>x.id===id),old=i>=0?D.lap[i]:null;
     if(q.stage==='akhir'&&!old)throw new Error('Check-in hari ini belum terkirim');
     const re=q.stage==='pagi'&&old&&old.status==='lengkap'&&r.recheck===true;delete r.recheck;
+    {delete r.jarak_rumah;const hm=(D.home||{})[hp],ck=r.checkin||{},g0=(ck.selfie||{}).geo||(ck.tempat||{}).geo;
+      if(q.stage==='pagi'&&hm&&g0){const R=6371,rd=Math.PI/180,dl=(g0.lat-hm.lat)*rd,dg=(g0.lng-hm.lng)*rd,x=Math.sin(dl/2)**2+Math.cos(hm.lat*rd)*Math.cos(g0.lat*rd)*Math.sin(dg/2)**2;r.jarak_rumah=Math.round(2*R*Math.asin(Math.sqrt(x))*10)/10}
+      else if(old&&old.jarak_rumah!=null&&!re)r.jarak_rumah=old.jarak_rumah}
     Object.assign(r,{id,tanggal:d,hp,checkin_at:re?ts:old?old.checkin_at:ts,status:q.stage==='akhir'||(old&&old.status==='lengkap'&&!re)?'lengkap':'checkin',ditinjau_at:old?old.ditinjau_at||'':'',catatan_review:old?old.catatan_review||'':''});
     if(q.stage==='akhir')r.checkout_at=ts;else if(re)r.checkout_at='';else if(old&&old.checkout_at)r.checkout_at=old.checkout_at;
     if(i>=0)D.lap[i]=r;else D.lap.push(r);
@@ -579,7 +582,7 @@ async function demoApi(a,q){
     D.tl=D.tl.filter(x=>x.laporan_id!==id).concat((r.tl||[]).map((x,k)=>Object.assign({},base,{id:id+'_t'+(k+1),masalah:x.masalah,solusi:x.solusi,pic:x.pic,deadline:x.deadline,status:x.status||'baru',catatan_terakhir:'',updated_at:ts})));
     (r.upd||[]).forEach(u=>{const L=/_i\d+$/.test(u.id)?D.iss:D.tl,o=L.find(x=>x.id===u.id);if(o&&o.laporan_id!==id){o.status=u.status||'proses';if(u.note)o.catatan_terakhir=d+': '+u.note;o.updated_at=ts}});
     {const ex=D.sal.find(s=>hpK(s.h)===hp);if(!ex)D.sal.push({n:r.nama,h:hp,j:r.jabatan||''});else if(r.jabatan)ex.j=r.jabatan}
-    dPut(D);return {ok:true,id,status:r.status,checkin_at:r.checkin_at,checkout_at:r.checkout_at||''}}
+    dPut(D);return {ok:true,id,status:r.status,checkin_at:r.checkin_at,checkout_at:r.checkout_at||'',jarak_rumah:r.jarak_rumah==null?null:r.jarak_rumah}}
   if(a==='sr_img'){return {ok:true,imgs:{}}}
   if(a==='sr_link'){return {ok:true,link:'https://vendormanagement-ije.github.io/Dashboard-Isolir/form.html?t=0123456789abcdef0123456789abcdef01234567'}}
   if(a==='sr_match'){const map={};(q.phones||[]).forEach(p=>{if(/7890$/.test(p))map[p]={status:'active',aktif:addD(todayWib(),-2)};else if(/1111$/.test(p))map[p]={status:'waiting-for-installation',aktif:''}});return {ok:true,map}}
@@ -606,7 +609,9 @@ async function demoApi(a,q){
         g:gv((c.selfie||{}).geo,sd,'in'),sf:(c.selfie||{}).id||'',tf:(c.tempat||{}).id||'',cg:r.checkout_at?gv(so.geo,sd,'out'):null,cf:so.id||'',nv:v.length,
         v:v.map((x,i)=>({k:x.jenis||'',jam:x.jam||'',g:gv(x.geo,sd,'v'+i),x:String(x.nama||x.odp||''),h:String(x.hasil||x.pot||''),f:(Array.isArray(x.fotos)?x.fotos:[(x.foto||{}).a,(x.foto||{}).b]).filter(p=>p&&p.id).map(p=>p.id)})),
         tr:String((r.rencana||{}).target_reg==null?'':(r.rencana||{}).target_reg),kg:((r.rencana||{}).kegiatan||[]).map(String),pn:typeof r.penutup==='string'?r.penutup:''}});
-    return {ok:true,today:d,reps}}  if(a==='sr_im_save'){const r=q.rec,hp=hpK(r.hp);D.iss=D.iss||[];
+    return {ok:true,today:d,reps}}  if(a==='sr_home_get'){const h=((D.home||{})[hpK(q.hp)]);return {ok:true,home:h?{at:h.at}:null}}
+  if(a==='sr_home_set'){D.home=D.home||{};const hp=hpK(q.hp);if(D.home[hp]){const e=new Error('Lokasi rumah sudah terdaftar dan tidak bisa diubah sendiri. Hubungi admin bila perlu menggantinya.');e.code='home-set';throw e}D.home[hp]={lat:+q.lat,lng:+q.lng,at:nowWib()};dPut(D);return {ok:true,at:D.home[hp].at}}
+  if(a==='sr_im_save'){const r=q.rec,hp=hpK(r.hp);D.iss=D.iss||[];
     const same=D.iss.find(x=>x.sumber==='mitra'&&x.hp===hp&&x.status!=='selesai'&&x.mitra===r.mitra&&x.stasiun===r.stasiun&&x.kategori===r.kat);
     if(same)return {ok:true,dup:{id:same.id,poin:same.poin,deadline:same.deadline,status:same.status}};
     const id='im_'+Date.now().toString(36),ts=nowWib();
@@ -759,21 +764,35 @@ const AG_BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus'
 const agLbl=mk=>AG_BLN[+mk.slice(5,7)-1]+' '+mk.slice(0,4);
 function agDays(){const a=[];[X.reg,X.act].forEach(M=>M.forEach(days=>days.forEach((v,d)=>a.push(d))));return a}
 function agMonths(){const s=new Set(agDays().map(d=>d.slice(0,7)).filter(x=>/^\d{4}-\d\d$/.test(x)));s.add((S.today||todayWib()).slice(0,7));return [...s].sort().reverse()}
+/* aktivasi "migrasi / tanpa mitra": (1) tanpa mitra: nama mitra "(Tanpa mitra)"; (2) migrasi: stasiun yang punya aktivasi tetapi tidak pernah punya registrasi
+ * pada seluruh data yang ada (pelanggan pindahan, bukan hasil registrasi baru). Dikeluarkan dari tampilan secara bawaan; registrasi tidak terpengaruh. */
+function agMigSet(){
+  if(X.migAt===X.at&&X.mig)return X.mig;
+  const s=new Set();
+  X.act.forEach((days,key)=>{
+    const mi=key.slice(0,key.indexOf('\u0001'));
+    if(/^\(tanpa mitra\)/i.test(mi)){s.add(key);return}
+    const r=X.reg.get(key);let tr=0;if(r)r.forEach(v=>tr+=v);
+    if(!tr)s.add(key);
+  });
+  X.mig=s;X.migAt=X.at;return s;
+}
 function agCalc(mk){
-  const G=new Map(AG_RG.map(g=>[g,{g,reg:0,akt:0,mt:new Map()}]));let lain=0;
+  const G=new Map(AG_RG.map(g=>[g,{g,reg:0,akt:0,mt:new Map()}]));let lain=0,exc=0;const MG=agMigSet();
   const add=(M,f)=>M.forEach((days,key)=>{
     let n=0;days.forEach((v,d)=>{if(d.slice(0,7)===mk)n+=v});if(!n)return;
+    if(f==='akt'&&MG.has(key)){exc+=n;if(!S.agAll)return}
     const mi=key.slice(0,key.indexOf('\u0001')),rg=X.rgk.get(key)||(X.snap.get(key)||{}).rg||(X.rg&&X.rg.get(mi))||'',o=G.get(rg);
     if(!o){lain+=n;return}
     let m=o.mt.get(mi);if(!m)o.mt.set(mi,m={mi,reg:0,akt:0});m[f]+=n;o[f]+=n});
   add(X.reg,'reg');add(X.act,'akt');
-  return {L:[...G.values()].sort((a,b)=>b.reg-a.reg||b.akt-a.akt||a.g.localeCompare(b.g)),lain};
+  return {L:[...G.values()].sort((a,b)=>b.reg-a.reg||b.akt-a.akt||a.g.localeCompare(b.g)),lain,exc};
 }
 function agRange(mk){const last=new Date(+mk.slice(0,4),+mk.slice(5,7),0).getDate();return fmtD(mk+'-01')+' – '+fmtD(mk+'-'+String(last).padStart(2,'0'))}
 function agCard(){
   const cur=(S.today||todayWib()).slice(0,7),head=(p,sel,rg)=>`<div class="ag-hd"><div><h3 title="${esc(rg||'')}">Achievement Region</h3>${p}</div>${sel||''}</div>`;
   if(!X.at)return `<section class="d-card" id="dAch">${head('')}</section>`;
-  const ms=agMonths(),mk=ms.includes(S.am)?S.am:cur,{L,lain}=agCalc(mk),first=agDays().sort()[0]||'';
+  const ms=agMonths(),mk=ms.includes(S.am)?S.am:cur,{L,lain,exc}=agCalc(mk),first=agDays().sort()[0]||'',allN=exc;
   const mx=Math.max(1,...L.map(o=>Math.max(o.reg,o.akt))),wd=v=>v?Math.max(2,v/mx*100):0;
   const sel=`<label class="ag-fil"><select id="agM" aria-label="Pilih bulan">${ms.map(m=>`<option value="${m}"${m===mk?' selected':''}>${esc(agLbl(m).replace(/^(\w{3})\w*/,'$1'))}</option>`).join('')}</select></label>`;
   const part=first&&first.slice(0,7)===mk&&first.slice(8)!=='01';
@@ -781,7 +800,8 @@ function agCard(){
     <span class="ag-bs"><span class="ag-b"><span><i style="width:${wd(o.reg)}%;background:#2563eb"></i></span><b>${nf(o.reg)}</b></span><span class="ag-b"><span><i style="width:${wd(o.akt)}%;background:#0d9488"></i></span><b>${nf(o.akt)}</b></span></span></button>`;
   return `<section class="d-card" id="dAch">${head(`<span class="ag-lg"><span><i style="background:#2563eb"></i>Reg</span><span><i style="background:#0d9488"></i>Akt</span></span>`,sel,`${agRange(mk)} · urut registrasi terbesar`)}
     ${L.map(row).join('')}
-    ${part?`<p class="ag-ft">Data bulan ini baru tercatat mulai ${esc(fmtD(first))}.</p>`:''}${lain?`<p class="ag-ft">Belum termasuk ${nf(lain)} registrasi + aktivasi tanpa region.</p>`:''}</section>`;
+    <div class="ag-mg" role="group" aria-label="Aktivasi migrasi atau tanpa mitra"><button type="button" data-agall="0" class="${S.agAll?'':'on'}" title="Aktivasi dari stasiun yang tidak pernah punya registrasi (migrasi) dan aktivasi tanpa mitra tidak dihitung">Tanpa migrasi / tanpa mitra</button><button type="button" data-agall="1" class="${S.agAll?'on':''}">Tampilkan semua</button></div>
+    ${allN?`<p class="ag-ft">${S.agAll?'Termasuk':'Tidak termasuk'} ${nf(allN)} aktivasi migrasi / tanpa mitra.</p>`:''}${part?`<p class="ag-ft">Data bulan ini baru tercatat mulai ${esc(fmtD(first))}.</p>`:''}${lain?`<p class="ag-ft">Belum termasuk ${nf(lain)} registrasi + aktivasi tanpa region.</p>`:''}</section>`;
 }
 function agPop(g){
   const cur=(S.today||todayWib()).slice(0,7),mk=agMonths().includes(S.am)?S.am:cur,o=agCalc(mk).L.find(x=>x.g===g);if(!o)return;
@@ -792,6 +812,7 @@ function agPop(g){
 function agWire(){
   const m=$('agM');if(m)m.onchange=()=>{S.am=m.value;renderDash();const n=$('agM');if(n)n.focus({preventScroll:true})};
   document.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>agPop(b.dataset.ag));
+  document.querySelectorAll('[data-agall]').forEach(b=>b.onclick=()=>{S.agAll=b.dataset.agall==='1';renderDash()});
 }
 /* ---------- waktu berangkat ke tempat kerja ---------- */
 function brkSet(act){
@@ -1241,7 +1262,7 @@ async function sendPagi(){
   if(S.busy)return;S.busy=true;
   try{await flushPhotos();
     if(!R.checkin.kota){const g=(R.checkin.selfie||R.checkin.tempat||{}).geo;if(g){prog('Mencari nama kota…');const k=await revGeo(g.lat,g.lng);if(k){R.checkin.kota=k;save()}}}
-    prog('Mengirim check-in…');const r=await api('sr_submit',{stage:'pagi',rec:clean(R)});R.sent.pagi=r.checkin_at||nowWib();R.recheck=false;save();prog('');toast('Check-in terkirim. Lanjutkan laporan sepanjang hari.');S.step=2;render();scrollTo(0,0)}
+    prog('Mengirim check-in…');const r=await api('sr_submit',{stage:'pagi',rec:clean(R)});R.sent.pagi=r.checkin_at||nowWib();R.recheck=false;save();prog('');toast('Check-in terkirim'+(r.jarak_rumah!=null?' · jarak dari rumah '+Number(r.jarak_rumah).toLocaleString('id-ID')+' km':'')+'. Lanjutkan laporan sepanjang hari.');S.step=2;render();scrollTo(0,0)}
   catch(err){prog('');toast(err.message||String(err))}finally{S.busy=false}
 }
 async function sendAkhir(){
@@ -1986,7 +2007,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261203142418,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
+PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261203150924,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
   manifest:{name:'Daily Report Sales Internal Starlite',short_name:'Daily Report',description:'Laporan harian sales internal Starlite: absensi, briefing, visit, issue, dan evaluasi',
     start_url:'sales.html?'+(T?'t='+encodeURIComponent(T)+'&':'')+'pwa=1',scope:'sales.html',
     icons:[{src:'sales-icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'sales-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'sales-icon-512-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},
@@ -2029,6 +2050,41 @@ async function loadTeam(force){
 const dIni=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 const dBar=(lab,n,max,c,sub)=>`<div class="d-br"><span>${esc(lab)}${sub?`<small class="foot" style="display:block">${esc(sub)}</small>`:''}</span><div class="d-bt"><i style="width:${max?Math.max(n?4:0,Math.round(n/max*100)):0}%;background:${c}"></i></div><b>${nf(n)}</b></div>`;
 /* timeline singkat laporan hari ini + pengingat check-out, tampil di kartu sapaan */
+/* ---------- lokasi rumah petugas (didaftarkan sekali, dipakai server untuk menghitung jarak rumah ke lokasi check-in) ---------- */
+function loadHome(){
+  if(S.homeBusy||!S.me||S.me.ho||S.home!==undefined)return;
+  S.homeBusy=true;
+  api('sr_home_get',{hp:S.me.h}).then(r=>{S.home=r.home||null}).catch(()=>{S.home=null;S.homeErr=1}).finally(()=>{S.homeBusy=false;if(S.tab==='dash')renderDash()});
+}
+function homeBox(){
+  if(!S.me||S.me.ho)return '';
+  if(S.home===undefined){loadHome();return ''}
+  if(S.homeErr)return '';
+  return S.home?`<div class="d-home">Lokasi rumah sudah terdaftar</div>`:`<button type="button" class="d-skip" id="dHome">Daftar lokasi rumah (isi sekali saja)</button>`;
+}
+function homeOpen(){
+  let pos=null;
+  imShow('Daftar lokasi rumah','Cukup sekali',`<p style="margin:0 0 8px">Lokasi rumah dipakai <b>hanya untuk menghitung jarak dari rumah ke lokasi check-in</b> Anda setiap hari. Koordinat rumah tidak ditampilkan di dashboard atau ke sales lain; yang terlihat hanya jarak (km).</p>
+    <p style="margin:0 0 8px"><b>Dilakukan sekali saja dan tidak bisa diubah sendiri.</b> Pastikan Anda sedang berada di rumah, GPS aktif, dan izinkan akses lokasi.</p>
+    <div id="hmSt" class="foot" style="margin:8px 0" aria-live="polite"></div>
+    <div class="row"><button type="button" class="btn" id="hmGet">Ambil lokasi saya sekarang</button><button type="button" class="btn ok" id="hmSave" hidden>Simpan sebagai lokasi rumah</button></div><div class="err" id="hmErr" hidden></div>`);
+  const st=$('hmSt'),er=$('hmErr');
+  $('hmGet').onclick=()=>{
+    er.hidden=true;
+    if(!navigator.geolocation){er.hidden=false;er.textContent='Browser tidak mendukung lokasi.';return}
+    st.textContent='Mencari lokasi GPS… mohon tunggu.';$('hmSave').hidden=true;
+    navigator.geolocation.getCurrentPosition(p=>{
+      pos={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy)};
+      st.innerHTML=`Lokasi ditemukan, akurasi ±${pos.acc} m. ${pos.acc>300?'<b>Akurasi kurang baik, ambil ulang di tempat terbuka atau dekat jendela.</b>':'Jika sudah benar, simpan.'}`;
+      $('hmSave').hidden=pos.acc>300;
+    },e=>{st.textContent='';er.hidden=false;er.textContent=e.code===1?'Izin lokasi ditolak. Izinkan lokasi untuk situs ini, lalu coba lagi.':'Lokasi belum ditemukan. Pastikan GPS aktif.'},{enableHighAccuracy:true,timeout:25000,maximumAge:0});
+  };
+  $('hmSave').onclick=async()=>{
+    if(!pos)return;const b=$('hmSave');b.disabled=true;er.hidden=true;
+    try{const r=await api('sr_home_set',{hp:S.me.h,nama:S.me.n,jabatan:S.me.j,lat:pos.lat,lng:pos.lng,acc:pos.acc});S.home={at:r.at};imClose();toast('Lokasi rumah tersimpan');renderDash()}
+    catch(e){b.disabled=false;er.hidden=false;er.textContent=e.message||String(e);if(e.code==='home-set'){S.home={at:''};}}
+  };
+}
 function newCheckin(){
   if(!R||!R.sent||!R.sent.akhir)return;
   if(!confirm('Mulai check-in baru hari ini? Check-in dan check-out sebelumnya tetap tersimpan di laporan hari ini.'))return;
@@ -2062,7 +2118,7 @@ function renderDash(){
   const todays=reps.filter(r=>r.d===today),tdIn=new Set(todays.map(r=>r.sid)).size,tdAll=Math.max(S.sales.length,S.teamN||0,tdIn,1);
   let h=me.ho?hoHero(today,T,tdIn,tdAll):`<section class="d-hero"><div><div class="d-top"><h2>Halo, ${esc(first)}</h2><span class="d-eye">${esc(fmtD(today))}</span></div><p>${esc(cta[1])}</p>
     ${T?`<div class="d-pgr"><div class="d-pg" title="${tdIn} dari ${tdAll}"><i style="width:${Math.round(tdIn/tdAll*100)}%"></i></div><span><b>${nf(tdIn)}/${nf(tdAll)}</b> check-in hari ini</span></div>`:''}</div>
-    <button type="button" class="d-cta" id="dGo">${esc(cta[0])}<span aria-hidden="true">→</span></button>${pre==='depart'?'<button type="button" class="d-skip" id="dSkip">Sudah di tempat kerja? Langsung check-in</button>':''}${dHeroInfo(st)}</section>`;
+    <button type="button" class="d-cta" id="dGo">${esc(cta[0])}<span aria-hidden="true">→</span></button>${pre==='depart'?'<button type="button" class="d-skip" id="dSkip">Sudah di tempat kerja? Langsung check-in</button>':''}${homeBox()}${dHeroInfo(st)}</section>`;
   if(!me.ho)h+=imCard();
   h+=agCard();
   if(!T){
@@ -2377,6 +2433,7 @@ function wireDash(){
   const rmE=$('dRm');if(rmE)rmE.addEventListener('toggle',()=>{S.rmOpen=rmE.open});
   const go=$('dGo');if(go)go.onclick=()=>{S.tab='lap';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='lap'));if(R&&R.sent&&R.sent.akhir)S.step=5;else if(R&&R.sent&&R.sent.pagi)S.step=Math.max(2,S.step);else S.step=!R.checkin.selfie||!R.checkin.tempat?0:Math.min(1,S.step);render();scrollTo(0,0)};
   {const sk=$('dSkip');if(sk)sk.onclick=()=>{S.tab='lap';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='lap'));S.step=0;render();const e=document.querySelector('.brk.arr');if(e)e.scrollIntoView({block:'start'})}}
+  const hmB=$('dHome');if(hmB)hmB.onclick=homeOpen;
   const re0=$('dRe');if(re0)re0.onclick=e=>{e.preventDefault();newCheckin()};
   const rt=$('dRetry');if(rt)rt.onclick=()=>{S.teamErr='';loadTeam(true);renderDash()};
   document.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{S.dp=b.dataset.dp;renderDash()});
