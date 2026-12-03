@@ -262,7 +262,7 @@ th{background:#f3f5f9;font-size:12px;color:var(--ink2);white-space:nowrap}
 .d-cta:hover{transform:translateY(-1px)}.d-cta:active{transform:scale(.98)}
 @media(max-width:480px){.d-cta{width:100%;justify-content:center}}
 .d-pg{height:8px;border-radius:999px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden}.d-pg i{display:block;height:100%;background:#fff;border-radius:999px}
-.tm-card{padding:13px 14px 12px}.tm-r1{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px}.tm-t{display:flex;align-items:center;gap:8px;min-width:0}.tm-t h3{margin:0;font-size:14px}
+.tm-card{padding:12px 14px 12px}.tm-r1{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}.tm-r1 h3{margin:0;font-size:14px;white-space:nowrap;flex:none}.tm-r1 select{flex:1 1 0;min-width:0;max-width:none}.tm-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0!important;width:34px;height:32px}.tm-sub{margin:8px 0 0;font-size:11.5px;color:#64748b;line-height:1.35}.tm-lv{flex:none}.tm-t{display:flex;align-items:center;gap:8px;min-width:0}.tm-t h3{margin:0;font-size:14px}
 .tm-lv{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:2px 10px 2px 8px;font:800 11.5px system-ui,sans-serif;color:#64748b;cursor:pointer}.tm-lv i{width:9px;height:9px;border-radius:50%;background:#94a3b8}.tm-lv.on{border-color:#86d9a3;color:#15803d;background:#effaf3}.tm-lv.on i{background:#16a34a;animation:tmlv 1.6s ease-out infinite}.tm-lv.err{border-color:#f3b4ae;color:#b42318;background:#fdecea}.tm-lv.err i{background:#dc2626;animation:none}@keyframes tmlv{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
 .tm-ctl{display:flex;align-items:center;gap:6px;min-width:0}.tm-ctl select{min-width:0;max-width:170px;font:inherit;font-size:13px;font-weight:700;color:#0f1b3d;border:1.5px solid #c3ccdb;border-radius:10px;background:#fff;padding:7px 8px}.tm-b{white-space:nowrap;font:inherit;font-size:13px;font-weight:700;color:#0f1b3d;background:#fff;border:1.5px solid #c3ccdb;border-radius:10px;padding:7px 11px;cursor:pointer;margin:0;width:auto}.tm-b.pri{background:#0f2a5c;border-color:#0f2a5c;color:#fff}
 .tm-r2{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:#64748b}.tm-r2 p{margin:0;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-r2 span{white-space:nowrap;flex:none}
@@ -361,14 +361,14 @@ th{background:#f3f5f9;font-size:12px;color:var(--ink2);white-space:nowrap}
 .d-me{font-size:10px;font-weight:800;background:#e8eefc;color:#1d4ed8;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
 .d-on{font-size:10px;font-weight:800;background:#e6f4ea;color:#15803d;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
 /* achievement registrasi & aktivasi per region (ringkas) */
-.ag-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:4px}.ag-hd h3{margin:0;font-size:14px}.ag-hd>div{flex:1 1 180px;min-width:0}.ag-hd .sub{margin:1px 0 0;font-size:11.5px;line-height:1.35}
-.ag-fil select{font:inherit;font-size:12.5px;font-weight:700;color:#12306b;border:1.5px solid #c3ccdb;border-radius:8px;background:#fff;padding:3px 6px;max-width:100%}
-.ag-lg{display:inline-flex;gap:10px;margin-left:6px;font-weight:600}.ag-lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
+.ag-hd{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}.ag-hd h3{margin:0;font-size:13.5px;white-space:nowrap}.ag-hd>div{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden}.ag-hd .sub{margin:1px 0 0;font-size:11.5px;line-height:1.35}
+.ag-fil select{font:inherit;font-size:12px;font-weight:700;color:#12306b;border:1.5px solid #c3ccdb;border-radius:8px;background:#fff;padding:2px 4px;height:28px;width:auto;min-width:0;max-width:100%}.ag-fil{flex:none}
+.ag-lg{display:inline-flex;gap:8px;font-size:11px;color:#64748b;font-weight:600;white-space:nowrap}.ag-lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
 .ag-r{display:grid;grid-template-columns:minmax(84px,140px) 1fr;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid var(--line2);border-radius:0;padding:5px 2px;margin:0;cursor:pointer}
 .ag-r:hover,.ag-r:focus-visible{background:#f3f6fd;outline:0}
 .ag-n{display:block;min-width:0;font-size:12.5px;line-height:1.2}.ag-n b{display:block;overflow-wrap:anywhere}.ag-n small{display:block;color:var(--ink3);font-size:10.5px;font-weight:600}
 .ag-bs{display:grid;gap:2px;min-width:0}.ag-b{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.ag-b span{display:block;background:#eef1f5;border-radius:999px;height:7px;overflow:hidden}.ag-b i{display:block;height:100%;border-radius:999px;transition:width .3s}.ag-b b{font-size:11.5px;line-height:1.1;min-width:42px;text-align:right}
-.rk-st{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin:3px 6px 0 0;line-height:1.3;white-space:nowrap}.rk-st.ok{background:#e6f4ea;color:#15803d}.rk-st.mid{background:#fdf3e4;color:#b45309}.rk-st.no{background:#fdecea;color:#b42318}
+.rk-st{display:inline-block;max-width:100%;font-size:10.5px;font-weight:800;border-radius:10px;padding:2px 8px;margin:3px 6px 0 0;line-height:1.25;white-space:normal;overflow-wrap:anywhere}.rk-st.ok{background:#e6f4ea;color:#15803d}.rk-st.mid{background:#fdf3e4;color:#b45309}.rk-st.no{background:#fdecea;color:#b42318}
 .ag-ft{margin:3px 0 0;font-size:10.5px;color:var(--ink3)}
 .d-br{display:grid;grid-template-columns:138px 1fr 34px;gap:8px;align-items:center;margin:7px 0;font-size:12.5px}
 .d-bt{background:#eef1f5;border-radius:999px;height:9px;overflow:hidden}.d-bt i{display:block;height:100%;border-radius:999px}
@@ -569,8 +569,9 @@ async function demoApi(a,q){
   if(a==='sr_submit'){const r=JSON.parse(JSON.stringify(q.rec)),hp=hpK(r.hp),id=d+'_'+hp,ts=nowWib();
     const i=D.lap.findIndex(x=>x.id===id),old=i>=0?D.lap[i]:null;
     if(q.stage==='akhir'&&!old)throw new Error('Check-in hari ini belum terkirim');
-    Object.assign(r,{id,tanggal:d,hp,checkin_at:old?old.checkin_at:ts,status:q.stage==='akhir'||(old&&old.status==='lengkap')?'lengkap':'checkin',ditinjau_at:old?old.ditinjau_at||'':'',catatan_review:old?old.catatan_review||'':''});
-    if(q.stage==='akhir')r.checkout_at=ts;else if(old&&old.checkout_at)r.checkout_at=old.checkout_at;
+    const re=q.stage==='pagi'&&old&&old.status==='lengkap'&&r.recheck===true;delete r.recheck;
+    Object.assign(r,{id,tanggal:d,hp,checkin_at:re?ts:old?old.checkin_at:ts,status:q.stage==='akhir'||(old&&old.status==='lengkap'&&!re)?'lengkap':'checkin',ditinjau_at:old?old.ditinjau_at||'':'',catatan_review:old?old.catatan_review||'':''});
+    if(q.stage==='akhir')r.checkout_at=ts;else if(re)r.checkout_at='';else if(old&&old.checkout_at)r.checkout_at=old.checkout_at;
     if(i>=0)D.lap[i]=r;else D.lap.push(r);
     const base={laporan_id:id,tanggal:d,sales:r.nama,hp,mitra:r.mitra,stasiun:r.stasiun};
     const keepI=Object.fromEntries(D.iss.map(x=>[x.id,x])),keepT=Object.fromEntries(D.tl.map(x=>[x.id,x]));
@@ -770,15 +771,15 @@ function agCalc(mk){
 }
 function agRange(mk){const last=new Date(+mk.slice(0,4),+mk.slice(5,7),0).getDate();return fmtD(mk+'-01')+' – '+fmtD(mk+'-'+String(last).padStart(2,'0'))}
 function agCard(){
-  const cur=(S.today||todayWib()).slice(0,7),head=(p,sel)=>`<div class="ag-hd"><div><h3>Achievement Registrasi &amp; Aktivasi per Region</h3><p class="sub">${p}</p></div>${sel||''}</div>`;
-  if(!X.at)return `<section class="d-card" id="dAch">${head('Memuat data…')}</section>`;
+  const cur=(S.today||todayWib()).slice(0,7),head=(p,sel,rg)=>`<div class="ag-hd"><div><h3 title="${esc(rg||'')}">Achievement Region</h3>${p}</div>${sel||''}</div>`;
+  if(!X.at)return `<section class="d-card" id="dAch">${head('')}</section>`;
   const ms=agMonths(),mk=ms.includes(S.am)?S.am:cur,{L,lain}=agCalc(mk),first=agDays().sort()[0]||'';
   const mx=Math.max(1,...L.map(o=>Math.max(o.reg,o.akt))),wd=v=>v?Math.max(2,v/mx*100):0;
-  const sel=`<label class="ag-fil"><select id="agM" aria-label="Pilih bulan">${ms.map(m=>`<option value="${m}"${m===mk?' selected':''}>${esc(agLbl(m))}${m===cur?' (berjalan)':''}</option>`).join('')}</select></label>`;
+  const sel=`<label class="ag-fil"><select id="agM" aria-label="Pilih bulan">${ms.map(m=>`<option value="${m}"${m===mk?' selected':''}>${esc(agLbl(m).replace(/^(\w{3})\w*/,'$1'))}</option>`).join('')}</select></label>`;
   const part=first&&first.slice(0,7)===mk&&first.slice(8)!=='01';
   const row=(o,i)=>`<button type="button" class="ag-r" data-ag="${esc(o.g)}" title="${esc(o.g)}: ${nf(o.mt.size)} mitra. Ketuk untuk melihat per mitra"><span class="ag-n"><b>${i+1}. ${esc(o.g)}</b><small>${nf(o.mt.size)} mitra</small></span>
     <span class="ag-bs"><span class="ag-b"><span><i style="width:${wd(o.reg)}%;background:#2563eb"></i></span><b>${nf(o.reg)}</b></span><span class="ag-b"><span><i style="width:${wd(o.akt)}%;background:#0d9488"></i></span><b>${nf(o.akt)}</b></span></span></button>`;
-  return `<section class="d-card" id="dAch">${head(`${agRange(mk)} &middot; urut registrasi terbesar<span class="ag-lg"><span><i style="background:#2563eb"></i>Registrasi</span><span><i style="background:#0d9488"></i>Aktivasi</span></span>`,sel)}
+  return `<section class="d-card" id="dAch">${head(`<span class="ag-lg"><span><i style="background:#2563eb"></i>Reg</span><span><i style="background:#0d9488"></i>Akt</span></span>`,sel,`${agRange(mk)} · urut registrasi terbesar`)}
     ${L.map(row).join('')}
     ${part?`<p class="ag-ft">Data bulan ini baru tercatat mulai ${esc(fmtD(first))}.</p>`:''}${lain?`<p class="ag-ft">Belum termasuk ${nf(lain)} registrasi + aktivasi tanpa region.</p>`:''}</section>`;
 }
@@ -1136,7 +1137,7 @@ function stepKirim(){
     <h3>Absensi check-out</h3><div class="up">${phBox('checkout.selfie','Selfie check-out',1,'user')}</div>
     <label class="f">Catatan penutup <i>opsional</i></label>${txt('penutup',R.penutup,'Hal lain yang perlu diketahui atasan')}
     ${pend?`<div class="note warn">${pend} foto belum terunggah. Foto akan diunggah ulang saat laporan dikirim.</div>`:''}
-    ${R.sent.akhir?`<div class="note ok">Laporan lengkap terkirim pukul ${jam(R.sent.akhir)}. Anda masih bisa memperbaiki dan mengirim ulang hari ini.</div>`:''}
+    ${R.sent.akhir?`<div class="note ok">Laporan lengkap terkirim pukul ${jam(R.sent.akhir)}. Anda masih bisa memperbaiki dan mengirim ulang hari ini.<div style="margin-top:8px"><button type="button" class="btn sec sm" id="bRe">Check-in lagi (sesi baru)</button></div></div>`:''}
     <div class="row" style="margin-top:14px"><button class="btn ok" id="bSend">${R.sent.akhir?'Kirim ulang laporan':'Kirim laporan & check-out'}</button></div></section>`;
 }
 const CST={active:'Aktif','waiting-for-installation':'Menunggu instalasi','waiting-first-payment':'Menunggu pembayaran pertama',suspend:'Isolir','ready-to-dismantle':'Ready to dismantle',dismantling:'Dismantling',dismantled:'Dismantled'};
@@ -1188,7 +1189,7 @@ function render(){
   $('bNext').textContent=pagiPending?'Kirim check-in':S.step===5?'Kirim laporan':'Lanjut ›';
   $('bNext').className='btn'+(pagiPending||S.step===5?' ok':'');
   $('bInfo').textContent=R.sent.akhir?'Laporan terkirim '+jam(R.sent.akhir):R.sent.pagi?'Check-in '+jam(R.sent.pagi):'Belum check-in';
-  if(S.step===5)$('bSend').onclick=sendAkhir;
+  if(S.step===5){$('bSend').onclick=sendAkhir;const re1=$('bRe');if(re1)re1.onclick=newCheckin}
   const st=document.querySelector('.steps .on');if(st)st.scrollIntoView({block:'nearest',inline:'center'});
 }
 function go(i){
@@ -1240,7 +1241,7 @@ async function sendPagi(){
   if(S.busy)return;S.busy=true;
   try{await flushPhotos();
     if(!R.checkin.kota){const g=(R.checkin.selfie||R.checkin.tempat||{}).geo;if(g){prog('Mencari nama kota…');const k=await revGeo(g.lat,g.lng);if(k){R.checkin.kota=k;save()}}}
-    prog('Mengirim check-in…');const r=await api('sr_submit',{stage:'pagi',rec:clean(R)});R.sent.pagi=r.checkin_at||nowWib();save();prog('');toast('Check-in terkirim. Lanjutkan laporan sepanjang hari.');S.step=2;render();scrollTo(0,0)}
+    prog('Mengirim check-in…');const r=await api('sr_submit',{stage:'pagi',rec:clean(R)});R.sent.pagi=r.checkin_at||nowWib();R.recheck=false;save();prog('');toast('Check-in terkirim. Lanjutkan laporan sepanjang hari.');S.step=2;render();scrollTo(0,0)}
   catch(err){prog('');toast(err.message||String(err))}finally{S.busy=false}
 }
 async function sendAkhir(){
@@ -1985,7 +1986,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261203114818,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
+PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261203142418,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
   manifest:{name:'Daily Report Sales Internal Starlite',short_name:'Daily Report',description:'Laporan harian sales internal Starlite: absensi, briefing, visit, issue, dan evaluasi',
     start_url:'sales.html?'+(T?'t='+encodeURIComponent(T)+'&':'')+'pwa=1',scope:'sales.html',
     icons:[{src:'sales-icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'sales-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'sales-icon-512-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},
@@ -2028,6 +2029,13 @@ async function loadTeam(force){
 const dIni=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 const dBar=(lab,n,max,c,sub)=>`<div class="d-br"><span>${esc(lab)}${sub?`<small class="foot" style="display:block">${esc(sub)}</small>`:''}</span><div class="d-bt"><i style="width:${max?Math.max(n?4:0,Math.round(n/max*100)):0}%;background:${c}"></i></div><b>${nf(n)}</b></div>`;
 /* timeline singkat laporan hari ini + pengingat check-out, tampil di kartu sapaan */
+function newCheckin(){
+  if(!R||!R.sent||!R.sent.akhir)return;
+  if(!confirm('Mulai check-in baru hari ini? Check-in dan check-out sebelumnya tetap tersimpan di laporan hari ini.'))return;
+  R.sesi=(R.sesi||[]).concat([{checkin:R.checkin,checkin_at:R.sent.pagi,checkout:R.checkout,checkout_at:R.sent.akhir,mitra:R.mitra,stasiun:R.stasiun,penutup:R.penutup}]);
+  R.checkin={lokasi:'',selfie:null,tempat:null};R.checkout={selfie:null};R.penutup='';R.sent={pagi:'',akhir:''};R.recheck=true;
+  S.tab='lap';S.step=0;save();document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='lap'));render();scrollTo(0,0);toast('Check-in baru dimulai. Ambil selfie dan foto tempat kerja.');
+}
 function dHeroInfo(st){
   if(!R)return '';
   let ev=[];try{ev=siTlEvents({stepT:R.stepT,checkin_at:R.sent&&R.sent.pagi,checkout_at:R.sent&&R.sent.akhir,checkin:R.checkin,mitra:R.mitra,stasiun:R.stasiun,visit:R.visit||[]})}catch(e){}
@@ -2040,7 +2048,7 @@ function dHeroInfo(st){
     let left=[];try{const e=checks();e.forEach((x,i)=>{if(i>=2&&x.length)left.push(STEPS[i][1])})}catch(x){}
     const ci=R.sent.pagi,mins=ci&&/T/.test(ci)?Math.max(0,Math.round((Date.parse(nowWib()+'Z')-Date.parse(String(ci).slice(0,19)+'Z'))/6e4)):null;
     rm=pn('warn','Jangan lupa check-out di akhir hari',`${mins!=null?`Anda sudah bekerja ${gp(mins)} dan mencatat ${nf((R.visit||[]).length)} visit. `:''}Laporan baru dianggap selesai setelah Anda membuka <b>Laporan hari ini &rarr; langkah 6 Kirim</b>, lalu menekan <b>Kirim laporan</b>. ${left.length?`Yang masih perlu dilengkapi: <b>${esc(left.join(', '))}</b>.`:'Semua langkah sudah lengkap, tinggal kirim laporan.'}`)}
-  else{rm=pn('ok','Laporan hari ini sudah selesai',`Check-out tercatat pukul ${esc(jam(R.sent.akhir))}. Terima kasih, sampai bertemu besok!`)}
+  else{rm=pn('ok','Laporan hari ini sudah selesai',`<button type="button" class="btn sec sm" id="dRe" style="float:right;margin:0 0 6px 8px">Check-in lagi</button>Check-out tercatat pukul ${esc(jam(R.sent.akhir))}. Terima kasih, sampai bertemu besok!`)}
   return `<div class="d-hx">${tl}${rm}</div>`;
 }
 function renderDash(){
@@ -2071,7 +2079,7 @@ function renderDash(){
   const L=[...by.values()];
   const rn=new Set(L.map(o=>o.n.trim().toLowerCase())),never=S.sales.filter(s=>!rn.has(String(s.n).trim().toLowerCase()));
   h+=`<section class="d-card" id="dRank">${dRankHtml(L,never,from,today)}</section>`;
-  if(me.ho)h+=tmCard();
+  h+=tmCard();
   if(me.ho)h+=hoImCard();
   h+=`<div class="d-kp">
     <button type="button" class="d-k" data-kpi="rep" style="--c:#1d4ed8"><i class="d-kc">›</i><span>Laporan</span><b>${nf(P.length)}</b><small>${nf(petugasP)} petugas</small></button>
@@ -2369,6 +2377,7 @@ function wireDash(){
   const rmE=$('dRm');if(rmE)rmE.addEventListener('toggle',()=>{S.rmOpen=rmE.open});
   const go=$('dGo');if(go)go.onclick=()=>{S.tab='lap';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='lap'));if(R&&R.sent&&R.sent.akhir)S.step=5;else if(R&&R.sent&&R.sent.pagi)S.step=Math.max(2,S.step);else S.step=!R.checkin.selfie||!R.checkin.tempat?0:Math.min(1,S.step);render();scrollTo(0,0)};
   {const sk=$('dSkip');if(sk)sk.onclick=()=>{S.tab='lap';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='lap'));S.step=0;render();const e=document.querySelector('.brk.arr');if(e)e.scrollIntoView({block:'start'})}}
+  const re0=$('dRe');if(re0)re0.onclick=e=>{e.preventDefault();newCheckin()};
   const rt=$('dRetry');if(rt)rt.onclick=()=>{S.teamErr='';loadTeam(true);renderDash()};
   document.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{S.dp=b.dataset.dp;renderDash()});
   dRankWire();if(S.team)dPhotoFill();
@@ -2398,7 +2407,8 @@ function tmData(){
   const C=tmCalc(),sel=TM.sel&&C.by.has(TM.sel)?TM.sel:'';
   if(sel){
     const rs=C.by.get(sel).r,pts=[],lines=[];
-    rs.forEach(r=>{const seq=[],add=(k,g,jam,txt,v)=>{if(!g)return;pts.push({k,g,d:r.d,jam,txt,r,v});seq.push([g.lat,g.lng])};
+    rs.forEach(r=>{const seq=[],add=(k,g,jam,txt,v,rr)=>{if(!g)return;pts.push({k,g,d:r.d,jam,txt,r:rr||r,v});seq.push([g.lat,g.lng])};
+      (r.ss||[]).forEach(z=>{const rr=Object.assign({},r,{ci:z.ci,co:z.co,g:z.g,sf:z.sf,tf:z.tf,cg:z.cg,cf:z.cf,m:z.m||r.m,s:z.s||r.s,kota:z.kota||r.kota,pn:z.pn,st:'lengkap'});add('in',z.g,z.ci,'Check-in',null,rr);add('out',z.cg,z.co,'Check-out',null,rr)});
       add('in',r.g,r.ci,'Check-in');(r.v||[]).forEach(v=>add('visit',v.g,v.jam,TM_VT[v.k]||v.k,v));add('out',r.cg,r.co,'Check-out');
       if(seq.length>1)lines.push({d:r.d,s:seq})});
     const dates=[...new Set(pts.map(p=>p.d))].sort().reverse().map(d=>({d,n:pts.filter(p=>p.d===d).length})),md=dates.some(x=>x.d===TM.md)?TM.md:'';
@@ -2426,27 +2436,26 @@ function tmParts(){
   }
   return {sub,leg,dt,lst};
 }
-const tmOpts=()=>{const C=tmCalc();return `<option value="">Semua sales (titik terakhir)</option>`+C.list.map(a=>`<option value="${esc(a.sid)}"${TM.sel===a.sid?' selected':''}>${esc(a.n)}${a.j?' ('+esc(a.j)+')':''}</option>`).join('')};
+const tmOpts=()=>{const C=tmCalc();return `<option value="">Semua sales</option>`+C.list.map(a=>`<option value="${esc(a.sid)}"${TM.sel===a.sid?' selected':''}>${esc(a.n)}${a.j?' ('+esc(a.j)+')':''}</option>`).join('')};
 function tmCard(){
   if(TM.reps)TM.mapD=tmData();const P=TM.reps?tmParts():{sub:'Memuat lokasi sales…',leg:'',dt:'',lst:''};
-  return `<section class="card tm-card${TM.fs?' tm-fs':''}" id="tmMap"><div class="tm-r1"><div class="tm-t"><h3>Peta Sebaran Sales Starlite</h3><button type="button" class="tm-lv" id="tmLive" title="Ketuk untuk menjeda atau melanjutkan pembaruan otomatis"><i></i><b>Live</b></button></div>
-    <div class="tm-ctl"><select id="tmMs" aria-label="Pilih sales">${TM.reps?tmOpts():'<option value="">Semua sales (titik terakhir)</option>'}</select><button type="button" class="tm-b" id="tmR">Pulau Jawa</button><button type="button" class="tm-b pri" id="tmFs">${TM.fs?'Keluar layar penuh':'Layar penuh'}</button></div></div>
-    <div class="tm-r2"><p id="tmSub">${P.sub}</p><span id="tmLiveT"></span></div>
-    <div id="tmDt">${P.dt}</div><div id="tmHost" class="tm-host"><p class="foot">Memuat peta…</p></div><div class="tm-leg" id="tmLeg">${P.leg}</div><div id="tmLst">${P.lst}</div></section>`;
-}
-function tmUpdate(){
+  const ic=TM.fs?'<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return `<section class="card tm-card${TM.fs?' tm-fs':''}" id="tmMap"><div class="tm-r1"><h3>Peta Sales</h3><button type="button" class="tm-lv" id="tmLive" title="Ketuk untuk menjeda atau melanjutkan pembaruan otomatis"><i></i><b>Live</b></button>
+    <select id="tmMs" aria-label="Pilih sales">${TM.reps?tmOpts():'<option value="">Semua sales</option>'}</select><button type="button" class="tm-b pri tm-ic" id="tmFs" aria-label="${TM.fs?'Keluar layar penuh':'Layar penuh'}" title="${TM.fs?'Keluar layar penuh':'Layar penuh'}">${ic}</button></div>
+    <div id="tmDt">${P.dt}</div><div id="tmHost" class="tm-host"><p class="foot">Memuat peta…</p></div><p class="tm-sub" id="tmSub">${P.sub}</p><div class="tm-leg" id="tmLeg">${P.leg}</div><div id="tmLst">${P.lst}</div></section>`;
+}function tmUpdate(){
   if(!$('tmMap')||!TM.reps)return;
   TM.mapD=tmData();const P=tmParts(),set=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
   const ms=$('tmMs');if(ms){ms.innerHTML=tmOpts();ms.value=TM.mapD.sel}
   set('tmSub',P.sub);set('tmLeg',P.leg);set('tmDt',P.dt);set('tmLst',P.lst);tmShow();
 }
 function tmLiveRender(){
-  const b=$('tmLive'),t=$('tmLiveT');if(!b||!t)return;
-  b.className='tm-lv'+(TM.live!==false?' on':'')+(TM.err?' err':'');b.querySelector('b').textContent=TM.live!==false?'Live':'Jeda';
-  t.textContent='Terakhir ambil data '+(TM.at?tmClock(TM.at)+' WIB':'-')+(TM.err?' · gagal memperbarui':'')+(TM.live!==false?' · otomatis 60 dtk':' · dijeda');
+  const b=$('tmLive');if(!b)return;
+  b.className='tm-lv'+(TM.live!==false?' on':'')+(TM.err?' err':'');b.querySelector('b').textContent=(TM.live!==false?'Live':'Jeda')+(TM.at?' '+tmClock(TM.at).slice(0,5):'');
+  b.title='Terakhir ambil data '+(TM.at?tmClock(TM.at)+' WIB':'-')+(TM.err?' · gagal memperbarui, akan dicoba lagi':'')+(TM.live!==false?' · otomatis tiap 60 detik. Ketuk untuk menjeda.':' · pembaruan otomatis dijeda. Ketuk untuk melanjutkan.');
 }
 async function tmLoad(){
-  if(TM.busy||!S.me||!S.me.ho)return;
+  if(TM.busy||!S.me)return;
   TM.busy=true;
   try{const j=await api('sr_teammap',{hp:S.me.h});TM.reps=j.reps||[];TM.at=Date.now();TM.err=''}
   catch(e){TM.err=(e&&e.message)||'gagal'}
@@ -2456,12 +2465,12 @@ async function tmLoad(){
 function tmFs(){
   TM.fs=!TM.fs;const el=$('tmMap');if(el)el.classList.toggle('tm-fs',TM.fs);
   document.body.style.overflow=TM.fs?'hidden':'';
-  const b=$('tmFs');if(b)b.textContent=TM.fs?'Keluar layar penuh':'Layar penuh';
+  if($('tmMap')){const c=document.createElement('div');c.innerHTML=tmCard();const nb=c.querySelector('#tmFs'),ob=$('tmFs');if(nb&&ob){ob.innerHTML=nb.innerHTML;ob.title=nb.title;ob.setAttribute('aria-label',nb.title)}}
   setTimeout(()=>{if(TM.map){TM.map.invalidateSize();TM.mapSig='';tmShow()}},120);
 }
 if(!window.tmBound){window.tmBound=true;
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&TM.fs&&!($('imPop')&&!$('imPop').hidden)&&!document.getElementById('siLb'))tmFs()});
-  setInterval(()=>{if(S.me&&S.me.ho&&S.tab==='dash'&&!document.hidden&&TM.live!==false&&$('tmMap'))tmLoad()},60000);
+  setInterval(()=>{if(S.me&&S.tab==='dash'&&!document.hidden&&TM.live!==false&&$('tmMap'))tmLoad()},60000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&TM.at&&Date.now()-TM.at>60000&&$('tmMap'))tmLoad()});
 }
 function tmLoadLeaflet(){
@@ -2499,7 +2508,7 @@ async function tmShow(){
   if(!TM.map){
     TM.mapEl=document.createElement('div');TM.mapEl.className='tm-mapc';
     TM.map=LF.map(TM.mapEl,{minZoom:5,maxBounds:[[-12.5,93],[7,142]],scrollWheelZoom:false,zoomSnap:.25,zoomDelta:.5});
-    LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(TM.map);
+    (()=>{const osm=LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'origin',attribution:'&copy; OpenStreetMap'}).addTo(TM.map);let er=0;osm.on('tileerror',()=>{if(++er===4){TM.map.removeLayer(osm);LF.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(TM.map)}})})();
     TM.lay=LF.layerGroup().addTo(TM.map);TM.map.setView([-7.4,109.9],7);
     if(window.ResizeObserver)new ResizeObserver(()=>{if(!TM.mapEl.offsetWidth)return;TM.map.invalidateSize();if(TM.fitWait)tmFit()}).observe(TM.mapEl);
     TM.map.on('popupopen',e=>{const el=e.popup.getElement(),a=el&&el.querySelector('[data-lb]');if(a)a.onclick=ev=>{ev.preventDefault();tmLb(a.dataset.lb,a.dataset.cap)}});
@@ -2525,7 +2534,6 @@ async function tmShow(){
 function tmWire(){
   if(!$('tmMap'))return;
   const ms=$('tmMs');if(ms)ms.onchange=()=>{TM.sel=ms.value;TM.md='';TM.mapSig='';tmUpdate()};
-  const r=$('tmR');if(r)r.onclick=()=>{TM.sel='';TM.md='';TM.mapSig='';const q=$('tmMs');if(q)q.value='';tmUpdate()};
   const f=$('tmFs');if(f)f.onclick=tmFs;
   const l=$('tmLive');if(l)l.onclick=()=>{TM.live=TM.live===false;tmLiveRender();if(TM.live)tmLoad()};
   tmLiveRender();

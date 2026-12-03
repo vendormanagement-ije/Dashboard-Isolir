@@ -7639,7 +7639,8 @@ function siMapData(C){
   const sel=SI.mp&&C.roster.some(x=>x.s.h===SI.mp)?SI.mp:'';
   if(sel){
     const reps=C.reps.filter(r=>siHp(r.hp)===sel&&r.tanggal<=C.day).sort((a,b)=>a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:0),pts=[],lines=[];
-    reps.forEach(r=>{const seq=[],add=(k,g,jam,txt,v)=>{if(!g)return;pts.push({k,g,d:r.tanggal,jam,txt,r,v});seq.push([g.lat,g.lng])};
+    reps.forEach(r=>{const seq=[],add=(k,g,jam,txt,v,rr)=>{if(!g)return;pts.push({k,g,d:r.tanggal,jam,txt,r:rr||r,v});seq.push([g.lat,g.lng])};
+      (r.sesi||[]).forEach(z=>{const rr=Object.assign({},r,{checkin:z.checkin,checkout:z.checkout,checkin_at:z.checkin_at,checkout_at:z.checkout_at,mitra:z.mitra||r.mitra,stasiun:z.stasiun||r.stasiun,penutup:z.penutup,status:'lengkap'});add('in',siCiGeo(rr),z.checkin_at,'Check-in',null,rr);add('out',siCoGeo(rr),z.checkout_at,'Check-out',null,rr)});
       add('in',siCiGeo(r),r.checkin_at,'Check-in');
       (r.visit||[]).forEach(v=>add('visit',siVGeo(v),v.jam,SI_VT[v.jenis]||v.jenis,v));
       add('out',siCoGeo(r),r.checkout_at,'Check-out');
@@ -7772,7 +7773,7 @@ async function siMapShow(){
   if(!SI.map){
     SI.mapEl=document.createElement('div');SI.mapEl.className='si-mapc';
     SI.map=LF.map(SI.mapEl,{minZoom:5,maxBounds:[[-12.5,93],[7,142]],scrollWheelZoom:false,zoomSnap:.25,zoomDelta:.5});
-    LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(SI.map);
+    (()=>{const osm=LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'origin',attribution:'&copy; OpenStreetMap'}).addTo(SI.map);let er=0;osm.on('tileerror',()=>{if(++er===4){SI.map.removeLayer(osm);LF.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(SI.map)}})})();
     SI.lay=LF.layerGroup().addTo(SI.map);SI.map.setView([-7.4,109.9],7);if(window.ResizeObserver)new ResizeObserver(()=>{if(!SI.mapEl.offsetWidth)return;SI.map.invalidateSize();if(SI.fitWait)siMapFit()}).observe(SI.mapEl);
     SI.map.on('popupopen',e=>{const el=e.popup.getElement(),a=el&&el.querySelector('[data-lb]');if(a)a.onclick=ev=>{ev.preventDefault();siLightbox(a.dataset.lb,a.dataset.cap)}});
   }
@@ -10656,7 +10657,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261203112805,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261203141712,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
