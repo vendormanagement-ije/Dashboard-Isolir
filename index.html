@@ -1280,7 +1280,7 @@ html.vo .t1-cd{cursor:default}html.vo .t1-cd:hover{border-color:#dde2e9;box-shad
 .si-maph{margin-top:6px}.si-mapc{height:420px;border-radius:12px;overflow:hidden;border:1px solid #d5dce8;position:relative;z-index:0;isolation:isolate}@media(max-width:640px){.si-mapc{height:340px}}
 .si-mapc .leaflet-overlay-pane svg{width:auto!important;height:auto!important;max-width:none!important}
 .si-pm{display:block;position:relative;width:46px;height:62px}.si-pn{position:absolute;left:50%;top:0;transform:translateX(-50%);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;color:#0f1b3d;font:800 10.5px/1.25 system-ui,sans-serif;padding:1px 6px;border-radius:6px;border:1px solid #cbd5e1;box-shadow:0 1px 4px rgba(15,27,61,.25)}
-.si-pin{position:absolute;left:3px;top:18px;width:40px;height:40px;border-radius:50%;border:3px solid #64748b;background:#64748b;color:#fff;overflow:hidden;box-shadow:0 2px 7px rgba(15,27,61,.45)}.si-pin b{display:block;font:800 12px/34px system-ui,sans-serif;text-align:center}.si-pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.si-pin{position:absolute;left:3px;top:18px;width:40px;height:40px;border-radius:50%;border:3px solid #64748b;background:#64748b;color:#fff;overflow:hidden;box-shadow:0 2px 7px rgba(15,27,61,.45)}.si-pin b{display:block;font:800 12px/34px system-ui,sans-serif;text-align:center}.si-pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.35);border-radius:50%}
 .si-pph{display:block;margin:4px 0 6px;text-decoration:none}.si-pph img{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:8px;background:#e2e8f0}.si-pph span{display:block;font-size:11px;color:#64748b;margin-top:2px}
 .si-acl{display:grid;gap:4px;margin-top:10px;max-height:300px;overflow:auto;border-top:1px solid #e2e8f0;padding-top:8px}.si-acl button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px;cursor:pointer}.si-acl button:hover{border-color:#8fa9e8;background:#f3f6fd}.si-acl i{flex:none;width:10px;height:10px;border-radius:50%}.si-acl span{flex:1;min-width:0}.si-acl b{display:block;font-size:13px}.si-acl small{display:block;color:#7b8699;font-size:11.5px}.si-acl em{font-style:normal;color:#8fa9e8;font-weight:800;font-size:18px}
 .si-mapl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;color:#64748b}.si-mapl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
@@ -7761,7 +7761,15 @@ function siAcOpen(i){
   $('siAcF').onclick=()=>{el._close();if(document.fullscreenElement)document.exitFullscreen();siPop(r.id)};
   el.hidden=false;document.body.style.overflow='hidden';
 }
-function siMapFit(){const D=SI.mapD,LF=window.L,ll=SI.mapLL||[];if(!D||!SI.map||!LF)return;const z=SI.map.getSize();if(z.x<50||z.y<50){SI.fitWait=true;return}SI.fitWait=false;if(D.mode==='one'&&ll.length)SI.map.fitBounds(LF.latLngBounds(ll).pad(.25),{maxZoom:13});else SI.map.fitBounds(SI_JAVA,{padding:[6,6]})}
+/* titik yang berimpitan (lokasi sama / berdekatan) disebar melingkar supaya semua sales terlihat; garis tipis menunjuk ke lokasi sebenarnya */
+function siSpread(gs,map){
+  const z=map.getZoom(),P=gs.map(g=>map.project([g.lat,g.lng],z)),cl=[];
+  P.forEach((p,i)=>{const c=cl.find(c=>Math.hypot(c.x-p.x,c.y-p.y)<46);if(c)c.m.push(i);else cl.push({x:p.x,y:p.y,m:[i]})});
+  const out=gs.map(g=>({ll:[g.lat,g.lng],mv:false}));
+  cl.forEach(c=>{const n=c.m.length;if(n<2)return;const cx=c.m.reduce((a,i)=>a+P[i].x,0)/n,cy=c.m.reduce((a,i)=>a+P[i].y,0)/n,r=Math.max(34,52/(2*Math.sin(Math.PI/n)));
+    c.m.forEach((i,k)=>{const a=-Math.PI/2+2*Math.PI*k/n,ll=map.unproject(window.L.point(cx+r*Math.cos(a),cy+r*Math.sin(a)),z);out[i]={ll:[ll.lat,ll.lng],mv:true}})});
+  return out;
+}function siMapFit(){const D=SI.mapD,LF=window.L,ll=SI.mapLL||[];if(!D||!SI.map||!LF)return;const z=SI.map.getSize();if(z.x<50||z.y<50){SI.fitWait=true;return}SI.fitWait=false;if(D.mode==='one'&&ll.length)SI.map.fitBounds(LF.latLngBounds(ll).pad(.25),{maxZoom:13});else SI.map.fitBounds(SI_JAVA,{padding:[6,6]})}
 async function siMapShow(){
   const host=$('siMapHost'),D=SI.mapD;if(!host||!D)return;
   document.querySelectorAll('#siMap [data-siac]').forEach(b=>b.onclick=()=>siAcOpen(+b.dataset.siac));
@@ -7775,6 +7783,7 @@ async function siMapShow(){
     SI.map=LF.map(SI.mapEl,{minZoom:5,maxBounds:[[-12.5,93],[7,142]],scrollWheelZoom:false,zoomSnap:.25,zoomDelta:.5});
     (()=>{const osm=LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'origin',attribution:'&copy; OpenStreetMap'}).addTo(SI.map);let er=0;osm.on('tileerror',()=>{if(++er===4){SI.map.removeLayer(osm);LF.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(SI.map)}})})();
     SI.lay=LF.layerGroup().addTo(SI.map);SI.map.setView([-7.4,109.9],7);if(window.ResizeObserver)new ResizeObserver(()=>{if(!SI.mapEl.offsetWidth)return;SI.map.invalidateSize();if(SI.fitWait)siMapFit()}).observe(SI.mapEl);
+    SI.map.on('zoomend',()=>{if(SI.mapD&&SI.mapD.mode==='all')siMapShow()});
     SI.map.on('popupopen',e=>{const el=e.popup.getElement(),a=el&&el.querySelector('[data-lb]');if(a)a.onclick=ev=>{ev.preventDefault();siLightbox(a.dataset.lb,a.dataset.cap)}});
   }
   if(SI.mapEl.parentNode!==h2){h2.innerHTML='';h2.appendChild(SI.mapEl)}SI.map.invalidateSize();
@@ -7782,10 +7791,12 @@ async function siMapShow(){
   const pop=(title,photo,rows,g)=>`<div class="si-pp"><b>${esc(title)}</b>${photo?`<a href="#" class="si-pph" data-lb="${esc(siPh(photo.p.id).replace('sz=w400','sz=w1600'))}" data-cap="${esc(title+' · '+photo.l)}"><img src="${esc(siPh(photo.p.id))}" alt="Foto ${esc(title)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span>${esc(photo.l)} · ${siJam(photo.t)}</span></a>`:''}${rows.filter(Boolean).map(x=>`<div>${x}</div>`).join('')}<a href="${siGm(g)}" target="_blank" rel="noopener">Buka di Google Maps</a></div>`;
   const ll=[];
   if(D.mode==='all'){
-    D.pts.forEach(p=>{
+    const SP=siSpread(D.pts.map(p=>p.g),SI.map);
+    SP.forEach((s,i)=>{if(s.mv){const g=D.pts[i].g;LF.polyline([[g.lat,g.lng],s.ll],{color:'#64748b',weight:1.5,opacity:.85}).addTo(SI.lay);LF.circleMarker([g.lat,g.lng],{radius:3.5,color:'#fff',weight:1,fillColor:'#64748b',fillOpacity:1,interactive:false}).addTo(SI.lay)}});
+    D.pts.forEach((p,i0)=>{
       const c=(p.r.checkin||{}).kota,ph=siLastPhoto(p.r),col=SI_MK[p.k][0];
       const ico=LF.divIcon({className:'',html:`<span class="si-pm"><span class="si-pn">${esc(p.s.n)}</span><span class="si-pin" style="border-color:${col}"><b>${esc(siIni(p.s.n))}</b>${ph?`<img src="${esc(siPh(ph.p.id))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span></span>`,iconSize:[46,62],iconAnchor:[23,38],popupAnchor:[0,-26]});
-      LF.marker([p.g.lat,p.g.lng],{icon:ico,title:p.s.n}).bindPopup(pop(p.s.n,ph,[esc(p.s.j||''),`<span class="si-st ${p.k==='out'?'ok':p.k==='in'?'mid':'no'}">${SI_MK[p.k][1]}</span>`,esc((p.r.mitra||'-')+' · '+(p.r.stasiun||'-')),c?esc(c):'',p.k==='off'?`Check-out terakhir ${esc(fmtD(p.r.tanggal))} ${siJam(p.w)}`:`${esc(fmtD(p.r.tanggal))} · check-in ${siJam(p.r.checkin_at)}`+(p.r.checkout_at?` · check-out ${siJam(p.r.checkout_at)}`:'')],p.g),{minWidth:190}).addTo(SI.lay);ll.push([p.g.lat,p.g.lng])});
+      LF.marker(SP[i0].ll,{icon:ico,title:p.s.n}).bindPopup(pop(p.s.n,ph,[esc(p.s.j||''),`<span class="si-st ${p.k==='out'?'ok':p.k==='in'?'mid':'no'}">${SI_MK[p.k][1]}</span>`,esc((p.r.mitra||'-')+' · '+(p.r.stasiun||'-')),c?esc(c):'',p.k==='off'?`Check-out terakhir ${esc(fmtD(p.r.tanggal))} ${siJam(p.w)}`:`${esc(fmtD(p.r.tanggal))} · check-in ${siJam(p.r.checkin_at)}`+(p.r.checkout_at?` · check-out ${siJam(p.r.checkout_at)}`:'')],p.g),{minWidth:190}).addTo(SI.lay);ll.push([p.g.lat,p.g.lng])});
   }else{
     D.lines.forEach(l=>LF.polyline(l.s,{color:'#94a3b8',weight:2,dashArray:'4 5'}).addTo(SI.lay));
     D.pts.forEach((p,i)=>{const c=SI_AK[p.k][0];
@@ -10657,7 +10668,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261203150245,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261203160320,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
