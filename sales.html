@@ -262,7 +262,24 @@ th{background:#f3f5f9;font-size:12px;color:var(--ink2);white-space:nowrap}
 .d-cta:hover{transform:translateY(-1px)}.d-cta:active{transform:scale(.98)}
 @media(max-width:480px){.d-cta{width:100%;justify-content:center}}
 .d-pg{height:8px;border-radius:999px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden}.d-pg i{display:block;height:100%;background:#fff;border-radius:999px}
-.d-seg{display:flex;background:#e3eafb;border-radius:12px;padding:3px;gap:2px;margin:0 0 12px}
+.tm-card{padding:13px 14px 12px}.tm-r1{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px}.tm-t{display:flex;align-items:center;gap:8px;min-width:0}.tm-t h3{margin:0;font-size:14px}
+.tm-lv{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:2px 10px 2px 8px;font:800 11.5px system-ui,sans-serif;color:#64748b;cursor:pointer}.tm-lv i{width:9px;height:9px;border-radius:50%;background:#94a3b8}.tm-lv.on{border-color:#86d9a3;color:#15803d;background:#effaf3}.tm-lv.on i{background:#16a34a;animation:tmlv 1.6s ease-out infinite}.tm-lv.err{border-color:#f3b4ae;color:#b42318;background:#fdecea}.tm-lv.err i{background:#dc2626;animation:none}@keyframes tmlv{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
+.tm-ctl{display:flex;align-items:center;gap:6px;min-width:0}.tm-ctl select{min-width:0;max-width:170px;font:inherit;font-size:13px;font-weight:700;color:#0f1b3d;border:1.5px solid #c3ccdb;border-radius:10px;background:#fff;padding:7px 8px}.tm-b{white-space:nowrap;font:inherit;font-size:13px;font-weight:700;color:#0f1b3d;background:#fff;border:1.5px solid #c3ccdb;border-radius:10px;padding:7px 11px;cursor:pointer;margin:0;width:auto}.tm-b.pri{background:#0f2a5c;border-color:#0f2a5c;color:#fff}
+.tm-r2{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:#64748b}.tm-r2 p{margin:0;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-r2 span{white-space:nowrap;flex:none}
+@media(max-width:620px){.tm-r2{flex-direction:column;gap:2px}.tm-ctl{width:100%}.tm-ctl select{flex:1;max-width:none}}
+.tm-dt{display:flex;gap:6px;overflow-x:auto;margin:8px 0 2px;padding-bottom:3px}.tm-dt button{flex:none;border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:4px 10px;font:700 12px system-ui,sans-serif;color:#475569;cursor:pointer;margin:0;width:auto}.tm-dt button.on{background:#0f2a5c;border-color:#0f2a5c;color:#fff}.tm-dt b{opacity:.7;margin-left:2px}
+.tm-host{margin-top:8px}.tm-mapc{height:400px;border-radius:12px;overflow:hidden;border:1px solid #d5dce8;position:relative;z-index:0;isolation:isolate}@media(max-width:640px){.tm-mapc{height:330px}}
+.tm-mapc .leaflet-overlay-pane svg{width:auto!important;height:auto!important;max-width:none!important}
+.tm-pm{display:block;position:relative;width:46px;height:62px}.tm-pn{position:absolute;left:50%;top:0;transform:translateX(-50%);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;color:#0f1b3d;font:800 10.5px/1.25 system-ui,sans-serif;padding:1px 6px;border-radius:6px;border:1px solid #cbd5e1;box-shadow:0 1px 4px rgba(15,27,61,.25)}
+.tm-pin{position:absolute;left:3px;top:18px;width:40px;height:40px;border-radius:50%;border:3px solid #64748b;background:#64748b;color:#fff;overflow:hidden;box-shadow:0 2px 7px rgba(15,27,61,.45)}.tm-pin b{display:block;font:800 12px/34px system-ui,sans-serif;text-align:center}.tm-pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tm-dl span{position:absolute;transform:translate(-50%,-30px);background:#0f1b3d;color:#fff;font:700 10px/1.3 system-ui,sans-serif;padding:1px 6px;border-radius:5px;white-space:nowrap;box-shadow:0 1px 4px rgba(15,27,61,.35);pointer-events:none}
+.tm-pp{font-size:12.5px;line-height:1.45;min-width:170px}.tm-pp b{display:block;font-size:13.5px;margin-bottom:2px}.tm-pp a{display:inline-block;margin-top:4px;font-weight:700}.tm-pph{display:block;margin:4px 0 6px;text-decoration:none}.tm-pph img{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:8px;background:#e2e8f0}.tm-pph span{display:block;font-size:11px;color:#64748b;margin-top:2px}
+.tm-st{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}.tm-st.ok{background:#e4f6ea;color:#15803d}.tm-st.mid{background:#fff1da;color:#b45309}.tm-st.no{background:#eef1f6;color:#475569}
+.tm-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:11.5px;color:#64748b}.tm-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tm-acl{margin-top:8px;max-height:300px;overflow:auto;border-top:1px solid var(--line2)}.tm-acl button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:8px 2px;margin:0;cursor:pointer}.tm-acl i{flex:none;width:10px;height:10px;border-radius:50%}.tm-acl span{flex:1;min-width:0}.tm-acl b{display:block;font-size:13px}.tm-acl small{display:block;font-size:11.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-acl em{font-style:normal;color:#94a3b8;font-size:18px}
+.tm-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:8px 0}.tm-kv span{color:#64748b}.tm-kv b{font-weight:700;overflow-wrap:anywhere}
+.tm-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0}.tm-ph figure{margin:0}.tm-ph img{display:block;width:100%;height:130px;object-fit:cover;border-radius:10px;background:#e2e8f0}.tm-ph figcaption{font-size:11px;color:#64748b;margin-top:2px}
+#tmMap.tm-fs{position:fixed;inset:0;z-index:9000;margin:0;border-radius:0;overflow:auto;display:flex;flex-direction:column;background:#f4f6fb;padding:12px}#tmMap.tm-fs .tm-host{flex:1;min-height:300px}#tmMap.tm-fs .tm-mapc{height:100%;min-height:300px}#tmMap.tm-fs .tm-acl{max-height:150px}#imPop{z-index:9500}.d-seg{display:flex;background:#e3eafb;border-radius:12px;padding:3px;gap:2px;margin:0 0 12px}
 .d-seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:7px 4px;font-weight:700;font-size:13px;color:#475569;cursor:pointer}
 .d-seg button.on{background:#fff;color:#12306b;box-shadow:0 1px 4px rgba(15,42,92,.18)}
 .d-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
@@ -343,6 +360,16 @@ th{background:#f3f5f9;font-size:12px;color:var(--ink2);white-space:nowrap}
 .d-p:hover .d-go{background:#1d4ed8;color:#fff;transform:translateX(2px)}
 .d-me{font-size:10px;font-weight:800;background:#e8eefc;color:#1d4ed8;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
 .d-on{font-size:10px;font-weight:800;background:#e6f4ea;color:#15803d;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+/* achievement registrasi & aktivasi per region (ringkas) */
+.ag-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:4px}.ag-hd h3{margin:0;font-size:14px}.ag-hd>div{flex:1 1 180px;min-width:0}.ag-hd .sub{margin:1px 0 0;font-size:11.5px;line-height:1.35}
+.ag-fil select{font:inherit;font-size:12.5px;font-weight:700;color:#12306b;border:1.5px solid #c3ccdb;border-radius:8px;background:#fff;padding:3px 6px;max-width:100%}
+.ag-lg{display:inline-flex;gap:10px;margin-left:6px;font-weight:600}.ag-lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
+.ag-r{display:grid;grid-template-columns:minmax(84px,140px) 1fr;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid var(--line2);border-radius:0;padding:5px 2px;margin:0;cursor:pointer}
+.ag-r:hover,.ag-r:focus-visible{background:#f3f6fd;outline:0}
+.ag-n{display:block;min-width:0;font-size:12.5px;line-height:1.2}.ag-n b{display:block;overflow-wrap:anywhere}.ag-n small{display:block;color:var(--ink3);font-size:10.5px;font-weight:600}
+.ag-bs{display:grid;gap:2px;min-width:0}.ag-b{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.ag-b span{display:block;background:#eef1f5;border-radius:999px;height:7px;overflow:hidden}.ag-b i{display:block;height:100%;border-radius:999px;transition:width .3s}.ag-b b{font-size:11.5px;line-height:1.1;min-width:42px;text-align:right}
+.rk-st{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin:3px 6px 0 0;line-height:1.3;white-space:nowrap}.rk-st.ok{background:#e6f4ea;color:#15803d}.rk-st.mid{background:#fdf3e4;color:#b45309}.rk-st.no{background:#fdecea;color:#b42318}
+.ag-ft{margin:3px 0 0;font-size:10.5px;color:var(--ink3)}
 .d-br{display:grid;grid-template-columns:138px 1fr 34px;gap:8px;align-items:center;margin:7px 0;font-size:12.5px}
 .d-bt{background:#eef1f5;border-radius:999px;height:9px;overflow:hidden}.d-bt i{display:block;height:100%;border-radius:999px}
 .d-br b{text-align:right}
@@ -570,7 +597,15 @@ async function demoApi(a,q){
         iss:(r.issue||[]).map(x=>({k:x.kat,u:x.urg,d:+x.dampak||0,t:String((x.poin||[])[0]||'').slice(0,110)})),pr:v.filter(x=>x.jenis==='tawar').map(x=>({n:x.nama||'',t:x.telp||'',a:x.alamat||'',h:x.hasil||''})),pen:(r.ach||{}).penyebab||[],ar:{r:au.reg,rl:au.reg_lw,a:au.act,al:au.act_lw,tr:au.tr_reg,ta:au.tr_act},tl:(r.tl||[]).length,tlx:(r.tl||[]).slice(0,10).map(x=>({m:String(x.masalah||'').slice(0,110),p:String(x.pic||'').slice(0,40),dl:String(x.deadline||''),s:String(x.status||'baru')}))}});
     const im=(D.iss||[]).filter(x=>x.sumber==='mitra').map(x=>({sid:sid(x.hp),n:x.sales,d:x.tanggal,k:x.kategori,dl:x.deadline,st:x.status,sel:String(x.selesai_at||'').slice(0,10),key:x.mitra+'|'+x.stasiun+'|'+x.kategori}));
     return {ok:true,today:d,reports:out,nsales:D.sal.length,im}}
-  if(a==='sr_im_save'){const r=q.rec,hp=hpK(r.hp);D.iss=D.iss||[];
+  if(a==='sr_teammap'){const from=addD(d,-59),sid=h=>'s'+hpK(h).slice(-6),B=[[-6.2,106.85],[-6.91,107.61],[-7.0,110.42],[-7.25,112.75],[-7.8,110.37],[-7.98,112.63],[-6.59,106.8],[-7.43,109.25]];
+    const hs=x=>{let t=0;for(const c of String(x))t=(t*31+c.charCodeAt(0))>>>0;return t};
+    const gv=(g,sd,k)=>{if(g&&isFinite(+g.lat)&&isFinite(+g.lng))return {lat:+g.lat,lng:+g.lng};const b=B[hs(sd)%B.length],h=hs(sd+'|'+k);return {lat:+(b[0]+((h%2000)-1000)/10000).toFixed(5),lng:+(b[1]+(((h>>>11)%2000)-1000)/10000).toFixed(5)}};
+    const reps=D.lap.filter(r=>r.tanggal>=from).map(r=>{const c=r.checkin||{},v=r.visit||[],sd=sid(r.hp)+r.tanggal,so=((r.checkout||{}).selfie)||{};
+      return {id:r.id,d:r.tanggal,sid:sid(r.hp),n:r.nama,j:r.jabatan||'',rg:r.region||r.regional||'',m:r.mitra||'',s:r.stasiun||'',st:r.status,ci:r.checkin_at||'',co:r.checkout_at||'',kota:c.kota||'',
+        g:gv((c.selfie||{}).geo,sd,'in'),sf:(c.selfie||{}).id||'',tf:(c.tempat||{}).id||'',cg:r.checkout_at?gv(so.geo,sd,'out'):null,cf:so.id||'',nv:v.length,
+        v:v.map((x,i)=>({k:x.jenis||'',jam:x.jam||'',g:gv(x.geo,sd,'v'+i),x:String(x.nama||x.odp||''),h:String(x.hasil||x.pot||''),f:(Array.isArray(x.fotos)?x.fotos:[(x.foto||{}).a,(x.foto||{}).b]).filter(p=>p&&p.id).map(p=>p.id)})),
+        tr:String((r.rencana||{}).target_reg==null?'':(r.rencana||{}).target_reg),kg:((r.rencana||{}).kegiatan||[]).map(String),pn:typeof r.penutup==='string'?r.penutup:''}});
+    return {ok:true,today:d,reps}}  if(a==='sr_im_save'){const r=q.rec,hp=hpK(r.hp);D.iss=D.iss||[];
     const same=D.iss.find(x=>x.sumber==='mitra'&&x.hp===hp&&x.status!=='selesai'&&x.mitra===r.mitra&&x.stasiun===r.stasiun&&x.kategori===r.kat);
     if(same)return {ok:true,dup:{id:same.id,poin:same.poin,deadline:same.deadline,status:same.status}};
     const id='im_'+Date.now().toString(36),ts=nowWib();
@@ -585,7 +620,7 @@ async function demoApi(a,q){
 
 /* ---------- data mitra x stasiun (layanan data, ringkasan tanpa data pribadi) ---------- */
 function parseCsv(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);out.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
-const X={snap:new Map(),reg:new Map(),act:new Map(),age:new Map(),mit:new Map(),at:0};
+const X={snap:new Map(),reg:new Map(),act:new Map(),age:new Map(),mit:new Map(),rgk:new Map(),at:0};
 const fnum=v=>Number(v||0).toLocaleString('id-ID',{maximumFractionDigits:1});
 const k2=(m,s)=>m+'\u0001'+s;
 async function loadSls(){
@@ -598,7 +633,7 @@ async function loadSls(){
     if(j==='age'||j==='ag2'){const o=X.age.get(k2(mi,st))||{};const q=(a,b)=>({avg:a,b:[b[0],b[1],b[2]]});if(j==='age'){o.wo=q(n[0],[n[1],n[2],n[3]]);o.wfp=q(n[4],[n[5],n[6],n[7]])}else{o.sus=q(n[0],[n[1],n[2],n[3]]);o.dis=q(n[4],[n[5],n[6],n[7]])}X.age.set(k2(mi,st),o);return}
     const c=rgCount.get(mi)||new Map();c.set(rg,(c.get(rg)||0)+n[0]+1);rgCount.set(mi,c);
     if(j==='snap')X.snap.set(k2(mi,st),Object.assign({rg},{wo:n[0],wo7:n[1],wfp:n[2],sus:n[3],rtd:n[4],dsg:n[5],dis30:n[6],akt:n[7]}));
-    else{const M=j==='reg'?X.reg:X.act;let m=M.get(k2(mi,st));if(!m)M.set(k2(mi,st),m=new Map());m.set(r[k('tanggal')],n[0])}});
+    else{X.rgk.set(k2(mi,st),rg);const M=j==='reg'?X.reg:X.act;let m=M.get(k2(mi,st));if(!m)M.set(k2(mi,st),m=new Map());m.set(r[k('tanggal')],n[0])}});
   X.rg=new Map();rgCount.forEach((c,mi)=>X.rg.set(mi,[...c].sort((a,b)=>b[1]-a[1])[0][0]));
   X.at=Date.now();
 }
@@ -622,7 +657,8 @@ function agBox(a,k){
   return `<div class="ag"><span class="agt">Aging rata-rata</span><b class="agv">${fnum(g.avg)} <small>hari</small></b><div class="agbar" aria-hidden="true"><i style="width:${pc(g.b[0])}%;background:#15803d"></i><i style="width:${pc(g.b[1])}%;background:#d97706"></i><i style="width:${pc(g.b[2])}%;background:#b42318"></i></div><div class="agb"><i class="g"><em>${L[0]}</em><strong>${nf(g.b[0])}</strong></i><i class="a"><em>${L[1]}</em><strong>${nf(g.b[1])}</strong></i><i class="r"><em>${L[2]}</em><strong>${nf(g.b[2])}</strong></i></div></div>`;
 }
 const sapaanW=()=>{const h=new Date(Date.now()+7*36e5).getUTCHours();return h<11?'pagi':h<15?'siang':h<18?'sore':'malam'};
-function fuBox(compact){
+function fuBox(compact){return ''}/* form follow up sudah dinonaktifkan: kotak arahan ke mitra dihapus */
+function fuBoxOld(compact){
   if(!R.mitra)return '';
   const st=(S.fl=S.fl||{})[R.mitra];
   const head=`<b>Follow up WO isolir dan dismantled dilakukan oleh mitra.</b> Arahkan mitra <b>${esc(R.mitra)}</b> untuk menindaklanjuti pelanggan isolir (suspend), ready to dismantle, dan dismantled melalui form <b>Laporan Follow Up Pelanggan</b>${compact?'.':', bukan lewat laporan sales ini.'}`;
@@ -631,14 +667,15 @@ function fuBox(compact){
   const msg=`Selamat ${sapaanW()}, mohon follow up pelanggan isolir dan dismantled ${R.mitra} melalui Laporan Follow Up Pelanggan pada link berikut: ${st.link}`;
   return `<div class="fu">${head}<div class="fur"><input type="text" readonly value="${esc(st.link)}" aria-label="Link form follow up mitra" onfocus="this.select()"><a class="btn sec" href="${esc(st.link)}" target="_blank" rel="noopener">Buka form</a><button type="button" class="btn sec" data-fucopy="${esc(st.link)}">Salin link</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Kirim via WhatsApp</a></div></div>`;
 }
-function fuLoad(){
+function fuLoad(){return}/* tidak lagi mengambil link form follow up */
+function fuLoadOld(){
   if(!R||!R.mitra)return;
   S.fl=S.fl||{};const m=R.mitra;if(S.fl[m]!==undefined)return;
   S.fl[m]='…';
   api('sr_link',{mitra:m}).then(r=>{S.fl[m]={link:r.link}}).catch(e=>{S.fl[m]={err:e.message||String(e)}}).finally(()=>{if(R.mitra===m){if(S.step===1&&S.tab==='lap')render();else if(!$('woPop').hidden&&(WO.k==='sus'||WO.k==='dis'))woRender()}});
 }
 function woTile(k,lab,val,sub,c,ag){
-  return `<div class="tile wt" style="--c:${c}" data-wo="${k}" role="button" tabindex="0" aria-label="Lihat daftar pelanggan ${esc(lab)}"><span class="wl">${lab}</span><b>${val}</b><small class="ws">${sub}</small>${agBox(ag,k)}${k==='sus'||k==='dis'?'<span class="fub">Follow up oleh mitra</span>':'<span class="fub" style="visibility:hidden" aria-hidden="true">.</span>'}<span class="tap">Lihat detail ›</span></div>`;
+  return `<div class="tile wt" style="--c:${c}" data-wo="${k}" role="button" tabindex="0" aria-label="Lihat daftar pelanggan ${esc(lab)}"><span class="wl">${lab}</span><b>${val}</b><small class="ws">${sub}</small>${agBox(ag,k)}<span class="fub" style="visibility:hidden" aria-hidden="true">.</span><span class="tap">Lihat detail ›</span></div>`;
 }const dayOf=(M,mi,st,d)=>{if(st){const m=M.get(k2(mi,st));return m?m.get(d)||0:0}let s=0;(X.mit.get(mi)||[]).forEach(x=>{const m=M.get(k2(mi,x));if(m)s+=m.get(d)||0});return s};
 
 /* ---------- status ---------- */
@@ -714,6 +751,47 @@ function hoImCard(){
     ${L.length?`<div class="im-l">${L.slice(0,S.imAll?99:3).map(x=>{const p=String(x.key||'').split('|'),d=imDue({deadline:x.dl});return `<div class="im-i"><div><b>${esc(IMKL[x.k]||x.k)} · ${esc(p[0]||'')}</b><small>${esc(p[1]||'')} · ${esc(x.n)}</small></div>${imTag(d[0],d[1])}</div>`}).join('')}</div>${L.length>3?`<button type="button" class="lnk" id="imMore">${S.imAll?'Tampilkan lebih sedikit':'Lihat semua ('+nf(L.length)+')'}</button>`:''}`:'<p class="foot">Tidak ada issue mitra yang terbuka.</p>'}</section>`;
 }
 
+/* ---------- achievement registrasi & aktivasi per region (bulan berjalan + bulan sebelumnya) ----------
+ * Sumber: data stasiun (X.reg / X.act), dijumlahkan per region dari tanggal 1 sampai akhir bulan. Data tersedia sejak awal rekam layanan data. */
+const AG_RG=['JABAR','JABODEBEK - BANTEN','JATENG','JATIM'];
+const AG_BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const agLbl=mk=>AG_BLN[+mk.slice(5,7)-1]+' '+mk.slice(0,4);
+function agDays(){const a=[];[X.reg,X.act].forEach(M=>M.forEach(days=>days.forEach((v,d)=>a.push(d))));return a}
+function agMonths(){const s=new Set(agDays().map(d=>d.slice(0,7)).filter(x=>/^\d{4}-\d\d$/.test(x)));s.add((S.today||todayWib()).slice(0,7));return [...s].sort().reverse()}
+function agCalc(mk){
+  const G=new Map(AG_RG.map(g=>[g,{g,reg:0,akt:0,mt:new Map()}]));let lain=0;
+  const add=(M,f)=>M.forEach((days,key)=>{
+    let n=0;days.forEach((v,d)=>{if(d.slice(0,7)===mk)n+=v});if(!n)return;
+    const mi=key.slice(0,key.indexOf('\u0001')),rg=X.rgk.get(key)||(X.snap.get(key)||{}).rg||(X.rg&&X.rg.get(mi))||'',o=G.get(rg);
+    if(!o){lain+=n;return}
+    let m=o.mt.get(mi);if(!m)o.mt.set(mi,m={mi,reg:0,akt:0});m[f]+=n;o[f]+=n});
+  add(X.reg,'reg');add(X.act,'akt');
+  return {L:[...G.values()].sort((a,b)=>b.reg-a.reg||b.akt-a.akt||a.g.localeCompare(b.g)),lain};
+}
+function agRange(mk){const last=new Date(+mk.slice(0,4),+mk.slice(5,7),0).getDate();return fmtD(mk+'-01')+' – '+fmtD(mk+'-'+String(last).padStart(2,'0'))}
+function agCard(){
+  const cur=(S.today||todayWib()).slice(0,7),head=(p,sel)=>`<div class="ag-hd"><div><h3>Achievement Registrasi &amp; Aktivasi per Region</h3><p class="sub">${p}</p></div>${sel||''}</div>`;
+  if(!X.at)return `<section class="d-card" id="dAch">${head('Memuat data…')}</section>`;
+  const ms=agMonths(),mk=ms.includes(S.am)?S.am:cur,{L,lain}=agCalc(mk),first=agDays().sort()[0]||'';
+  const mx=Math.max(1,...L.map(o=>Math.max(o.reg,o.akt))),wd=v=>v?Math.max(2,v/mx*100):0;
+  const sel=`<label class="ag-fil"><select id="agM" aria-label="Pilih bulan">${ms.map(m=>`<option value="${m}"${m===mk?' selected':''}>${esc(agLbl(m))}${m===cur?' (berjalan)':''}</option>`).join('')}</select></label>`;
+  const part=first&&first.slice(0,7)===mk&&first.slice(8)!=='01';
+  const row=(o,i)=>`<button type="button" class="ag-r" data-ag="${esc(o.g)}" title="${esc(o.g)}: ${nf(o.mt.size)} mitra. Ketuk untuk melihat per mitra"><span class="ag-n"><b>${i+1}. ${esc(o.g)}</b><small>${nf(o.mt.size)} mitra</small></span>
+    <span class="ag-bs"><span class="ag-b"><span><i style="width:${wd(o.reg)}%;background:#2563eb"></i></span><b>${nf(o.reg)}</b></span><span class="ag-b"><span><i style="width:${wd(o.akt)}%;background:#0d9488"></i></span><b>${nf(o.akt)}</b></span></span></button>`;
+  return `<section class="d-card" id="dAch">${head(`${agRange(mk)} &middot; urut registrasi terbesar<span class="ag-lg"><span><i style="background:#2563eb"></i>Registrasi</span><span><i style="background:#0d9488"></i>Aktivasi</span></span>`,sel)}
+    ${L.map(row).join('')}
+    ${part?`<p class="ag-ft">Data bulan ini baru tercatat mulai ${esc(fmtD(first))}.</p>`:''}${lain?`<p class="ag-ft">Belum termasuk ${nf(lain)} registrasi + aktivasi tanpa region.</p>`:''}</section>`;
+}
+function agPop(g){
+  const cur=(S.today||todayWib()).slice(0,7),mk=agMonths().includes(S.am)?S.am:cur,o=agCalc(mk).L.find(x=>x.g===g);if(!o)return;
+  const rows=[...o.mt.values()].sort((a,b)=>b.reg-a.reg||b.akt-a.akt||a.mi.localeCompare(b.mi,'id')),pc=(a,b)=>b?Math.round(a/b*100)+'%':'-';
+  imShow(g+' · '+agLbl(mk),agRange(mk)+' · '+nf(rows.length)+' mitra · registrasi '+nf(o.reg)+' · aktivasi '+nf(o.akt),
+    `<div class="tw"><table><thead><tr><th>Mitra</th><th style="text-align:right">Registrasi</th><th style="text-align:right">Aktivasi</th><th style="text-align:right">Rasio</th></tr></thead><tbody>${rows.map((m,i)=>`<tr><td>${i+1}. ${esc(m.mi)}</td><td style="text-align:right">${nf(m.reg)}</td><td style="text-align:right">${nf(m.akt)}</td><td style="text-align:right">${pc(m.akt,m.reg)}</td></tr>`).join('')||'<tr><td colspan="4">Belum ada data pada bulan ini.</td></tr>'}<tr style="font-weight:800;background:#f6f8fc"><td>Total</td><td style="text-align:right">${nf(o.reg)}</td><td style="text-align:right">${nf(o.akt)}</td><td style="text-align:right">${pc(o.akt,o.reg)}</td></tr></tbody></table></div><p class="foot" style="margin-top:8px">Rasio = aktivasi dibagi registrasi pada bulan yang sama. Aktivasi bisa melebihi registrasi karena memuat registrasi bulan sebelumnya.</p>`);
+}
+function agWire(){
+  const m=$('agM');if(m)m.onchange=()=>{S.am=m.value;renderDash();const n=$('agM');if(n)n.focus({preventScroll:true})};
+  document.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>agPop(b.dataset.ag));
+}
 /* ---------- waktu berangkat ke tempat kerja ---------- */
 function brkSet(act){
   if(R.sent&&R.sent.pagi){toast('Check-in sudah terkirim, waktu berangkat tidak bisa diubah.');return}
@@ -1374,7 +1452,7 @@ function siLightbox(url,cap){
   const im=w.querySelector('img'),ct=w.lastElementChild;ct.textContent=cap||'';
   im.onerror=()=>{ct.textContent=(cap?cap+' · ':'')+'foto tidak bisa ditampilkan'};im.referrerPolicy='no-referrer';im.src=url;
   const x=()=>{w.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'){e.stopPropagation();x()}};
-  w.onclick=e=>{if(e.target!==im)x()};document.addEventListener('keydown',kd,true);document.body.appendChild(w);
+  w.onclick=e=>{if(e.target!==im)x()};document.addEventListener('keydown',kd,true);(document.fullscreenElement||document.body).appendChild(w);
 }
 function siBindPhotos(frame){
   try{frame.contentDocument.querySelectorAll('.si-ph > div > a:first-child').forEach(a=>{const im=a.querySelector('img');if(!im)return;a.onclick=e=>{e.preventDefault();siLightbox(String(im.src).replace('sz=w400','sz=w1600'),im.alt)}})}catch(e){}
@@ -1907,7 +1985,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261128204212,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
+PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261203114818,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
   manifest:{name:'Daily Report Sales Internal Starlite',short_name:'Daily Report',description:'Laporan harian sales internal Starlite: absensi, briefing, visit, issue, dan evaluasi',
     start_url:'sales.html?'+(T?'t='+encodeURIComponent(T)+'&':'')+'pwa=1',scope:'sales.html',
     icons:[{src:'sales-icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'sales-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'sales-icon-512-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},
@@ -1977,8 +2055,10 @@ function renderDash(){
   let h=me.ho?hoHero(today,T,tdIn,tdAll):`<section class="d-hero"><div><div class="d-top"><h2>Halo, ${esc(first)}</h2><span class="d-eye">${esc(fmtD(today))}</span></div><p>${esc(cta[1])}</p>
     ${T?`<div class="d-pgr"><div class="d-pg" title="${tdIn} dari ${tdAll}"><i style="width:${Math.round(tdIn/tdAll*100)}%"></i></div><span><b>${nf(tdIn)}/${nf(tdAll)}</b> check-in hari ini</span></div>`:''}</div>
     <button type="button" class="d-cta" id="dGo">${esc(cta[0])}<span aria-hidden="true">→</span></button>${pre==='depart'?'<button type="button" class="d-skip" id="dSkip">Sudah di tempat kerja? Langsung check-in</button>':''}${dHeroInfo(st)}</section>`;
-  h+=me.ho?hoImCard():imCard();
+  if(!me.ho)h+=imCard();
+  h+=agCard();
   if(!T){
+    if(me.ho)h+=hoImCard();
     h+=S.teamErr?`<div class="card"><b>Dashboard tim belum bisa dimuat.</b><p class="sub">${esc(S.teamErr)}</p><button class="btn sm" id="dRetry">Coba lagi</button></div>`:'<div class="d-sk"></div><div class="d-sk"></div><div class="d-sk"></div>';
     $('app').innerHTML=h;wireDash();return;
   }
@@ -1986,12 +2066,13 @@ function renderDash(){
   const sum=(f)=>P.reduce((t,r)=>t+f(r),0);
   const nVis=sum(r=>r.nv),nTw=sum(r=>Object.values(r.tw||{}).reduce((a,b)=>a+b,0)),nReg=sum(r=>(r.tw||{})['Langsung registrasi']||0),nIss=sum(r=>(r.iss||[]).length),nOdp=sum(r=>(r.vis||{}).odp||0),nOdpY=sum(r=>r.odpY||0);
   const petugasP=new Set(P.map(r=>r.sid)).size;
-  h+=`<div class="d-seg" role="tablist">${[['7','7 hari'],['30','30 hari'],['60','60 hari']].map(([v,l])=>`<button type="button" role="tab" aria-selected="${S.dp===v}" data-dp="${v}" class="${S.dp===v?'on':''}">${l}</button>`).join('')}</div>`;
   /* petugas */
   const by=new Map();reps.forEach(r=>{let o=by.get(r.sid);if(!o){o={sid:r.sid,n:r.n,j:r.j,c:0,last:'',kota:'',today:'',own:false};by.set(r.sid,o)}o.c++;if(r.d>=o.last){o.last=r.d;o.kota=r.kota||o.kota;o.n=r.n;o.j=r.j||o.j}if(r.d===today)o.today=r.st;if(r.own)o.own=true});
   const L=[...by.values()];
   const rn=new Set(L.map(o=>o.n.trim().toLowerCase())),never=S.sales.filter(s=>!rn.has(String(s.n).trim().toLowerCase()));
   h+=`<section class="d-card" id="dRank">${dRankHtml(L,never,from,today)}</section>`;
+  if(me.ho)h+=tmCard();
+  if(me.ho)h+=hoImCard();
   h+=`<div class="d-kp">
     <button type="button" class="d-k" data-kpi="rep" style="--c:#1d4ed8"><i class="d-kc">›</i><span>Laporan</span><b>${nf(P.length)}</b><small>${nf(petugasP)} petugas</small></button>
     <button type="button" class="d-k" data-kpi="vis" style="--c:#0f766e"><i class="d-kc">›</i><span>Total visit</span><b>${nf(nVis)}</b><small>${P.length?(nVis/P.length).toLocaleString('id-ID',{maximumFractionDigits:1}):0} /laporan</small></button>
@@ -2197,7 +2278,7 @@ function dRankHtml(L0,never,from,today){
     return `<div class="rk-r${med?' '+med:''}" data-dsid="${esc(o.sid)}" data-x="${x?1:0}" role="button" tabindex="0" title="Lihat laporan ${esc(o.n)} per hari">
       <span class="rk-no">${o.rank||'-'}</span>
       <span class="rk-av" data-n="${esc(o.n)}"><span>${esc(dIni(o.n))}</span>${ph?dImg(ph,o.n):''}${med?`<em class="rk-md" title="Peringkat ${o.rank}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 8.9l6-.8z"/></svg>${o.rank}</em>`:''}</span>
-      <span class="rk-who"><b>${esc(o.n)}</b><small>${esc(o.j||'-')}</small>${o.own||o.today?`<i>${o.own?'<span class="d-me">Anda</span>':''}${o.today?'<span class="d-on">hari ini</span>':''}</i>`:''}</span>
+      <span class="rk-who"><b>${esc(o.n)}</b><small>${esc(o.j||'-')}</small><i>${o.own?'<span class="d-me">Anda</span>':''}${(st=>`<span class="rk-st ${st[0]}">${st[1]}</span>`)(!o.today?['no','Belum check-in']:o.today==='lengkap'?['ok','Sudah check-out']:['mid','Check-in, belum check-out'])}</i></span>
       <span class="rk-s"><b>${siSkor(o.poin)}</b><small>dari 100</small></span>
       <button type="button" class="rk-tg" data-rkx="${esc(o.sid)}" aria-expanded="${x?'true':'false'}" aria-label="Rincian penilaian ${esc(o.n)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
       <div class="rk-d"><div class="rk-cs">${SI_BOBOT.map(b=>`<div><span>${b.l}</span><b>${nilai[b.k](o)}</b><small>${siSkor(o.skor[b.k])} / ${b.w} poin</small></div>`).join('')}</div>
@@ -2283,7 +2364,7 @@ function dProsWire(){
   const re=$('dPRe');if(re)re.onclick=()=>dProsFill();
 }
 function wireDash(){
-  imWire();imRemind();
+  imWire();imRemind();agWire();tmWire();
   dProsWire();if(S.team){if(dPrNeed().length&&!S.prErr)dProsFill();dProsMatch()}
   const rmE=$('dRm');if(rmE)rmE.addEventListener('toggle',()=>{S.rmOpen=rmE.open});
   const go=$('dGo');if(go)go.onclick=()=>{S.tab='lap';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='lap'));if(R&&R.sent&&R.sent.akhir)S.step=5;else if(R&&R.sent&&R.sent.pagi)S.step=Math.max(2,S.step);else S.step=!R.checkin.selfie||!R.checkin.tempat?0:Math.min(1,S.step);render();scrollTo(0,0)};
@@ -2293,6 +2374,164 @@ function wireDash(){
   dRankWire();if(S.team)dPhotoFill();
   document.querySelectorAll('[data-kpi]').forEach(b=>b.onclick=()=>openKpi(b.dataset.kpi));
 }
+/* ---------- peta sebaran sales di form (khusus akun Sales HO; Leaflet + OpenStreetMap, dimuat saat dibutuhkan) ----------
+ * Semua sales: satu titik per sales (check-in hari ini; bila belum check-in = lokasi check-out terakhir).
+ * Satu sales dipilih: seluruh titik aktivitasnya (check-in, visit, check-out) dari laporan 60 hari terakhir. */
+const TM_JAVA=[[-8.9,105.0],[-5.8,114.8]];
+const TM_MK={in:['#ea8a0c','Check-in, belum check-out'],out:['#15803d','Sudah check-out'],off:['#64748b','Belum check-in (lokasi check-out terakhir)']};
+const TM_AK={in:['#2563eb','Check-in'],visit:['#d97706','Visit'],out:['#15803d','Check-out']};
+const TM_BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const TM_VT={join:'Join visit sales mitra',ling:'Visit lingkungan / affiliator',odp:'Cek ODP',tawar:'Penawaran langsung',temuan:'Temuan lapangan'};
+const tmD3=d=>+d.slice(8)+' '+TM_BLN[+d.slice(5,7)-1];
+const tmGm=g=>'https://maps.google.com/?q='+g.lat+','+g.lng;
+const tmClock=t=>new Date(t+7*36e5).toISOString().slice(11,19);
+const tmJam=s=>{if(!s)return '-';s=String(s);if(/Z$/.test(s))s=new Date(Date.parse(s)+7*36e5).toISOString();return s.length>=16?s.slice(11,16):'-'};
+const tmBig=id=>photoUrl(id).replace('sz=w400','sz=w1600');
+const TM={reps:null,sel:'',md:'',at:0,live:true,err:'',busy:false,fs:false,map:null,mapEl:null,lay:null,mapD:null,mapSig:'',mapLL:[],fitWait:false,lfP:null};
+const tmLast=r=>r.cf?{id:r.cf,l:'Selfie check-out',t:r.co}:r.sf?{id:r.sf,l:'Selfie check-in',t:r.ci}:null;
+function tmCalc(){
+  const by=new Map();
+  (TM.reps||[]).filter(r=>r.d<=S.today).sort((a,b)=>String(a.d+a.ci).localeCompare(String(b.d+b.ci))).forEach(r=>{let a=by.get(r.sid);if(!a){a={sid:r.sid,n:r.n,j:r.j,r:[]};by.set(r.sid,a)}a.n=r.n;a.j=r.j||a.j;a.r.push(r)});
+  return {by,list:[...by.values()].sort((a,b)=>a.n.localeCompare(b.n,'id'))};
+}
+function tmData(){
+  const C=tmCalc(),sel=TM.sel&&C.by.has(TM.sel)?TM.sel:'';
+  if(sel){
+    const rs=C.by.get(sel).r,pts=[],lines=[];
+    rs.forEach(r=>{const seq=[],add=(k,g,jam,txt,v)=>{if(!g)return;pts.push({k,g,d:r.d,jam,txt,r,v});seq.push([g.lat,g.lng])};
+      add('in',r.g,r.ci,'Check-in');(r.v||[]).forEach(v=>add('visit',v.g,v.jam,TM_VT[v.k]||v.k,v));add('out',r.cg,r.co,'Check-out');
+      if(seq.length>1)lines.push({d:r.d,s:seq})});
+    const dates=[...new Set(pts.map(p=>p.d))].sort().reverse().map(d=>({d,n:pts.filter(p=>p.d===d).length})),md=dates.some(x=>x.d===TM.md)?TM.md:'';
+    return {mode:'one',sel,name:C.by.get(sel).n,pts:md?pts.filter(p=>p.d===md):pts,lines:md?lines.filter(l=>l.d===md):lines,nrep:md?rs.filter(r=>r.d===md).length:rs.length,dates,md,C};
+  }
+  const pts=[],none=[];
+  C.list.forEach(a=>{
+    let p=null;const td=a.r.filter(r=>r.d===S.today).pop();
+    if(td){const g=td.g||td.cg;if(g)p={a,k:td.st==='lengkap'?'out':'in',g,r:td,w:td.ci}}
+    else{for(const x of a.r.slice().reverse()){const g=x.cg||x.g;if(g){p={a,k:'off',g,r:x,w:x.cg?x.co:x.ci};break}}}
+    if(p)pts.push(p);else none.push(a);
+  });
+  return {mode:'all',sel:'',pts,none,C};
+}
+function tmParts(){
+  const D=TM.mapD;let sub,leg,dt='',lst='';
+  if(D.mode==='one'){
+    sub=`Aktivitas <b>${esc(D.name)}</b> dari ${nf(D.nrep)} laporan${D.md?' tanggal '+esc(fmtD(D.md)):' (60 hari terakhir)'} &middot; ${nf(D.pts.length)} titik &middot; ketuk titik atau daftar untuk melihat hasil`;
+    leg=Object.keys(TM_AK).map(k=>`<span><i style="background:${TM_AK[k][0]}"></i>${TM_AK[k][1]}: <b>${nf(D.pts.filter(p=>p.k===k).length)}</b></span>`).join('')+(D.pts.length?'':'<span>Belum ada laporan dengan lokasi GPS untuk sales ini.</span>');
+    if(D.dates.length)dt=`<div class="tm-dt"><button type="button" data-tmd="" class="${D.md?'':'on'}">Semua tanggal</button>${D.dates.map(x=>`<button type="button" data-tmd="${x.d}" class="${D.md===x.d?'on':''}" title="${esc(fmtD(x.d))}">${tmD3(x.d)} <b>${nf(x.n)}</b></button>`).join('')}</div>`;
+    if(D.pts.length)lst=`<div class="tm-acl">${D.pts.map((p,i)=>({p,i})).reverse().map(({p,i})=>`<button type="button" data-tma="${i}"><i style="background:${TM_AK[p.k][0]}"></i><span><b>${esc(p.txt)}</b><small>${esc(tmD3(p.d))} &middot; ${tmJam(p.jam)} &middot; ${esc((p.r.m||'-')+' · '+(p.r.s||'-'))}</small></span><em aria-hidden="true">&rsaquo;</em></button>`).join('')}</div>`;
+  }else{
+    sub=`${esc(fmtD(S.today))} &middot; titik &amp; foto terakhir per sales &middot; ${nf(D.pts.length)} dari ${nf(D.C.list.length)} sales punya lokasi`;
+    leg=Object.keys(TM_MK).map(k=>`<span><i style="background:${TM_MK[k][0]}"></i>${TM_MK[k][1]}: <b>${nf(D.pts.filter(p=>p.k===k).length)}</b></span>`).join('')+(D.none.length?`<span>Tanpa lokasi: <b>${nf(D.none.length)}</b> (${esc(D.none.map(a=>a.n).join(', '))})</span>`:'');
+  }
+  return {sub,leg,dt,lst};
+}
+const tmOpts=()=>{const C=tmCalc();return `<option value="">Semua sales (titik terakhir)</option>`+C.list.map(a=>`<option value="${esc(a.sid)}"${TM.sel===a.sid?' selected':''}>${esc(a.n)}${a.j?' ('+esc(a.j)+')':''}</option>`).join('')};
+function tmCard(){
+  if(TM.reps)TM.mapD=tmData();const P=TM.reps?tmParts():{sub:'Memuat lokasi sales…',leg:'',dt:'',lst:''};
+  return `<section class="card tm-card${TM.fs?' tm-fs':''}" id="tmMap"><div class="tm-r1"><div class="tm-t"><h3>Peta Sebaran Sales Starlite</h3><button type="button" class="tm-lv" id="tmLive" title="Ketuk untuk menjeda atau melanjutkan pembaruan otomatis"><i></i><b>Live</b></button></div>
+    <div class="tm-ctl"><select id="tmMs" aria-label="Pilih sales">${TM.reps?tmOpts():'<option value="">Semua sales (titik terakhir)</option>'}</select><button type="button" class="tm-b" id="tmR">Pulau Jawa</button><button type="button" class="tm-b pri" id="tmFs">${TM.fs?'Keluar layar penuh':'Layar penuh'}</button></div></div>
+    <div class="tm-r2"><p id="tmSub">${P.sub}</p><span id="tmLiveT"></span></div>
+    <div id="tmDt">${P.dt}</div><div id="tmHost" class="tm-host"><p class="foot">Memuat peta…</p></div><div class="tm-leg" id="tmLeg">${P.leg}</div><div id="tmLst">${P.lst}</div></section>`;
+}
+function tmUpdate(){
+  if(!$('tmMap')||!TM.reps)return;
+  TM.mapD=tmData();const P=tmParts(),set=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
+  const ms=$('tmMs');if(ms){ms.innerHTML=tmOpts();ms.value=TM.mapD.sel}
+  set('tmSub',P.sub);set('tmLeg',P.leg);set('tmDt',P.dt);set('tmLst',P.lst);tmShow();
+}
+function tmLiveRender(){
+  const b=$('tmLive'),t=$('tmLiveT');if(!b||!t)return;
+  b.className='tm-lv'+(TM.live!==false?' on':'')+(TM.err?' err':'');b.querySelector('b').textContent=TM.live!==false?'Live':'Jeda';
+  t.textContent='Terakhir ambil data '+(TM.at?tmClock(TM.at)+' WIB':'-')+(TM.err?' · gagal memperbarui':'')+(TM.live!==false?' · otomatis 60 dtk':' · dijeda');
+}
+async function tmLoad(){
+  if(TM.busy||!S.me||!S.me.ho)return;
+  TM.busy=true;
+  try{const j=await api('sr_teammap',{hp:S.me.h});TM.reps=j.reps||[];TM.at=Date.now();TM.err=''}
+  catch(e){TM.err=(e&&e.message)||'gagal'}
+  TM.busy=false;
+  if(TM.reps)tmUpdate();tmLiveRender();
+}
+function tmFs(){
+  TM.fs=!TM.fs;const el=$('tmMap');if(el)el.classList.toggle('tm-fs',TM.fs);
+  document.body.style.overflow=TM.fs?'hidden':'';
+  const b=$('tmFs');if(b)b.textContent=TM.fs?'Keluar layar penuh':'Layar penuh';
+  setTimeout(()=>{if(TM.map){TM.map.invalidateSize();TM.mapSig='';tmShow()}},120);
+}
+if(!window.tmBound){window.tmBound=true;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&TM.fs&&!($('imPop')&&!$('imPop').hidden)&&!document.getElementById('siLb'))tmFs()});
+  setInterval(()=>{if(S.me&&S.me.ho&&S.tab==='dash'&&!document.hidden&&TM.live!==false&&$('tmMap'))tmLoad()},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&TM.at&&Date.now()-TM.at>60000&&$('tmMap'))tmLoad()});
+}
+function tmLoadLeaflet(){
+  if(window.L&&window.L.map)return Promise.resolve();
+  if(TM.lfP)return TM.lfP;
+  TM.lfP=new Promise((ok,no)=>{
+    const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(css);
+    const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=()=>ok();s.onerror=()=>{TM.lfP=null;no(new Error('Library peta tidak bisa dimuat. Periksa koneksi internet lalu muat ulang.'))};document.head.appendChild(s);
+  });
+  return TM.lfP;
+}
+const tmLb=(url,cap)=>{if(typeof siLightbox==='function')siLightbox(url,cap);else window.open(url,'_blank','noopener')};
+/* jendela pratinjau hasil satu aktivitas */
+function tmAcOpen(i){
+  const p=(TM.mapD&&TM.mapD.pts||[])[i];if(!p)return;
+  const r=p.r,dash=x=>esc(x==null||x===''?'-':x),kv=a=>`<div class="tm-kv">${a.map(x=>`<span>${x[0]}</span><b>${x[1]}</b>`).join('')}</div>`;
+  const ph=a=>{const L=a.filter(x=>x[1]);return L.length?`<div class="tm-ph">${L.map(x=>`<figure><a href="#" data-tmlb="${esc(tmBig(x[1]))}" data-cap="${esc(x[0])}"><img src="${esc(photoUrl(x[1]))}" alt="${esc(x[0])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.parentNode.remove()"></a><figcaption>${esc(x[0])}</figcaption></figure>`).join('')}</div>`:''};
+  const loc=kv([['Titik lokasi',`<a href="${tmGm(p.g)}" target="_blank" rel="noopener">Buka di Google Maps</a>`],['Kota / Kab. check-in',dash(r.kota)],['Mitra',dash(r.m)],['Stasiun',dash(r.s)]]);
+  let b='';
+  if(p.k==='in')b=ph([['Selfie check-in',r.sf],['Tempat kerja',r.tf]])+kv([['Check-in',tmJam(r.ci)],['Target registrasi',dash(r.tr)],['Region',dash(r.rg)]])+loc+'<h5>Rencana kegiatan</h5>'+((r.kg||[]).length?`<ol>${r.kg.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<span class="foot">-</span>');
+  else if(p.k==='visit'){const v=p.v;b=kv([['Jenis',dash(TM_VT[v.k]||v.k)],['Nama',dash(v.x)],['Hasil',dash(v.h)]])+ph((v.f||[]).map((id,k)=>['Foto '+(k+1),id]))+loc}
+  else b=ph([['Selfie check-out',r.cf]])+kv([['Check-in',tmJam(r.ci)],['Check-out',tmJam(r.co)],['Visit',nf(r.nv)],['Status laporan',dash(r.st==='lengkap'?'Lengkap':'Belum lengkap')]])+loc+'<h5>Catatan penutup</h5>'+(r.pn?`<p>${esc(r.pn)}</p>`:'<span class="foot">-</span>');
+  imShow(p.txt+' · '+(r.n||''),fmtD(p.d)+' · '+tmJam(p.jam)+' · '+TM_AK[p.k][1],b);
+  $('imB').querySelectorAll('[data-tmlb]').forEach(a=>a.onclick=e=>{e.preventDefault();tmLb(a.dataset.tmlb,a.dataset.cap)});
+}
+function tmFit(){const D=TM.mapD,LF=window.L,ll=TM.mapLL||[];if(!D||!TM.map||!LF)return;const z=TM.map.getSize();if(z.x<50||z.y<50){TM.fitWait=true;return}TM.fitWait=false;if(D.mode==='one'&&ll.length)TM.map.fitBounds(LF.latLngBounds(ll).pad(.25),{maxZoom:13});else TM.map.fitBounds(TM_JAVA,{padding:[6,6]})}
+async function tmShow(){
+  const host=$('tmHost'),D=TM.mapD;if(!host||!D)return;
+  document.querySelectorAll('#tmMap [data-tma]').forEach(b=>b.onclick=()=>tmAcOpen(+b.dataset.tma));
+  document.querySelectorAll('#tmMap [data-tmd]').forEach(b=>b.onclick=()=>{TM.md=b.dataset.tmd;TM.mapSig='';tmUpdate()});
+  tmLiveRender();
+  try{await tmLoadLeaflet()}catch(e){host.innerHTML=`<p class="foot">${esc(e.message)}</p>`;return}
+  const h2=$('tmHost');if(!h2||D!==TM.mapD)return;
+  const LF=window.L;
+  if(!TM.map){
+    TM.mapEl=document.createElement('div');TM.mapEl.className='tm-mapc';
+    TM.map=LF.map(TM.mapEl,{minZoom:5,maxBounds:[[-12.5,93],[7,142]],scrollWheelZoom:false,zoomSnap:.25,zoomDelta:.5});
+    LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(TM.map);
+    TM.lay=LF.layerGroup().addTo(TM.map);TM.map.setView([-7.4,109.9],7);
+    if(window.ResizeObserver)new ResizeObserver(()=>{if(!TM.mapEl.offsetWidth)return;TM.map.invalidateSize();if(TM.fitWait)tmFit()}).observe(TM.mapEl);
+    TM.map.on('popupopen',e=>{const el=e.popup.getElement(),a=el&&el.querySelector('[data-lb]');if(a)a.onclick=ev=>{ev.preventDefault();tmLb(a.dataset.lb,a.dataset.cap)}});
+  }
+  if(TM.mapEl.parentNode!==h2){h2.innerHTML='';h2.appendChild(TM.mapEl)}TM.map.invalidateSize();
+  TM.lay.clearLayers();
+  const pop=(title,photo,rows,g)=>`<div class="tm-pp"><b>${esc(title)}</b>${photo?`<a href="#" class="tm-pph" data-lb="${esc(tmBig(photo.id))}" data-cap="${esc(title+' · '+photo.l)}"><img src="${esc(photoUrl(photo.id))}" alt="Foto ${esc(title)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span>${esc(photo.l)} · ${tmJam(photo.t)}</span></a>`:''}${rows.filter(Boolean).map(x=>`<div>${x}</div>`).join('')}<a href="${tmGm(g)}" target="_blank" rel="noopener">Buka di Google Maps</a></div>`;
+  const ll=[];
+  if(D.mode==='all'){
+    D.pts.forEach(p=>{
+      const ph=tmLast(p.r),col=TM_MK[p.k][0];
+      const ico=LF.divIcon({className:'',html:`<span class="tm-pm"><span class="tm-pn">${esc(p.a.n)}</span><span class="tm-pin" style="border-color:${col}"><b>${esc(dIni(p.a.n))}</b>${ph?`<img src="${esc(photoUrl(ph.id))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span></span>`,iconSize:[46,62],iconAnchor:[23,38],popupAnchor:[0,-26]});
+      LF.marker([p.g.lat,p.g.lng],{icon:ico,title:p.a.n}).bindPopup(pop(p.a.n,ph,[esc(p.a.j||''),`<span class="tm-st ${p.k==='out'?'ok':p.k==='in'?'mid':'no'}">${TM_MK[p.k][1]}</span>`,esc((p.r.m||'-')+' · '+(p.r.s||'-')),p.r.kota?esc(p.r.kota):'',p.k==='off'?`Check-out terakhir ${esc(fmtD(p.r.d))} ${tmJam(p.w)}`:`${esc(fmtD(p.r.d))} · check-in ${tmJam(p.r.ci)}`+(p.r.co?` · check-out ${tmJam(p.r.co)}`:'')],p.g),{minWidth:190}).addTo(TM.lay);ll.push([p.g.lat,p.g.lng])});
+  }else{
+    D.lines.forEach(l=>LF.polyline(l.s,{color:'#94a3b8',weight:2,dashArray:'4 5'}).addTo(TM.lay));
+    D.pts.forEach((p,i)=>{const c=TM_AK[p.k][0];
+      LF.circleMarker([p.g.lat,p.g.lng],{radius:p.k==='visit'?7:9,color:'#fff',weight:2,fillColor:c,fillOpacity:.95}).bindTooltip(`${esc(p.txt)} · ${esc(fmtD(p.d))} ${tmJam(p.jam)}`).on('click',()=>tmAcOpen(i)).addTo(TM.lay);ll.push([p.g.lat,p.g.lng]);
+      if(i===0||D.pts[i-1].d!==p.d)LF.marker([p.g.lat,p.g.lng],{icon:LF.divIcon({className:'tm-dl',html:'<span>'+tmD3(p.d)+'</span>',iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(TM.lay)});
+  }
+  const sig=D.mode+'|'+D.sel+'|'+D.md+'|'+ll.length;
+  TM.mapLL=ll;if(TM.mapSig!==sig){TM.mapSig=sig;tmFit()}
+}
+function tmWire(){
+  if(!$('tmMap'))return;
+  const ms=$('tmMs');if(ms)ms.onchange=()=>{TM.sel=ms.value;TM.md='';TM.mapSig='';tmUpdate()};
+  const r=$('tmR');if(r)r.onclick=()=>{TM.sel='';TM.md='';TM.mapSig='';const q=$('tmMs');if(q)q.value='';tmUpdate()};
+  const f=$('tmFs');if(f)f.onclick=tmFs;
+  const l=$('tmLive');if(l)l.onclick=()=>{TM.live=TM.live===false;tmLiveRender();if(TM.live)tmLoad()};
+  tmLiveRender();
+  if(TM.reps)tmShow();else tmLoad();
+}
+
 /* pop up detail tiap kartu ringkasan */
 function openKpi(key){
   const today=S.today,from=addD(today,-(+S.dp-1)),P=(S.team||[]).filter(r=>r.d>=from&&r.d<=today).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:String(b.ci).localeCompare(String(a.ci)));
