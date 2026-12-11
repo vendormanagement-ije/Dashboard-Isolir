@@ -2646,6 +2646,24 @@ body.rp-showing{overflow:hidden}
   .rp-shbar button.nx{min-width:96px}
 }
 /* ===== akhir garis pembatas ===== */
+.rp-s[data-no="wfs"] .rp-wfs th,.rp-s[data-no="wfs"] .rp-wfs td{padding:5px 8px;font-size:12.5px}
+.rp-wfs td i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.rp-wfs td small{color:#55627a}
+.rp-wfs tr.tot td{background:#eef2f9;font-weight:800}
+.rp-wfg{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
+.rp-wfa .r{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;margin-bottom:5px;font-size:12px;font-weight:700}
+.rp-wfa .rp-stk i{font-size:11px}
+.rp-wfa .lg{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:11px;color:#55627a}
+.rp-wfa .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.rp-s[data-no="wfs"] .rp-b{gap:8px}
+.rp-s[data-no="wfs"] .rp-kc{padding-top:6px;padding-bottom:6px}
+.rp-s[data-no="wfs"] .rp-bx{padding-top:7px;padding-bottom:7px}
+.rp-s[data-no="wfs"] .rp-bx h3{margin-bottom:5px}
+.rp-s[data-no="wfs"] .rp-wfs th,.rp-s[data-no="wfs"] .rp-wfs td{padding:3px 8px;font-size:12px}
+.rp-s[data-no="wfs"] .rp-br{margin:0 0 3px}
+.rp-wfa .r{margin-bottom:3px}
+.rp-wfa .r .rp-stk{height:17px !important}
+.rp-wfa .lg{margin-top:3px}
 /* ===== Akhir Download Report ===== */
 .fwcol{border:1.5px solid #c7d6f5;border-radius:12px;background:#fff;min-width:0}
 .fwcol>summary{display:flex;align-items:center;gap:9px;padding:10px 14px;cursor:pointer;list-style:none;user-select:none;flex-wrap:wrap}
@@ -3612,7 +3630,7 @@ function updateHeader(){
   }else if(CUR==='si'){
     const SD=SI.data;setPills('Laporan harian sales internal',SD?nf((SD.reports||[]).filter(r=>r.tanggal===(SI.day||todayWib())).length)+' laporan '+fmtD(SI.day||todayWib()):SI.need?'Perlu ADMIN_KEY':SI.err?'Gagal memuat':'Memuat…',SI.demo?'Mode demo (browser ini)':'Web App sales',!!SD&&!SI.demo);
   }else if(CUR==='rp'){
-    setPills('12 slide \u00b7 PPT & PDF',RP.ready?'Data '+RP.when:'Mengambil data\u2026','Data langsung dari dashboard',!!RP.ready);
+    setPills('13 slide \u00b7 PPT & PDF',RP.ready?'Data '+RP.when:'Mengambil data\u2026','Data langsung dari dashboard',!!RP.ready);
   }else if(CUR==='gb'){
     setPills('Draft v0.2 \u00b7 belum berlaku','Dokumen panduan','Link bisa dibagikan',false);
   }else if(CUR==='regional'){
@@ -7584,11 +7602,10 @@ const siNums=c=>`<span class="ds-num"><b>${nf(c.v)}</b> visit</span><span class=
  * Jam kerja = akumulasi check-in sampai check-out (tanpa check-out tidak dihitung; maksimal 12 jam per laporan). */
 /*CORE-BEGIN*/
 const SI_BOBOT=[
-  {k:'lkp',w:20,l:'Laporan lengkap',d:'laporan sudah check-out'},
+  {k:'lkp',w:25,l:'Laporan lengkap',d:'laporan sudah check-out'},
   {k:'isian',w:20,l:'Issue & evaluasi',d:'issue + evaluasi & solusi yang diisi di laporan harian'},
-  {k:'visit',w:20,l:'Visit',d:'jumlah kegiatan visit'},
+  {k:'visit',w:25,l:'Visit',d:'jumlah kegiatan visit'},
   {k:'hasil',w:20,l:'Hasil prospek',d:'prospek 1 poin, langsung registrasi +2, sudah aktif +3'},
-  {k:'imit',w:10,l:'Laporan issue mitra',d:'issue mitra baru (tanpa duplikat) + issue yang selesai sebelum deadline'},
   {k:'menit',w:10,l:'Jam kerja',d:'akumulasi check-in s.d. check-out'}
 ];
 const SI_JAM_MAX=12*60;
@@ -8476,7 +8493,7 @@ const kan=[['Tanggal','Sales','Mitra','Stasiun','PIC mitra','Jabatan PIC','Data 
  * 12 slide 16:9 (1280 x 720) dibangun dari data yang sama dengan menu sumbernya, ditampilkan sebagai preview,
  * lalu diekspor ke PPT (PptxGenJS) atau PDF (jsPDF). Tiap slide difoto dengan html2canvas sehingga hasil
  * download sama persis dengan preview; link sumber tetap bisa diklik (area link ditambahkan di PPT/PDF). */
-const RP={st:{},err:{},busy:false,at:0,when:'',photos:{},ready:false,sel:new Set([1,2,3,4,5,6,7,8,9,10,11,12]),csv:null,csvBusy:false};
+const RP={st:{},err:{},busy:false,at:0,when:'',photos:{},ready:false,sel:new Set([1,2,3,4,5,6,7,8,9,10,11,12,13]),csv:null,csvBusy:false};
 const RP_SRC=[['iso','Isolir & broadcast'],['akt','Pelanggan aktif'],['fw','Follow up mitra'],['wo','Instalasi & WO'],['dis','Dismantled'],['tm','Tim Sales & IKR'],['si','Daily report sales'],['tr','Registrasi & aktivasi']];
 const RP_LOGO='data:image/png;base64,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';
 const RPC={navy:'#12306b',ink:'#0f1b3d',mut:'#55627a',line:'#b9c3d3',ok:'#15803d',okL:'#16a34a',warn:'#b45309',warnL:'#d97706',bad:'#b91c1c',badL:'#dc2626',vio:'#7c2d92',blue:'#1d4ed8',teal:'#0f766e',gray:'#64748b'};
@@ -8591,7 +8608,7 @@ function rpDelta(cur,prev,upBad){
 }
 /* ---------- SLIDE 1: pembukaan ---------- */
 function rpS1(){
-  const ag=[['chart','Status Homeconnect','tren'],['bc','Broadcast FTTH Starlite','blast'],['fu','Follow up mitra','followup'],['no','Pelanggan tidak bersedia','tolak'],['iso','Isolir & dismantled harian','isolir'],['wo','Instalasi: Work Order','wo'],['clock','Durasi registrasi sampai aktif','wo'],['team','Sales & IKR mitra','tim'],['rep','Daily report sales internal','si'],['user','Program Member Get Member','rp'],['chart','Sumber Akuisisi pelanggan','rp']];
+  const ag=[['chart','Status Homeconnect','tren'],['bc','Broadcast FTTH Starlite','blast'],['fu','Follow up mitra','followup'],['no','Pelanggan tidak bersedia','tolak'],['iso','Isolir & dismantled harian','isolir'],['wo','Instalasi: Work Order','wo'],['clock','Durasi registrasi sampai aktif','wo'],['team','Sales & IKR mitra','tim'],['rep','Daily report sales internal','si'],['user','Program Member Get Member','rp'],['chart','Sumber Akuisisi pelanggan','rp'],['wo','Menunggu instalasi per sumber','wo']];
   return `<section class="rp-s rp-cv" data-no="1">
     <div class="rp-cvl">
       <div class="rp-logo">${rpIc('chart','#ffffff',34)}<span>Homeconnect · FTTH Starlite</span></div>
@@ -8868,7 +8885,7 @@ function rpSHC(){
  * (tanpa nama, nomor, alamat, atau ID pelanggan). */
 const RP_CSV_KEY='rpAkuisisi1';
 const RP_CSV_COLS=['Tipe Registrasi','Status Pelanggan','Tanggal Daftar','Tanggal Aktif','Provinsi','Nama Stasiun','Nama Partner','Nama Paket'];
-const RP_CSV_SLIDES=()=>RP_SLIDES.map((f,i)=>f===rpSMGM||f===rpSAKQ?i+1:0).filter(Boolean);
+const RP_CSV_SLIDES=()=>RP_SLIDES.map((f,i)=>f===rpSMGM||f===rpSAKQ||f===rpSWFI?i+1:0).filter(Boolean);
 const RP_BLN={january:'01',february:'02',march:'03',april:'04',may:'05',june:'06',july:'07',august:'08',september:'09',october:'10',november:'11',december:'12'};
 /* "February 24, 2025, 11:03 AM" atau "2025-02-24 ..." -> "2025-02-24" */
 function rpCsvDate(s){
@@ -8906,15 +8923,18 @@ function rpCsvReader(onRow){
 }
 async function rpCsvParse(file,onProg){
   let head=null,ix=null,rows=0,bad=0;
+  const ids={};let iId=-1;
   const src={},mgm={n:0,ever:0,st:{},mon:{},prov:{},sta:{},mit:{},pkt:{},first:'',last:''};
   const inc=(o,k,v)=>{o[k]=(o[k]||0)+(v||1)};
   const R=rpCsvReader(r=>{
     if(!head){head=r.map(x=>x.replace(/^﻿/,'').trim());ix={};RP_CSV_COLS.forEach(c=>ix[c]=head.indexOf(c));
-      const miss=RP_CSV_COLS.filter(c=>ix[c]<0);if(miss.length)throw new Error('Kolom tidak ditemukan: '+miss.join(', ')+'. Unggah file export pelanggan (CSV).');return}
+      iId=head.indexOf('ID Pelanggan');const miss=RP_CSV_COLS.filter(c=>ix[c]<0);if(miss.length)throw new Error('Kolom tidak ditemukan: '+miss.join(', ')+'. Unggah file export pelanggan (CSV).');return}
     if(r.length!==head.length){bad++;return}
     rows++;
     const g=c=>r[ix[c]].trim(),tipe=g('Tipe Registrasi').toUpperCase()||'(KOSONG)',st=g('Status Pelanggan').toUpperCase()||'(KOSONG)',aktif=g('Tanggal Aktif')!=='';
     let o=src[tipe];if(!o)o=src[tipe]={n:0,ever:0,st:{}};o.n++;if(aktif)o.ever++;inc(o.st,st);
+    /* untuk slide instalasi per sumber: hanya ID pelanggan yang belum aktif (menunggu / dibatalkan) */
+    if(iId>=0&&st!=='AKTIF'&&st!=='ISOLIR'&&st!=='PERANGKAT SUDAH DIAMBIL'){const id=r[iId].trim();if(id)(ids[tipe]||(ids[tipe]=[])).push(id)}
     if(tipe==='MEMBER GET MEMBER'){
       mgm.n++;if(aktif)mgm.ever++;inc(mgm.st,st);
       const d=rpCsvDate(g('Tanggal Daftar')),a=rpCsvDate(g('Tanggal Aktif'));
@@ -8934,7 +8954,8 @@ async function rpCsvParse(file,onProg){
   /* waktu data: dari nama file export (…_2026-11-29T20_06_30…), bila tidak ada dari tanggal file */
   const m=/(\d{4}-\d{2}-\d{2})T(\d{2})[_:](\d{2})/.exec(file.name);
   const asOf=m?`${fmtD(m[1])} pukul ${m[2]}.${m[3]} WIB`:rpWhen(file.lastModified||Date.now());
-  return {v:1,name:file.name,asOf,uploadedAt:Date.now(),rows,bad,src,mgm};
+  const idj=iId<0?null:Object.fromEntries(Object.entries(ids).map(([k,a])=>[k,a.join(',')]));
+  return {v:1,name:file.name,asOf,uploadedAt:Date.now(),rows,bad,src,mgm,ids:idj};
 }
 async function rpCsvLoad(){try{const d=await idbGet(RP_CSV_KEY);RP.csv=d&&d.v===1?d:null}catch(e){RP.csv=null}}
 function rpCsvBar(msg,busy){
@@ -9019,9 +9040,35 @@ function rpSMGM(){
     `Sumber: file export pelanggan (Tipe Registrasi = MEMBER GET MEMBER). Data pengajak belum tercatat di file. <b>Program masih baru, sehingga belum setara dibandingkan sumber lama untuk risiko isolir / dismantle.</b>`);
 }
 
-const RP_CSV_CARD=`<section class="card rp-csv"><div class="rp-csvt"><b>Data CSV pelanggan untuk slide Member Get Member &amp; Sumber Akuisisi</b><p id="rpCsvInfo" aria-live="polite">Memeriksa data tersimpan…</p><p class="foot">File dibaca di browser ini dan tidak dikirim ke mana pun. Yang disimpan hanya angka rekap, tanpa nama, nomor, atau alamat pelanggan. Rekap tersimpan di browser ini saja.</p></div><div class="rp-csvb"><button type="button" id="rpCsvSrc" class="rp-srcbtn" title="Buka halaman sumber data CSV. Shift + klik untuk mengganti link.">Sumber data CSV</button><label class="rp-upl"><input type="file" accept=".csv,text/csv" id="rpCsvFile"><span id="rpCsvLbl">Unggah file CSV</span></label><button type="button" id="rpCsvDel" hidden>Hapus data CSV</button></div></section>`;
-const RP_SLIDES=[rpS1,rpSHC,rpS2,rpS3,rpS4,rpS5,rpS6,rpSDUR,rpS7,rpS8,rpSMGM,rpSAKQ];
-const RP_NAMES=['Pembukaan','Status Homeconnect','Broadcast FTTH','Follow up mitra','Tidak bersedia','Isolir & dismantled','Work Order','Durasi aktivasi','Sales & IKR mitra','Daily report sales','Member Get Member','Sumber Akuisisi'];
+/* ---------- SLIDE: menunggu instalasi per sumber akuisisi (antrean = data live, sumber = CSV, dicocokkan lewat ID pelanggan) ---------- */
+function rpSWFI(){
+  const T='Menunggu instalasi per sumber akuisisi',S='Antrean work order yang belum cancel menurut jenis sumber pendaftaran',D=RP.csv,src=['wo','Instalasi & WO'];
+  if(!D)return rpNoCsv('wfs','wo',T,S);
+  if(!D.ids)return rpShell('wfs','wo',T,S,rpCsvSrcLink,`<div class="rp-na">${rpIc('rep',RPC.warn,44)}<b>Unggah ulang file CSV</b><span>Rekap tersimpan belum memuat ID pelanggan. Unggah sekali lagi file export pelanggan (kolom ID Pelanggan dan Tipe Registrasi).</span></div>`);
+  if(!WO.rows)return rpShell('wfs','wo',T,S,src,rpErr('wo','Instalasi & WO'));
+  const map=new Map();Object.entries(D.ids).forEach(([k,v])=>v.split(',').forEach(id=>map.set(id,k)));
+  const NA='?',G={},mk=()=>({n:0,nowo:0,old:0,ages:[],b:{},p:0});
+  const A=[],P=[];
+  WO.rows.forEach(r=>{const k=map.get(String(r.code).trim())||NA,o=G[k]||(G[k]=mk());
+    if(r.s==='wfp'){o.p++;P.push(r);return}
+    A.push(r);o.n++;if(!r.wo)o.nowo++;if(r.age!=null){o.ages.push(r.age);if(r.age>30)o.old++}o.b[r.b]=(o.b[r.b]||0)+1});
+  const keys=Object.keys(G).sort((a,b)=>(a===NA)-(b===NA)||G[b].n-G[a].n),tot=A.length;
+  const nm=k=>k===NA?'Tidak ada di CSV':rpSrcInfo(k)[0],col=k=>k===NA?'#94a3b8':rpSrcInfo(k)[2];
+  const nowo=A.filter(r=>!r.wo).length,old=A.filter(r=>r.age>30).length,med=woMed(A.filter(r=>r.age!=null).map(r=>r.age));
+  const kp=`<div class="rp-ks rp-ks5">${rpK('Menunggu instalasi',nf(tot),'WO belum cancel',RPC.navy,'wo')}${rpK('Belum ada WO',nf(nowo),`<b>${rpPf(nowo,tot)}</b> perlu dibuatkan WO`,'#475569','warn')}${rpK('WO open',nf(tot-nowo),'pending · assigned · dikerjakan',RPC.blue,'user')}${rpK('Umur &gt; 30 hari',nf(old),`${rpPf(old,tot)} · median ${med==null?'-':nf(med)} hari`,RPC.bad,'clock')}${rpK('Waiting first payment',nf(P.length),'sudah terpasang, belum bayar',RPC.warn,'pay')}</div>`;
+  const tr=(l,c,o,cls)=>`<tr class="${cls||''}"><td>${c?`<i style="background:${c}"></i>`:''}<b>${l}</b></td><td class="n"><b>${nf(o.n)}</b></td><td class="n">${rpPf(o.n,tot)}</td><td class="n">${nf(o.nowo)}</td><td class="n">${nf(o.n-o.nowo)}</td><td class="n">${nf(o.old)} <small>(${rpPf(o.old,o.n)})</small></td><td class="n">${o.ages.length?nf(woMed(o.ages))+' hari':'-'}</td><td class="n">${nf(o.p)}</td></tr>`;
+  const all={n:tot,nowo,old,ages:A.filter(r=>r.age!=null).map(r=>r.age),p:P.length};
+  const tb=rpBox('Rincian per sumber <small>jumlah pelanggan</small>','scale',`<table class="rp-tb rp-akt rp-wfs"><thead><tr><th>Sumber akuisisi</th><th class="n">Menunggu instalasi</th><th class="n">Porsi</th><th class="n">Belum ada WO</th><th class="n">WO open</th><th class="n">Umur &gt; 30 hari</th><th class="n">Median umur</th><th class="n">Waiting first payment</th></tr></thead><tbody>${keys.map(k=>tr(esc(nm(k)),col(k),G[k])).join('')}${tr('Total','',all,'tot')}</tbody></table>`);
+  const bars=rpBox('Porsi antrean instalasi','chart',`<div class="rp-bl">${keys.map(k=>`<div class="rp-br"><span class="l">${esc(nm(k))}</span><span class="t"><i style="width:${rpP(G[k].n,Math.max(1,...keys.map(x=>G[x].n))).toFixed(1)}%;background:${col(k)}"></i></span><b>${nf(G[k].n)}</b><em>${rpPf(G[k].n,tot)}</em></div>`).join('')}</div>`);
+  const age=rpBox('Umur antrean per sumber <small>hari sejak WO dibuat / registrasi</small>','clock',`<div class="rp-wfa">${keys.map(k=>{const o=G[k];return `<div class="r"><span>${esc(nm(k))}</span><div class="rp-stk" style="height:20px">${WAGE.map(([l])=>{const v=o.b[l]||0,p=rpP(v,o.n);return v?`<i style="width:${p.toFixed(2)}%;background:${wgCol(l,WAGE)}">${p>=11?pfW(p):''}</i>`:''}).join('')}</div></div>`}).join('')}<div class="lg">${WAGE.map(([l])=>`<span><i style="background:${wgCol(l,WAGE)}"></i>${l} hari</span>`).join('')}</div></div>`);
+  const na=G[NA]?G[NA].n+G[NA].p:0;
+  return rpShell('wfs','wo',T,S+`<span class="rp-per">${rpIc('cal','#7a4b00',16)}Sumber dari CSV per <b>${esc(D.asOf)}</b></span>`,src,`${kp}${tb}<div class="rp-wfg">${bars}${age}</div>`,
+    `Antrean: data live dashboard. Sumber akuisisi: kolom Tipe Registrasi di file CSV, dicocokkan lewat ID pelanggan.${na?` ${nf(na)} pelanggan (antrean + belum bayar) tidak ada di file CSV: sebagian mendaftar setelah file diambil, sebagian data lama yang tidak ikut ter-export.`:''}`);
+}
+
+const RP_CSV_CARD=`<section class="card rp-csv"><div class="rp-csvt"><b>Data CSV pelanggan untuk slide Member Get Member, Sumber Akuisisi &amp; Instalasi per sumber</b><p id="rpCsvInfo" aria-live="polite">Memeriksa data tersimpan…</p><p class="foot">File dibaca di browser ini dan tidak dikirim ke mana pun. Yang disimpan hanya angka rekap dan daftar ID pelanggan yang belum aktif beserta sumbernya, tanpa nama, nomor telepon, atau alamat. Semua tersimpan di browser ini saja.</p></div><div class="rp-csvb"><button type="button" id="rpCsvSrc" class="rp-srcbtn" title="Buka halaman sumber data CSV. Shift + klik untuk mengganti link.">Sumber data CSV</button><label class="rp-upl"><input type="file" accept=".csv,text/csv" id="rpCsvFile"><span id="rpCsvLbl">Unggah file CSV</span></label><button type="button" id="rpCsvDel" hidden>Hapus data CSV</button></div></section>`;
+const RP_SLIDES=[rpS1,rpSHC,rpS2,rpS3,rpS4,rpS5,rpS6,rpSDUR,rpS7,rpS8,rpSMGM,rpSAKQ,rpSWFI];
+const RP_NAMES=['Pembukaan','Status Homeconnect','Broadcast FTTH','Follow up mitra','Tidak bersedia','Isolir & dismantled','Work Order','Durasi aktivasi','Sales & IKR mitra','Daily report sales','Member Get Member','Sumber Akuisisi','Instalasi per sumber'];
 
 /* ---------- urutan slide: bisa diubah (geser atau tombol), disimpan di browser ini ----------
  * Nomor identitas slide tetap (posisi bawaan 1..N); yang berubah hanya urutan tampil dan unduhan.
@@ -9057,7 +9104,7 @@ const RP_REKO=[
   ['Pembukaan',[1],'Judul, waktu data, dan daftar isi.'],
   ['1. Gambaran besar',[2],'Posisi pelanggan: aktif, isolir, dan dismantled, beserta pergerakan hariannya.'],
   ['2. Dari mana pelanggan datang',[12,11],'Sumber akuisisi lebih dulu, lalu rincian program Member Get Member.'],
-  ['3. Perjalanan sampai aktif',[7,8],'Antrean work order, lalu lamanya dari registrasi sampai aktif.'],
+  ['3. Perjalanan sampai aktif',[7,13,8],'Antrean work order, antrean menurut sumber pendaftaran, lalu lamanya dari registrasi sampai aktif.'],
   ['4. Menjaga pelanggan',[6,3,4,5],'Masalah (isolir dan dismantled), tindakan (broadcast CS dan follow up mitra), lalu alasan pelanggan tidak lanjut.'],
   ['5. Tim pelaksana',[9,10],'Sales dan IKR mitra, lalu daily report sales internal sebagai cara memantau tindak lanjut.']
 ];
@@ -9128,7 +9175,7 @@ function rpRender(){
 /* tandai slide terpilih, lalu urutkan ulang nomor halaman dan daftar isi sesuai pilihan */
 function rpApplySel(){
   const el=$('v-rp');if(!el)return;
-  const noCsv=RP.csv?[]:RP_CSV_SLIDES();noCsv.forEach(k=>RP.sel.delete(k));
+  const noCsv=RP.csv?(RP.csv.ids?[]:[RP_SLIDES.indexOf(rpSWFI)+1]):RP_CSV_SLIDES();noCsv.forEach(k=>RP.sel.delete(k));
   el.querySelectorAll('input[data-rps]').forEach(c=>c.disabled=noCsv.includes(+c.dataset.rps));
   rpArrange(el);
   const ord=rpOrder(),list=ord.filter(k=>RP.sel.has(k)),tot=list.length;
@@ -10668,7 +10715,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261203160320,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261211170000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
