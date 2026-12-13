@@ -491,6 +491,8 @@ body.hs-on #app{padding-bottom:84px}
 @keyframes imGelombang{0%,55%{box-shadow:0 0 0 0 rgba(29,78,216,.55)}90%,100%{box-shadow:0 0 0 11px rgba(29,78,216,0)}}
 #imNew:hover,#imNew:active{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#imNew,#imNew::after{animation:none}}
+.d-cv{display:flex;align-items:center;gap:8px}.d-cv span{flex:1;min-width:50px;height:8px;background:#e8ecf3;border-radius:5px;overflow:hidden}.d-cv i{display:block;height:100%;background:#15803d}.ksc{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px dashed #93a9e6;background:#f5f8ff;border-radius:12px;padding:12px 14px;margin:14px 0 6px}.ksst{display:flex;gap:12px;margin-top:6px;font-size:12.5px;color:var(--ink3);font-weight:700}.ksst .ok{color:#15803d}
+#ksm{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.6);overflow:auto;padding:10px;display:flex}.ksw{background:#f4f6f9;border-radius:14px;max-width:780px;width:100%;margin:auto;overflow:hidden}.ksh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line2);position:sticky;top:0;z-index:2}.ksb{padding:14px}.ksb h3{margin:16px 0 2px;font-size:15px}.kspads{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kspad canvas{display:block;width:100%;aspect-ratio:8/3;background:#fff;border:1.5px solid var(--line);border-radius:10px;touch-action:none;margin:4px 0 6px;cursor:crosshair}.ksact{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}@media(max-width:600px){.kspads{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -760,9 +762,10 @@ function setP(o,p,v){const ks=p.split('.'),l=ks.pop(),t=ks.reduce((a,k)=>a[k]==n
 
 const STEPS=[['1','Absensi & rencana'],['2','Briefing'],['3','Achievement'],['4','Visit lapangan'],['5','Issue & evaluasi'],['6','Kirim']];
 const LOK=[['mitra','Kantor mitra'],['lapangan','Lapangan'],['ho','Kantor Head Office Surge']];
+const REKS=[['sp','Layak diberi surat peringatan (SP)'],['takeover','Layak di-take over site-nya']];
 const RVS=[['ya','Terlaksana'],['sebagian','Terlaksana sebagian'],['tidak','Tidak terlaksana']];
 const ITEMS=[['wo','WO open'],['wfp','Waiting first payment'],['iso','Isolir (suspend)'],['rtd','Ready to dismantle'],['dis','Dismantle'],['reg','Registrasi & aktivasi baru'],['akt','Pelanggan aktif (retensi)'],['pro','Prospek & penawaran'],['odp','ODP & jaringan'],['ikr','IKR & instalasi'],['lain','Lainnya (tulis sendiri)']];
-const ISS=[['community','Community case'],['apps','Apps issue'],['network','Network'],['mitra','Internal mitra'],['lain','Lainnya']];
+const ISS=[['community','Community case'],['apps','Apps issue'],['network','Network'],['mitra','Internal mitra'],['sdm','Kekurangan tim sales & IKR'],['area','Area belum siap (RFS) & terbatas'],['promosi','Kekurangan material promosi'],['kompetitor','Persaingan dengan pesaing & RT/RW net'],['insentif','Insentif sales belum cair'],['infra','ODP & kabel rusak / tidak rapi'],['lapangan','Potensi rendah & kendala lapangan'],['lain','Lainnya']];
 const URG=[['rendah','Rendah'],['sedang','Sedang'],['tinggi','Tinggi']];
 const PENY=['Jaringan / ODP penuh','Kendala aplikasi','Pembayaran pelanggan','IKR / mitra kurang','Pelanggan menolak','Cuaca','Lainnya'];
 const VT={join:['Join visit sales mitra','mendampingi sales mitra · 3-10 foto'],ling:['Visit lingkungan / affiliator','RT/RW, tokoh, komunitas · 3-10 foto'],odp:['Cek ODP & HP potensial','sisa port dan rumah sekitar · 3-10 foto'],tawar:['Penawaran langsung','nama & telepon calon pelanggan · 3-10 foto'],temuan:['Temuan di lapangan','hal penting lain · 3-10 foto']};
@@ -1156,7 +1159,7 @@ function stepKantor(){
    ${k.data_sama==='selisih'?`<label class="f">Catatan selisih data <em>*</em></label><div class="hint">Data mana yang berbeda: angka di sistem dibanding angka di catatan mitra.</div>${txt('kantor.data_selisih',k.data_selisih,'Contoh: WO open sistem 52, catatan mitra 40')}`:''}
    <label class="f">Temuan data di kantor mitra <em>*</em></label><div class="hint">Satu temuan per poin: data apa, angkanya, dan penyebab yang disampaikan mitra.</div>${pts('kantor.temuan',k.temuan,'Contoh: 12 WO selesai di lapangan belum diperbarui di sistem')}
    <label class="f">Kendala yang disampaikan mitra <i>opsional</i></label>${pts('kantor.kendala',k.kendala,'Contoh: stok ONT habis sejak minggu lalu')}
-   <label class="f">Kesepakatan dan komitmen <em>*</em></label><div class="hint">Tulis siapa melakukan apa dan kapan.</div>${pts('kantor.sepakat',k.sepakat,'Contoh: Mitra memperbarui 12 WO paling lambat Jumat (PIC Budi)')}
+   <label class="f">Kesepakatan dan komitmen <em>*</em></label><div class="hint">Tulis siapa melakukan apa dan kapan.</div>${pts('kantor.sepakat',k.sepakat,'Contoh: Mitra memperbarui 12 WO paling lambat Jumat (PIC Budi)')}${ksCard()}
    <label class="f">Dokumen atau data yang diterima <i>opsional</i></label>${inp('kantor.dok',k.dok,'text','Contoh: rekap WO November, daftar sales mitra','maxlength="200"')}
    <label class="f">Foto kunjungan kantor mitra <em>*</em></label><div class="hint">Ambil dengan kamera (jam dan lokasi tercetak otomatis) atau upload dari galeri HP / file komputer.</div>${phMulti('kantor.fotos','Kantor mitra',3,10)}</section>`;
 }
@@ -1204,6 +1207,7 @@ function checks(){
   const tl=[];if(!R.tl.length)tl.push('Minimal 1 evaluasi, solusi & deadline');
   R.tl.forEach((x,i)=>{if(!String(x.masalah||'').trim()||!String(x.solusi||'').trim()||!String(x.pic||'').trim()||!x.deadline)tl.push(`Masalah ${i+1}: masalah, solusi, PIC, deadline`)});e.push(iss.concat(tl));
   {const rv=(R.rencana&&R.rencana.rev)||{},m=[];(R.rencana.kegiatan||[]).forEach((t,i)=>{if(String(t).trim()&&!(rv[i]&&rv[i].s))m.push(`Review rencana ${i+1}: pilih status pelaksanaan`)});
+   if(R.rekom&&R.rekom.s&&!String(R.rekom.r||'').trim())m.push('Alasan rekomendasi untuk mitra');
    if(!R.checkout.selfie)m.push('Selfie check-out');e.push(m)}
   return e;
 }
@@ -1215,6 +1219,8 @@ function stepKirim(){
     ${ruteHtml()}<h3>Kelengkapan</h3><ul class="chk">${STEPS.slice(0,5).map((s,i)=>e[i].length?e[i].map(m=>`<li class="no">${esc(s[1])}: ${esc(m)}<button class="lnk" data-go="${i}">Isi</button></li>`).join(''):`<li>${esc(s[1])} lengkap</li>`).join('')}</ul>
     <h3>Review rencana hari ini</h3><p class="sub" style="margin-bottom:8px">Tinjau kembali rencana kegiatan yang Anda tulis di awal. Pilih status pelaksanaan tiap kegiatan dan tambahkan remark bila perlu.</p>
     ${(R.rencana.kegiatan||[]).map((t,i)=>String(t).trim()?`<div class="rvi"><div class="rvt"><span>${i+1}</span>${esc(t)}</div>${sel(`rencana.rev.${i}.s`,RVS,getP(R,`rencana.rev.${i}.s`)||'','Status pelaksanaan…')}${inp(`rencana.rev.${i}.r`,getP(R,`rencana.rev.${i}.r`)||'','text','Remark (opsional), misalnya alasan belum terlaksana','maxlength="300"')}</div>`:'').join('')||'<p class="foot">Tidak ada rencana kegiatan.</p>'}
+    <h3>Rekomendasi untuk mitra</h3><p class="sub" style="margin-bottom:8px">Isi hanya bila setelah kunjungan hari ini Anda menilai mitra di stasiun <b>${esc(R.stasiun||'-')}</b> perlu ditindak. Kosongkan bila tidak ada.</p>
+    ${sel('rekom.s',REKS,getP(R,'rekom.s')||'','Tidak ada rekomendasi',1)}${getP(R,'rekom.s')?inp('rekom.r',getP(R,'rekom.r')||'','text','Alasan singkat (wajib), misalnya kinerja, SDM, atau gangguan berulang','maxlength="300"'):''}
     <h3>Absensi check-out</h3><div class="up">${phBox('checkout.selfie','Selfie check-out',1,'user')}</div>
     <label class="f">Catatan penutup <i>opsional</i></label>${txt('penutup',R.penutup,'Hal lain yang perlu diketahui atasan')}
     ${phLost()?`<div class="note warn">${phLost()} foto hilang: aplikasi sempat tertutup sebelum foto terunggah dan file foto tidak ditemukan lagi di HP ini. Foto bertanda 'hilang' perlu dihapus lalu diambil ulang.</div>`:''}
@@ -1234,7 +1240,7 @@ function prosCells(p){
 }
 async function matchPros(){
   const P=(S.open&&S.open.prospek)||[];
-  const ph=[...new Set(P.map(prosKey).filter(x=>x.length>=10))].slice(-100);
+  const ph=[...new Set(P.map(prosKey).filter(x=>x.length>=10))].slice(-300);
   if(!ph.length){S.match={};return}
   try{const r=await api('sr_match',{phones:ph});S.match=r.map||{};S.matchErr=''}catch(e){S.match=null;S.matchErr=e.message||String(e)}
   if(S.tab==='rw')renderRiwayat(true);
@@ -1433,6 +1439,82 @@ async function upload(u){
   const r=await pxSend(u,kind,e);
   const v=findPh(u);if(v)v.id=r.id;delete S.pend[u];idbDel('ph:'+u).catch(()=>{});
 }addEventListener('beforeunload',e=>{if(Object.keys(S.pend).length){e.preventDefault();e.returnValue=''}});
+/* ================== SURAT KESEPAKATAN / KOMITMEN (dipakai bersama form sales dan dashboard) ================== */
+const KS_CSS='<style>.ks-paper{background:#fff;color:#111;font:14px/1.6 Georgia,"Times New Roman",serif;max-width:720px;margin:0 auto;padding:34px 40px;border:1px solid #cfd6e4;border-radius:6px;box-shadow:0 2px 10px rgba(15,27,61,.08)}.ks-paper h2{margin:0;text-align:center;font-size:17px;letter-spacing:.06em;text-transform:uppercase}.ks-no{text-align:center;color:#444;margin:2px 0 16px;font-size:13px}.ks-paper p{margin:8px 0}.ks-pt{border-collapse:collapse;margin:4px 0 10px 8px}.ks-pt td{padding:1px 10px 1px 0;vertical-align:top;font-size:14px}.ks-pt td:first-child{width:92px;color:#333}.ks-ol{margin:6px 0 10px;padding-left:24px}.ks-ol li{margin:5px 0}.ks-ol li.hi{background:#fff4c2;border-radius:3px;padding:1px 4px}.ks-sub{font-weight:700;margin:12px 0 2px}.ks-sg{display:flex;gap:24px;margin-top:22px}.ks-sg>div{flex:1;text-align:center;font-size:13.5px}.ks-sg .bx{height:92px;border-bottom:1px solid #111;margin:6px 8px 4px;display:flex;align-items:flex-end;justify-content:center}.ks-sg .bx img{max-width:100%;max-height:88px}.ks-sg small{display:block;color:#555;font-size:12px}.ks-ft{margin-top:14px;font-size:11.5px;color:#666;text-align:center}@media (max-width:560px){.ks-paper{padding:20px 16px}.ks-sg{gap:10px}}@media print{.ks-paper{border:0;box-shadow:none;padding:0;max-width:none}}</style>';
+function ksE(s){return String(s==null?'':s).trim().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function ksTgl(d){try{return new Date(d+'T00:00:00Z').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(e){return d}}
+function ksNo(r){const d=String(r.tanggal||'').replace(/-/g,''),h=String(r.hp||'').slice(-4),m=String(r.mitra||'').split(/[^A-Za-z0-9]+/).filter(Boolean).map(w=>w[0]).join('').toUpperCase().slice(0,5);return 'KSP/'+d+'/'+h+'/'+(m||'MITRA')}
+function ksStat(r){const t=((r.kantor||{}).ttd)||{};const a=!!t.sales,b=!!t.pic;return {s:a,p:b,k:a&&b?'lengkap':a||b?'sebagian':'belum'}}
+/* hi = indeks poin yang disorot (opsional) */
+function ksSurat(r,hi){
+  const k=r.kantor||{},t=k.ttd||{},P=a=>(a||[]).map(s=>String(s||'').replace(/\s+/g,' ').trim()).filter(Boolean);
+  const sp=P(k.sepakat),ag=P(k.agenda),kd=P(k.kendala);
+  const lok=[r.mitra,r.stasiun].filter(Boolean).join(' - ')+(r.region||r.regional?' ('+(r.region||r.regional)+')':'');
+  const sg=(lbl,sub,nm,jb,img,at)=>`<div><div>${ksE(lbl)}</div><small>${ksE(sub)}</small><div class="bx">${img?`<img src="${ksE(img)}" alt="Tanda tangan ${ksE(lbl)}">`:''}</div><b>${ksE(nm||'.....................')}</b>${jb?`<small>${ksE(jb)}</small>`:''}<small>${img&&at?'Ditandatangani '+ksE(String(at).slice(0,10)):'Belum ditandatangani'}</small></div>`;
+  return KS_CSS+`<div class="ks-paper"><h2>Surat Kesepakatan dan Komitmen</h2><div class="ks-no">Nomor: ${ksE(ksNo(r))}</div>
+  <p>Pada hari ${ksE(ksTgl(r.tanggal))}, bertempat di kantor ${ksE(lok||'mitra')}, kami yang bertanda tangan di bawah ini:</p>
+  <table class="ks-pt"><tr><td>Pihak Pertama</td><td>:</td><td><b>${ksE(r.nama||'-')}</b>${r.jabatan?', '+ksE(r.jabatan):''}, sales internal</td></tr>
+  <tr><td>Pihak Kedua</td><td>:</td><td><b>${ksE(k.pic||'-')}</b>${k.jab_pic?', '+ksE(k.jab_pic):''}, mewakili ${ksE(r.mitra||'mitra')}</td></tr></table>
+  ${ag.length?`<div class="ks-sub">Hal yang dibahas</div><ol class="ks-ol">${ag.map(x=>`<li>${ksE(x)}</li>`).join('')}</ol>`:''}
+  ${kd.length?`<div class="ks-sub">Kendala yang disampaikan mitra</div><ol class="ks-ol">${kd.map(x=>`<li>${ksE(x)}</li>`).join('')}</ol>`:''}
+  <div class="ks-sub">Kesepakatan dan komitmen</div>
+  ${sp.length?`<ol class="ks-ol">${sp.map((x,i)=>`<li${hi===i?' class="hi"':''}>${ksE(x)}</li>`).join('')}</ol>`:'<p><i>Belum ada kesepakatan yang ditulis.</i></p>'}
+  <p>Demikian surat kesepakatan dan komitmen ini dibuat dengan sebenarnya untuk dilaksanakan oleh kedua belah pihak. Pelaksanaannya akan ditinjau pada kunjungan berikutnya.</p>
+  <div class="ks-sg">${sg('Pihak Pertama','Sales internal',r.nama,r.jabatan,t.sales,t.at)}${sg('Pihak Kedua','PIC mitra',k.pic,k.jab_pic,t.pic,t.at)}</div>
+  <div class="ks-ft">Dibuat dari laporan kunjungan ${ksE(fmtD(r.tanggal))} &middot; ${ksE(ksNo(r))}</div></div>`;
+}
+function ksPrint(el){
+  const w=window.open('','_blank');if(!w){alert('Pop up dicegah browser. Izinkan pop up untuk mencetak.');return}
+  w.document.write('<!doctype html><meta charset="utf-8"><title>Surat Kesepakatan</title><body style="margin:20px;background:#fff">'+el.innerHTML+'<script>onload=function(){setTimeout(function(){print()},300)}<\/script>');w.document.close();
+}
+
+/* ---------- surat kesepakatan: kartu di langkah kantor mitra + jendela tanda tangan ---------- */
+function ksRec(){return Object.assign({},R,{nama:R.nama||S.me.n,hp:R.hp||S.me.h,jabatan:R.jabatan||(S.me&&S.me.j)||'',tanggal:R.tanggal||S.today})}
+function ksCard(){const st=ksStat(ksRec());return `<div class="ksc"><div><b>Surat kesepakatan dan komitmen</b><div class="hint">Dibuat otomatis dari poin kesepakatan di atas. Anda dan PIC mitra dapat menandatangani langsung di layar. Boleh dikosongkan bila belum ada tanda tangan.</div><div class="ksst"><span class="${st.s?'ok':''}">${st.s?'✓':'○'} TTD sales</span><span class="${st.p?'ok':''}">${st.p?'✓':'○'} TTD PIC mitra</span></div></div><button type="button" class="btn sec" data-ksopen>Buat surat &amp; tanda tangan</button></div>`}
+const KSP={};
+function ksPad(cv,key,img){
+  const w=cv.clientWidth||320;cv.width=w;cv.height=Math.round(w*.375);
+  const c=cv.getContext('2d');c.lineWidth=2.2;c.lineCap='round';c.lineJoin='round';c.strokeStyle='#111';
+  const st=KSP[key]={cv,ink:false,pic:img||''};
+  if(img){const im=new Image();im.onload=()=>{c.drawImage(im,0,0,cv.width,cv.height);st.ink=true};im.src=img}
+  let dn=false,lx=0,ly=0;
+  const pt=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)*cv.width/b.width,(e.clientY-b.top)*cv.height/b.height]};
+  cv.onpointerdown=e=>{e.preventDefault();dn=true;[lx,ly]=pt(e);try{cv.setPointerCapture(e.pointerId)}catch(_){};c.beginPath();c.arc(lx,ly,1,0,6.3);c.fillStyle='#111';c.fill();st.ink=true};
+  cv.onpointermove=e=>{if(!dn)return;e.preventDefault();const [x,y]=pt(e);c.beginPath();c.moveTo(lx,ly);c.lineTo(x,y);c.stroke();lx=x;ly=y};
+  cv.onpointerup=cv.onpointercancel=()=>{dn=false};
+}
+function ksExport(key){
+  const st=KSP[key];if(!st||!st.ink)return '';
+  const o=document.createElement('canvas');o.width=320;o.height=120;const c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,320,120);c.drawImage(st.cv,0,0,320,120);
+  return o.toDataURL('image/png');
+}
+function ksClose(){const m=$('ksm');if(m)m.remove();document.body.style.overflow=''}
+function ksOpen(){
+  if(!R||!R.kantor)return;
+  const t=R.kantor.ttd||{};let m=$('ksm');if(m)m.remove();
+  m=document.createElement('div');m.id='ksm';
+  const pad=(k,l)=>`<div class="kspad"><label class="f">${l}</label><canvas data-ksc="${k}" aria-label="Area tanda tangan ${l}"></canvas><button type="button" class="btn sm sec" data-ksclr="${k}">Hapus tanda tangan</button></div>`;
+  m.innerHTML=`<div class="ksw"><div class="ksh"><b>Surat kesepakatan dan komitmen</b><button type="button" class="btn sm sec" data-ksx>Tutup</button></div><div class="ksb"><div id="ksp">${ksSurat(ksRec())}</div>
+    <h3>Tanda tangan</h3><p class="hint">Tanda tangan dengan jari atau pena langsung di kotak. Boleh dikosongkan bila belum ada.</p>
+    <div class="kspads">${pad('sales','Sales internal ('+esc(ksRec().nama||'')+')')}${pad('pic','PIC mitra ('+esc((R.kantor.pic||'belum diisi'))+')')}</div>
+    <div class="ksact"><button type="button" class="btn" data-kssave>Simpan tanda tangan</button><button type="button" class="btn sec" data-ksprint>Cetak / simpan PDF</button></div></div></div>`;
+  document.body.appendChild(m);document.body.style.overflow='hidden';
+  m.querySelectorAll('canvas[data-ksc]').forEach(cv=>ksPad(cv,cv.dataset.ksc,t[cv.dataset.ksc]||''));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-ksopen],[data-ksx],[data-ksclr],[data-kssave],[data-ksprint]');if(!b)return;
+  if(b.hasAttribute('data-ksopen'))return ksOpen();
+  if(b.hasAttribute('data-ksx'))return ksClose();
+  if(b.hasAttribute('data-ksprint'))return ksPrint($('ksp'));
+  if(b.hasAttribute('data-ksclr')){const k=b.dataset.ksclr,st=KSP[k];if(st){st.cv.getContext('2d').clearRect(0,0,st.cv.width,st.cv.height);st.ink=false}return}
+  if(b.hasAttribute('data-kssave')){
+    const s=ksExport('sales'),p=ksExport('pic');
+    if(s||p)R.kantor.ttd={sales:s,pic:p,at:nowWib()};else delete R.kantor.ttd;
+    save();const x=$('ksp');if(x)x.innerHTML=ksSurat(ksRec());
+    toast(s||p?'Tanda tangan tersimpan. Akan ikut terkirim bersama laporan.':'Tanda tangan dikosongkan.');render();
+  }
+});
+
 /* ================== MODUL PRODUKTIVITAS (10 fitur) ==================
  * 1 antrean kirim offline · 2 saran rencana dari data · 3 salin dari kemarin · 4 pengingat tindak lanjut · 5 pengingat check-out
  * 6 rute & jarak tempuh · 7 ringkasan mingguan · 8 pipeline prospek · 9 progres unggah foto · 10 template visit */
@@ -1789,7 +1871,7 @@ $('woPop').addEventListener('click',e=>{if(e.target===$('woPop'))woClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('woPop').hidden)woClose()});
 /* ---------- bagian bersama dengan dashboard: tampilan laporan, analisis, cetak PDF ---------- */
 const SI_LOK={mitra:'Kantor mitra',lapangan:'Lapangan',ho:'Kantor Head Office Surge',kantor:'Kantor',lain:'Lainnya'};
-const SI_ISS={community:'Community case',apps:'Apps issue',network:'Network',mitra:'Internal mitra',lain:'Lainnya'};
+const SI_ISS=Object.fromEntries(ISS);
 const SI_VT={join:'Join visit sales mitra',ling:'Visit lingkungan / affiliator',odp:'Cek ODP',tawar:'Penawaran langsung',temuan:'Temuan lapangan'};
 const SI_ITEM={wo:'WO open',wfp:'Waiting first payment',iso:'Isolir (suspend)',rtd:'Ready to dismantle',dis:'Dismantle',reg:'Registrasi & aktivasi baru',akt:'Pelanggan aktif (retensi)',pro:'Prospek & penawaran',odp:'ODP & jaringan',ikr:'IKR & instalasi',lain:'Lainnya'};
 const siJam=s=>{if(!s)return '-';s=String(s);if(/Z$/.test(s))s=new Date(Date.parse(s)+7*36e5).toISOString();return s.length>=16?s.slice(11,16):'-'};
@@ -2366,7 +2448,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261211170000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
+PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214130000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
   manifest:{name:'Daily Report Sales Internal Starlite',short_name:'Daily Report',description:'Laporan harian sales internal Starlite: absensi, briefing, visit, issue, dan evaluasi',
     start_url:'sales.html?'+(T?'t='+encodeURIComponent(T)+'&':'')+'pwa=1',scope:'sales.html',
     icons:[{src:'sales-icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'sales-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'sales-icon-512-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},
@@ -2529,7 +2611,7 @@ function renderDash(){
     ${Object.keys(DVT).map(k=>dBar(DVT[k][0],VC[k]||0,mV,DVT[k][1],k==='odp'&&VC.odp?nf(nOdpY)+' potensial':'')).join('')}
     ${nTw?`<p class="foot" style="margin:12px 0 2px"><b>Hasil penawaran langsung</b></p><div>${['Langsung registrasi','Tertarik','Pikir-pikir','Tidak tertarik'].map(k=>`<span class="d-ch">${k} <b>${nf(hs[k]||0)}</b></span>`).join('')}</div>`:''}</section>`;
   /* riwayat prospek tim */
-  h+=`<section class="d-card"><h3>Riwayat prospek tim</h3><p class="sub">Calon pelanggan dari penawaran langsung semua petugas (${S.dp} hari terakhir). Status pelanggan dicocokkan otomatis dari nomor telepon.</p><div id="dPros">${dProsBody()}</div></section>`;
+  h+=`<section class="d-card"><h3>Hasil penawaran langsung per sales</h3><p class="sub">Semua data yang masuk (60 hari terakhir), tidak mengikuti filter periode. Status aktif dicocokkan otomatis dari nomor telepon.</p><div id="dPros">${dProsBody()}</div></section>`;
   /* lokasi */
   const RG=new Map();P.forEach(r=>{const g=(r.rg||'').trim()||'Tanpa region';let o=RG.get(g);if(!o){o={n:0,lap:0,mit:0,kt:{}};RG.set(g,o)}o.n++;if(r.lok==='lapangan')o.lap++;else if(r.lok==='mitra')o.mit++;else if(r.lok==='ho')o.ho=(o.ho||0)+1;if(r.kota)o.kt[r.kota]=(o.kt[r.kota]||0)+1});
   const rgs=[...RG.entries()].sort((a,b)=>b[1].n-a[1].n||a[0].localeCompare(b[0],'id'));
@@ -2539,7 +2621,7 @@ function renderDash(){
   $('app').innerHTML=h;wireDash();
 }
 /* ---------- Laporan Issue Mitra (bisa tanpa visit) ---------- */
-const IMK=[['kapasitas','Kapasitas jaringan penuh','ODP/port penuh, menunggu expand'],['gangguan','Gangguan jaringan','OLT, PON card, kabel putus'],['data','Data & labeling ODP/WO','ODP belum dilabel, data WO tidak sama'],['sdm','Kekurangan SDM mitra','kurang sales / tim IKR'],['latih','Kompetensi & pelatihan tim mitra','tim baru, belum paham proses'],['akun','Akun & akses tim mitra','akun sales/IKR belum ada'],['apps','Aplikasi & sistem','OTP, sales kit, live chat'],['instalasi','Instalasi tertunda','jadwal pasang mundur'],['admin','Administrasi & fasum','pendaftaran fasum, dokumen'],['eksternal','Faktor eksternal','cuaca, bencana, akses lokasi'],['lain','Lainnya','jelaskan di detail']];
+const IMK=[['kapasitas','Kapasitas jaringan penuh','ODP/port penuh, menunggu expand'],['gangguan','Gangguan jaringan','OLT, PON card, kabel putus'],['data','Data & labeling ODP/WO','ODP belum dilabel, data WO tidak sama'],['sdm','Kekurangan SDM mitra','kurang sales / tim IKR'],['latih','Kompetensi & pelatihan tim mitra','tim baru, belum paham proses'],['akun','Akun & akses tim mitra','akun sales/IKR belum ada'],['apps','Kendala aplikasi','OTP, sales kit, live chat'],['instalasi','Instalasi tertunda','jadwal pasang mundur'],['admin','Administrasi & fasum','pendaftaran fasum, dokumen'],['eksternal','Faktor eksternal','cuaca, bencana, akses lokasi'],['lain','Lainnya','jelaskan di detail']];
 const IMKL=Object.fromEntries(IMK.map(x=>[x[0],x[1]]));
 const IM_HINT=[['kapasitas',/penuh|occupan|okupan|expand|port habis|kapasitas/],['gangguan',/olt|pon ?card|gangguan|down|los\b|putus|redaman/],['data',/label|data wo|crm|beda data|tidak sama|align/],['sdm',/kurang (tim|sales|ikr|teknisi|orang)|kekurangan|penambahan tim|rekrut|recruit/],['latih',/pelatihan|coaching|belum paham|pkl|belum berpengalaman|training/],['akun',/akun|akses|login|user ?id/],['apps',/otp|aplikasi|sales ?kit|live ?chat|apps|error|eror/],['instalasi',/belum (bisa )?(dipasang|pemasangan|terpasang)|instalasi|jadwal pasang/],['admin',/fasum|dokumen|administrasi|surat|perizinan|izin/],['eksternal',/hujan|cuaca|banjir|bencana|longsor|akses jalan/]];
 const imSug=t=>{t=String(t||'').toLowerCase();for(const [k,rx] of IM_HINT)if(rx.test(t))return k;return ''};
@@ -2732,7 +2814,7 @@ const dPF={q:'',sid:'',n:20};
 /* Web App versi lama belum mengirim daftar prospek di ringkasan tim (hanya jumlahnya): ambil dari laporan lengkapnya */
 const dPrC=new Map(),dPrKey=r=>[r.id,r.nv,r.co].join('|');
 const dTwN=r=>Object.values(r.tw||{}).reduce((a,b)=>a+b,0);
-function dPrNeed(){const today=S.today,from=addD(today,-(+S.dp-1));return (S.team||[]).filter(r=>r.d>=from&&r.d<=today&&!r.pr&&dTwN(r)>0&&!dPrC.has(dPrKey(r)))}
+function dPrNeed(){return (S.team||[]).filter(r=>!r.pr&&dTwN(r)>0&&!dPrC.has(dPrKey(r)))}
 async function dProsFill(){
   if(S.prBusy)return;const need=dPrNeed().sort((a,b)=>a.d<b.d?1:-1).slice(0,80);if(!need.length)return;
   S.prBusy=true;S.prErr='';let i=0,ok=0;dProsUpd();
@@ -2742,8 +2824,8 @@ async function dProsFill(){
   S.prBusy=false;dProsUpd();if(ok)dProsMatch();
 }
 function dProsList(){
-  const today=S.today,from=addD(today,-(+S.dp-1)),L=[];
-  (S.team||[]).forEach(r=>{if(r.d<from||r.d>today)return;(r.pr||dPrC.get(dPrKey(r))||[]).forEach(p=>L.push({d:r.d,ci:r.ci,sales:r.n,sid:r.sid,own:r.own,st:r.s,rid:r.id,n:p.n,t:String(p.t||'').replace(/^'/,''),a:p.a,h:p.h}))});
+  const L=[];
+  (S.team||[]).forEach(r=>{(r.pr||dPrC.get(dPrKey(r))||[]).forEach(p=>L.push({d:r.d,ci:r.ci,sales:r.n,sid:r.sid,own:r.own,st:r.s,rid:r.id,n:p.n,t:String(p.t||'').replace(/^'/,''),a:p.a,h:p.h}))});
   return L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:String(a.sales).localeCompare(String(b.sales),'id'));
 }
 async function dProsMatch(){
@@ -2765,22 +2847,13 @@ function dProsBody(){
   if(!all.length){
     if(S.prBusy)return '<p class="foot">Memuat daftar prospek dari laporan petugas…</p>';
     if(dPrNeed().length)return `<p class="foot">Daftar prospek belum bisa dimuat${S.prErr?': '+esc(String(S.prErr).slice(0,160)):''}.</p><button type="button" class="btn sm" id="dPRe">Coba lagi</button>`;
-    return '<p class="foot">Belum ada prospek pada periode ini.</p>';
+    return '<p class="foot">Belum ada penawaran langsung.</p>';
   }
-  const names=[...new Map(all.map(p=>[p.sid,p.sales])).entries()].sort((a,b)=>a[1].localeCompare(b[1],'id'));
-  if(dPF.sid&&!names.some(x=>x[0]===dPF.sid))dPF.sid='';
-  const q=dPF.q.trim().toLowerCase(),L=all.filter(p=>(!dPF.sid||p.sid===dPF.sid)&&(!q||[p.sales,p.n,p.t,p.a,p.st].join(' ').toLowerCase().includes(q))),show=L.slice(0,dPF.n);
-  const act=S.tmatch?L.filter(p=>{const x=S.tmatch[hpK(p.t)];return x&&x.status==='active'}).length:null;
-  const tag=(t,c)=>`<span class="tag" style="${c==='ok'?'--c:#15803d;--bg2:#e6f4ea':c==='no'?'--c:#b42318;--bg2:#fdecea':c==='mid'?'--c:#b45309;--bg2:#fdf3e4':'--c:#475569;--bg2:#eef1f5'}">${esc(t)}</span>`;
-  const hc=h=>h==='Langsung registrasi'?'ok':h==='Tidak tertarik'?'no':'mid';
-  const wa=p=>hpK(p.t).length>=10?`<a href="https://wa.me/${esc(hpK(p.t))}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t||'-');
-  return `<div class="d-pf"><select id="dPS" aria-label="Filter petugas sales"><option value="">Semua petugas (${names.length})</option>${names.map(([k,n])=>`<option value="${esc(k)}"${dPF.sid===k?' selected':''}>${esc(n)}</option>`).join('')}</select><input type="search" id="dPQ" value="${esc(dPF.q)}" placeholder="Cari nama, telepon, stasiun" aria-label="Cari prospek"></div>
-    <div><span class="d-ch">Prospek <b>${nf(L.length)}</b></span><span class="d-ch">Sudah aktif <b>${act==null?'-':nf(act)}</b></span></div>
-    <div class="d-ptw tw"><table><thead><tr><th>Tanggal</th><th>Sales</th><th>Nama</th><th>Telepon</th><th>Stasiun</th><th>Hasil penawaran</th><th>Status pelanggan</th><th>Tanggal aktif</th></tr></thead><tbody>${show.map(p=>{const s=dProsStat(p);return `<tr><td>${esc(fmtD(p.d))}</td><td><b>${esc(p.sales)}</b></td><td>${esc(p.n)}<div class="foot">${esc(p.a||'')}</div></td><td>${wa(p)}</td><td>${esc(p.st)}</td><td>${tag(p.h||'-',hc(p.h))}</td><td>${s[1]?tag(s[0],s[1]):`<span class="foot">${esc(s[0])}</span>`}</td><td>${esc(s[2])}</td></tr>`}).join('')}</tbody></table></div>
-    <div class="d-pcl">${show.map(p=>{const s=dProsStat(p);return `<div class="d-pc"><div class="d-pch"><b>${esc(p.n||'(tanpa nama)')}</b>${tag(p.h||'-',hc(p.h))}</div><div class="d-pcs">Sales: <b>${esc(p.sales)}</b></div><small>${esc(fmtD(p.d))} · ${esc(p.st)}${p.a?' · '+esc(p.a):''}</small><div class="d-pcf">${wa(p)}<span>Status: ${s[1]?tag(s[0],s[1]):esc(s[0])}${s[2]!=='-'?' · aktif '+esc(s[2]):''}</span></div></div>`}).join('')}</div>
-    ${!L.length?'<p class="foot">Tidak ada yang cocok.</p>':''}${L.length>show.length?`<button type="button" class="btn sm sec" id="dPM" style="margin-top:8px">Tampilkan lebih banyak (${nf(L.length-show.length)} lagi)</button>`:''}`;
-}
-function dProsUpd(){const e=$('dPros');if(!e||S.tab!=='dash')return;e.innerHTML=dProsBody();dProsWire()}
+  const M=new Map();all.forEach(p=>{const o=M.get(p.sid)||{n:p.sales,t:0,r:0,a:0};o.t++;if(p.h==='Langsung registrasi')o.r++;if(S.tmatch){const x=S.tmatch[hpK(p.t)];if(x&&x.status==='active')o.a++}M.set(p.sid,o)});
+  const L=[...M.values()].sort((a,b)=>b.r-a.r||b.t-a.t),T=L.reduce((t,o)=>({t:t.t+o.t,r:t.r+o.r,a:t.a+o.a}),{t:0,r:0,a:0}),pc=(r,t)=>t?Math.round(r/t*100):0,ak=v=>S.tmatch?nf(v):'-';
+  const row=o=>`<tr><td><b>${esc(o.n)}</b></td><td class="c">${nf(o.t)}</td><td><div class="d-cv"><span><i style="width:${pc(o.r,o.t)}%"></i></span><b>${pc(o.r,o.t)}%</b></div></td><td class="c">${ak(o.a)}</td></tr>`;
+  return `<div class="d-ptw tw"><table><thead><tr><th>Sales</th><th class="c">Penawaran</th><th>Konversi</th><th class="c">Sudah aktif</th></tr></thead><tbody>${L.map(row).join('')}<tr style="background:#eef2f9"><td><b>Total</b></td><td class="c"><b>${nf(T.t)}</b></td><td><b>${pc(T.r,T.t)}%</b></td><td class="c"><b>${ak(T.a)}</b></td></tr></tbody></table></div>${S.tmErr?'<p class="foot">Status aktif belum bisa dicek.</p>':''}<p class="foot">Konversi = langsung registrasi dibagi jumlah penawaran.</p>`;
+}function dProsUpd(){const e=$('dPros');if(!e||S.tab!=='dash')return;e.innerHTML=dProsBody();dProsWire()}
 function dProsWire(){
   const s=$('dPS');if(s)s.onchange=()=>{dPF.sid=s.value;dPF.n=20;dProsUpd()};
   const q=$('dPQ');if(q)q.oninput=()=>{dPF.q=q.value;dPF.n=20;const p=q.selectionStart;dProsUpd();const n=$('dPQ');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}};

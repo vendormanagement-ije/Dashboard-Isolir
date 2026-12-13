@@ -1275,6 +1275,10 @@ html.vo .t1-cd{cursor:default}html.vo .t1-cd:hover{border-color:#dde2e9;box-shad
 /* foto kotak setinggi baris & filter jabatan */
 .si-live{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:#64748b}.si-live h2{margin:0}#siMap .lg-hd.si-hd2{display:block!important}.si-hd2>div{width:100%}.si-hd2 .si-r1{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 14px}.si-hd2 .si-ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.si-hd2 .si-ctl .lg-fil{margin:0}.si-hd2 .si-r2{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:11.5px;color:#64748b}.si-hd2 .si-r2 p{margin:0;font-size:11.5px;color:#64748b;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.si-hd2 .si-r2 span{white-space:nowrap;flex:none}.si-hd2 .si-ctl select{max-width:170px}.si-hd2 .si-ctl .lg-fil span{display:none}.si-hd2 .si-ctl,.si-hd2 .si-ctl .lg-fil{flex-wrap:nowrap}.si-hd2 .si-ctl .ds-b{white-space:nowrap;padding:7px 12px}.si-lv{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:2px 10px 2px 8px;font:800 11.5px system-ui,sans-serif;color:#64748b;cursor:pointer}.si-lv i{width:9px;height:9px;border-radius:50%;background:#94a3b8}.si-lv.on{border-color:#86d9a3;color:#15803d;background:#effaf3}.si-lv.on i{background:#16a34a;animation:silv 1.6s ease-out infinite}.si-lv.err{border-color:#f3b4ae;color:#b42318;background:#fdecea}.si-lv.err i{background:#dc2626;animation:none}@keyframes silv{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
 .si-mdt{margin:8px 0 2px;max-height:84px;overflow:auto}
+.lg-c.lg-inf{background:#fafbfd}.lg-c.lg-inf b{color:#475569}
+.si-sg span{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#334155;border:1px solid #94a3b8;font:700 10px/1.2 system-ui,sans-serif;padding:1px 5px;border-radius:8px;white-space:nowrap;box-shadow:0 1px 3px rgba(15,27,61,.25);pointer-events:none}.si-sg span.hm{border-color:#b45309;color:#92400e;background:#fffbeb}
+.si-hmk{display:flex;width:34px;height:34px;border-radius:50%;background:#b45309;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);align-items:center;justify-content:center}.si-hmk svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.si-hi{background:#b45309!important}
 .si-dl span{position:absolute;transform:translate(-50%,-30px);background:#0f1b3d;color:#fff;font:700 10px/1.3 system-ui,sans-serif;padding:1px 6px;border-radius:5px;white-space:nowrap;box-shadow:0 1px 4px rgba(15,27,61,.35);pointer-events:none}
 #siMap:fullscreen,#siMap.si-fs{background:#f4f6fb;padding:14px;overflow:auto;display:flex;flex-direction:column;border-radius:0}#siMap.si-fs{position:fixed;inset:0;z-index:9000;margin:0}#siMap:fullscreen .si-maph,#siMap.si-fs .si-maph{flex:1;min-height:320px}#siMap:fullscreen .si-mapc,#siMap.si-fs .si-mapc{height:100%;min-height:320px}#siMap:fullscreen .si-acl,#siMap.si-fs .si-acl{max-height:140px}
 .si-maph{margin-top:6px}.si-mapc{height:420px;border-radius:12px;overflow:hidden;border:1px solid #d5dce8;position:relative;z-index:0;isolation:isolate}@media(max-width:640px){.si-mapc{height:340px}}
@@ -2742,7 +2746,7 @@ body.rp-showing{overflow:hidden}
       <div class="mg">
         <div class="mrow"><a class="mi" href="#blast" data-v="blast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Report Broadcast Starlite &amp; IRA</span></a></div>
       </div>
-      <div class="mg mgrp" data-g="monitor">
+      <div class="mg mgrp" data-g="monitor" data-off="1" hidden>
         <button type="button" class="mgh" aria-expanded="false" aria-controls="mc-monitor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Monitoring Homeconnect</span><svg class="mgc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="mchild" id="mc-monitor" hidden>
           <div class="mrow"><a class="mi" href="#tren" data-v="tren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Tren Aktivasi &amp; Registrasi</span></a></div>
@@ -2753,7 +2757,7 @@ body.rp-showing{overflow:hidden}
           <div class="mrow"><a class="mi" href="#tim" data-v="tim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 010 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg><span>Team IKR &amp; Sales</span></a></div>
         </div>
       </div>
-      <div class="mg mgrp" data-g="followup">
+      <div class="mg mgrp" data-g="followup" id="mgFu" hidden>
         <button type="button" class="mgh" aria-expanded="false" aria-controls="mc-followup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span>Reminder &amp; Follow up Isolir &amp; Dismantle</span><svg class="mgc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="mchild" id="mc-followup" hidden>
           <div class="mrow"><a class="mi" href="#reminder" data-v="reminder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.5 21 10 14 3 9.5z"/></svg><span>Kirim Reminder ke Mitra</span></a></div>
@@ -2762,21 +2766,23 @@ body.rp-showing{overflow:hidden}
         </div>
       </div>
       <div class="mg">
-        <div class="mrow"><a class="mi" href="#si" data-v="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 12l2 2 4-4.5M8.5 17.5h7"/></svg><span>Daily Report Internal Sales Starlite FTTH</span></a></div>
+        <div class="mrow"><a class="mi" href="#si" data-v="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 12l2 2 4-4.5M8.5 17.5h7"/></svg><span>Laporan dan Peringkat Sales</span></a></div>
       </div>
       <div class="mg">
+        <div class="mrow"><a class="mi" href="#sa" data-v="sa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg><span>Analisis hasil kunjungan sales</span></a></div>
+      </div>
+      <div class="mg" data-off="1" hidden>
         <div class="mrow"><a class="mi" href="#rp" data-v="rp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/><path d="M7.5 12.5l3-3 2 2 4-4"/></svg><span>Download Report PPT</span></a></div>
       </div>
-      <div class="mg mgrp" data-g="info">
-        <button type="button" class="mgh" aria-expanded="false" aria-controls="mc-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><span>Informasi &amp; Panduan Team</span><svg class="mgc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="mchild" id="mc-info" hidden>
-          <div class="mrow"><a class="mi" href="#gb" data-v="gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h14v-4M9 8h7M9 12h5"/></svg><span>Guide Book Team Civil</span></a></div>
-          <div class="mrow"><a class="mi" href="#bc" data-v="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M14 8.5a5 5 0 0 1 0 8M17.5 5.5a9.5 9.5 0 0 1 0 14"/></svg><span>Broadcast Notifikasi Form</span></a></div>
-        </div>
+      <div class="mg">
+        <div class="mrow"><a class="mi" href="#bc" data-v="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M14 8.5a5 5 0 0 1 0 8M17.5 5.5a9.5 9.5 0 0 1 0 14"/></svg><span>Broadcast Notifikasi Form Sales</span></a></div>
       </div>
     </nav>
     <nav class="menu menu-bottom">
       <div class="mg">
+        <div class="mrow"><a class="mi" href="#" id="fuUnlock" role="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="fu-lbl">Buka menu terbatas</span></a></div>
+      </div>
+      <div class="mg" data-fulock="1" hidden>
         <div class="mrow"><a class="mi" href="#unggah" data-v="unggah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Unggah Data Broadcast</span></a></div>
       </div>
     </nav>
@@ -2858,6 +2864,7 @@ body.rp-showing{overflow:hidden}
   <div class="view vcol" id="v-tren" hidden></div>
   <div class="view vcol" id="v-tim" hidden></div>
   <div class="view vcol" id="v-si" hidden></div>
+  <div class="view vcol" id="v-sa" hidden></div>
   <div class="view vcol" id="v-bc" hidden></div>
   <div class="view vcol" id="v-rp" hidden></div>
   <div class="view vcol" id="v-gb" hidden></div>
@@ -3596,9 +3603,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('.mfil'))closeMf()});
 /* ================== MENU, SIDEBAR, ROUTING ================== */
 /* link yang dibagikan (hanya lihat): ?view=t1 menampilkan satu kartu Tier 1 tanpa menu */
 const VIEWONLY=/(^|[?&])view=t1(&|$)/.test(location.search);if(VIEWONLY)document.documentElement.classList.add('vo');
-const VIEWS={isolir:'v-isolir',blast:'v-blast',pencocokan:'v-match',reminder:'v-remind',followup:'v-fu',tolak:'v-tolak',wo:'v-wo',regional:'v-regional',tren:'v-tren',tim:'v-tim',si:'v-si',rp:'v-rp',gb:'v-gb',bc:'v-bc',t1:'v-t1',unggah:'v-unggah'};
+const VIEWS={isolir:'v-isolir',blast:'v-blast',pencocokan:'v-match',reminder:'v-remind',followup:'v-fu',tolak:'v-tolak',wo:'v-wo',regional:'v-regional',tren:'v-tren',tim:'v-tim',si:'v-si',sa:'v-sa',rp:'v-rp',gb:'v-gb',bc:'v-bc',t1:'v-t1',unggah:'v-unggah'};
 const FW={recs:null,at:0,err:'',busy:false,idx:null,idxFor:null};
-const VTITLE={isolir:'Dashboard Isolir (+ RTD)',blast:'Report Broadcast Starlite & IRA',pencocokan:'Status Broadcast FTTH',reminder:'Kirim Reminder ke Mitra',followup:'Hasil Follow Up Mitra',tolak:'Analisis Pelanggan Tidak Bersedia Berlangganan Kembali',wo:'Menunggu Instalasi & WO',regional:'Analisis Per-Regional',tren:'Tren Aktivasi & Registrasi',tim:'Team IKR & Sales',si:'Daily Report Internal Sales Starlite FTTH',t1:'Tren & Analisa Mitra Tier 1 Starlite',bc:'Broadcast Notifikasi',rp:'Download Report PPT',gb:'Guide Book Team Civil',unggah:'Unggah Data Broadcast'};
+const VTITLE={isolir:'Dashboard Isolir (+ RTD)',blast:'Report Broadcast Starlite & IRA',pencocokan:'Status Broadcast FTTH',reminder:'Kirim Reminder ke Mitra',followup:'Hasil Follow Up Mitra',tolak:'Analisis Pelanggan Tidak Bersedia Berlangganan Kembali',wo:'Menunggu Instalasi & WO',regional:'Analisis Per-Regional',tren:'Tren Aktivasi & Registrasi',tim:'Team IKR & Sales',si:'Laporan dan Peringkat Sales',sa:'Analisis Hasil Kunjungan Sales',t1:'Tren & Analisa Mitra Tier 1 Starlite',bc:'Broadcast Notifikasi Form Sales Internal',rp:'Download Report PPT',gb:'Guide Book Team Civil',unggah:'Unggah Data Broadcast'};
 let CUR='blast', ISOLIVE=null, BLIVE=null, BERR='';
 const fmtWhen=l=>l?new Date(l).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const pctS=(a,b,d=1)=>(b?a/b*100:0).toFixed(d).replace('.',',')+'%';
@@ -3624,11 +3631,13 @@ function updateHeader(){
   }else if(CUR==='tim'){
     setPills('Sales & IKR · aktif · peringkat',TM.rows?nf(new Set(TM.rows.map(r=>r.r+r.p)).size)+' orang tercatat':'Memuat…','Database langsung',!!TM.rows);
   }else if(CUR==='bc'){
-    setPills('Pesan ke panel notifikasi form','Follow Up Mitra · Daily Report Sales','Wajib Write Key',true);
+    setPills('Pesan ke lonceng notifikasi form','Daily Report Sales Internal','Wajib Write Key',true);
   }else if(CUR==='t1'){
     setPills('10 mitra Tier 1 Starlite',TR.rows&&TR.reg?nf(T1LIST.filter(n=>(TR.rows||[]).some(r=>t1k(r.mi)===t1k(n))).length)+' dari 10 mitra ditemukan di data':'Memuat…','Database langsung',!!(TR.rows&&TR.reg));
   }else if(CUR==='si'){
     const SD=SI.data;setPills('Laporan harian sales internal',SD?nf((SD.reports||[]).filter(r=>r.tanggal===(SI.day||todayWib())).length)+' laporan '+fmtD(SI.day||todayWib()):SI.need?'Perlu ADMIN_KEY':SI.err?'Gagal memuat':'Memuat…',SI.demo?'Mode demo (browser ini)':'Web App sales',!!SD&&!SI.demo);
+  }else if(CUR==='sa'){
+    const SD=SI.data;setPills('Analisis issue & temuan kunjungan sales',SD?'Periode '+SI.per+' hari s.d. '+fmtD(SI.day||todayWib()):SI.need?'Perlu ADMIN_KEY':SI.err?'Gagal memuat':'Memuat…',SI.demo?'Mode demo (browser ini)':'Web App sales',!!SD&&!SI.demo);
   }else if(CUR==='rp'){
     setPills('13 slide \u00b7 PPT & PDF',RP.ready?'Data '+RP.when:'Mengambil data\u2026','Data langsung dari dashboard',!!RP.ready);
   }else if(CUR==='gb'){
@@ -3643,7 +3652,7 @@ function updateHeader(){
     setPills(`${nf(MS.cust)} nomor isolir terjangkau broadcast`,`${nf(FU.length)} mau lanjut, masih isolir`,`Isolir ${ISOLIVE?'langsung':'tersimpan'} · Broadcast ${BLIVE?'langsung':'tersimpan'}`,!!(ISOLIVE&&BLIVE));
   }
 }
-function renderView(){if(CUR==='blast')renderBlast();else if(CUR==='pencocokan')renderMatch();else if(CUR==='reminder')renderRemindView();else if(CUR==='followup')renderFu();else if(CUR==='tolak')renderTolak();else if(CUR==='wo')renderWo();else if(CUR==='regional')renderRegional();else if(CUR==='tren')renderTren();else if(CUR==='tim')renderTim();else if(CUR==='si')renderSi();else if(CUR==='t1')renderT1();else if(CUR==='bc')renderBc();else if(CUR==='rp')rpRender();else if(CUR==='gb')renderGb();else if(CUR==='unggah')renderUnggah()}
+function renderView(){if(CUR==='blast')renderBlast();else if(CUR==='pencocokan')renderMatch();else if(CUR==='reminder')renderRemindView();else if(CUR==='followup')renderFu();else if(CUR==='tolak')renderTolak();else if(CUR==='wo')renderWo();else if(CUR==='regional')renderRegional();else if(CUR==='tren')renderTren();else if(CUR==='tim')renderTim();else if(CUR==='si')renderSi();else if(CUR==='sa')renderSa();else if(CUR==='t1')renderT1();else if(CUR==='bc')renderBc();else if(CUR==='rp')rpRender();else if(CUR==='gb')renderGb();else if(CUR==='unggah')renderUnggah()}
 /* ================== MENU GUIDE BOOK TEAM CIVIL ================== */
 const gbLink=()=>new URL('guidebook-civil.html',location.href.split('#')[0].split('?')[0]).href;
 function gbCopy(text,input){
@@ -3673,7 +3682,36 @@ function renderGb(){
 }
 function closeSide(){$('side').classList.remove('open');$('scrim').hidden=true;$('btnMenu').setAttribute('aria-expanded','false')}
 function openSide(){$('side').classList.add('open');$('scrim').hidden=false;$('btnMenu').setAttribute('aria-expanded','true')}
+const FUL={on:false};
+function fuApply(on){
+  FUL.on=!!on;const g=$('mgFu');if(g)g.hidden=!on;document.querySelectorAll('[data-fulock]').forEach(x=>x.hidden=!on);
+  document.querySelectorAll('.tb-g[data-lock]').forEach(x=>x.hidden=!on);
+  const b=$('fuUnlock');if(b){b.querySelector('span').textContent=on?'Kunci menu terbatas':'Buka menu terbatas'}
+  try{sessionStorage.setItem('fuUnlock',on?'1':'')}catch(e){}
+  if(!on&&['reminder','followup','tolak','unggah'].includes(CUR))location.hash='#blast';
+}
+function fuAsk(go){
+  let el=$('fuAsk');
+  if(!el){
+    el=document.createElement('div');el.id='fuAsk';el.className='mback';el.hidden=true;
+    el.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="fuAT" style="max-width:380px;width:94vw"><div class="mhead"><div><h2 id="fuAT">Menu terbatas</h2><div class="foot">Masukkan Write Key untuk membuka menu Reminder &amp; Follow up Isolir &amp; Dismantle.</div></div></div><div class="mbody"><input type="password" id="fuK" autocomplete="off" placeholder="Write Key" style="width:100%;padding:9px 12px;border:1.5px solid #c3ccdb;border-radius:10px;font:inherit"><p class="foot" id="fuM" style="min-height:18px;margin:8px 0"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="fuC" class="btn sec">Batal</button><button type="button" id="fuG" class="btn">Buka</button></div></div></div>';
+    document.body.appendChild(el);
+    const close=()=>{el.hidden=true;if(!document.querySelector('.mback:not([hidden])'))document.body.style.overflow=''};
+    el._close=close;$('fuC').onclick=close;el.addEventListener('click',e=>{if(e.target===el)close()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden)close()});
+    const ok=async()=>{
+      const k=$('fuK').value.trim(),m=$('fuM');if(!k){m.textContent='Masukkan Write Key.';return}
+      $('fuG').disabled=true;m.textContent='Memeriksa…';
+      try{await apiCall('bc_admin',{wkey:k});$('fuK').value='';close();fuApply(true);toast('Menu terbatas dibuka');if(el._go)location.hash=el._go}
+      catch(e){m.textContent=e&&e.code==='bad-write-key'?'Write Key salah.':e&&e.code==='write-key-not-set'?'WRITE_KEY belum diatur di Apps Script follow up.':((e&&e.message)||'Gagal memeriksa Write Key.')}
+      $('fuG').disabled=false;
+    };
+    $('fuG').onclick=ok;$('fuK').addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
+  }
+  el._go=go||'';$('fuM').textContent='';el.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('fuK').focus(),50);
+}
 function show(v){
+  if(!FUL.on&&(v==='reminder'||v==='followup'||v==='tolak'||v==='unggah')){v='blast';setTimeout(()=>fuAsk(),0)}
   if(v==='pencocokan')v='blast'; /* menu Status Broadcast FTTH sudah dihapus */
   CUR=VIEWS[v]?v:'blast';
   Object.keys(VIEWS).forEach(k=>{$(VIEWS[k]).hidden=k!==CUR});
@@ -3699,13 +3737,13 @@ function show(v){
   });
 })();(function(){
   /* menu bawah di HP: dikelompokkan seperti sidebar, ukuran lebih besar, bisa digeser kanan-kiri */
-  const lab={blast:'Broadcast',isolir:'Isolir',pencocokan:'Status Broadcast',reminder:'Reminder',followup:'Follow Up',tolak:'Analisis',wo:'Instalasi',regional:'Regional',tren:'Tren',bc:'Notifikasi',rp:'Report PPT',gb:'Guide Book',t1:'Tier 1',tim:'Tim',si:'Daily Report',unggah:'Unggah'};
+  const lab={blast:'Broadcast',isolir:'Isolir',pencocokan:'Status Broadcast',reminder:'Reminder',followup:'Follow Up',tolak:'Analisis',wo:'Instalasi',regional:'Regional',tren:'Tren',bc:'Notifikasi',rp:'Report PPT',gb:'Guide Book',t1:'Tier 1',tim:'Tim',si:'Laporan',sa:'Analisis',unggah:'Unggah'};
   const gname={monitor:'Monitoring',followup:'Follow up',info:'Info & Panduan'};
   const link=a=>`<a class="ti" href="#${a.dataset.v}" data-v="${a.dataset.v}">${a.querySelector('svg').outerHTML}<span>${lab[a.dataset.v]||''}</span></a>`;
-  const groups=[...document.querySelectorAll('.side .menu .mg')].map(g=>{
+  const groups=[...document.querySelectorAll('.side .menu .mg')].filter(g=>!g.hasAttribute('data-off')).map(g=>{
     const items=[...g.querySelectorAll('.mi')];if(!items.length)return '';
     const nm=g.dataset.g?gname[g.dataset.g]||'':(items.length===1?({blast:'Broadcast',si:'Sales',rp:'Laporan',gb:'Panduan',bc:'Pesan',unggah:'Data'}[items[0].dataset.v]||''):'');
-    return `<div class="tb-g"><div class="tb-gl">${nm}</div><div class="tb-gi">${items.map(link).join('')}</div></div>`}).join('');
+    return `<div class="tb-g"${g.dataset.g==='followup'||g.hasAttribute('data-fulock')?' data-lock="1" hidden':''}><div class="tb-gl">${nm}</div><div class="tb-gi">${items.map(link).join('')}</div></div>`}).join('');
   $('tabbar').innerHTML=`<div class="tb-scroll" id="tbScroll">${groups}</div>`;
   const sc=$('tbScroll'),tb=$('tabbar');
   const edge=()=>{tb.classList.toggle('more-l',sc.scrollLeft>6);tb.classList.toggle('more-r',sc.scrollLeft+sc.clientWidth<sc.scrollWidth-6)};
@@ -3718,6 +3756,7 @@ function show(v){
 })();
 function route(){show(VIEWONLY?'t1':(location.hash||'').replace(/^#/,''))}
 window.addEventListener('hashchange',route);
+(function(){let on=false;try{on=sessionStorage.getItem('fuUnlock')==='1'}catch(e){}fuApply(on);const b=$('fuUnlock');if(b)b.addEventListener('click',e=>{e.preventDefault();if(FUL.on)fuApply(false);else fuAsk()})})();
 $('btnMenu').addEventListener('click',()=>$('side').classList.contains('open')?closeSide():openSide());
 /* sidebar diperkecil: pilihan disimpan di browser ini */
 (function(){
@@ -7192,7 +7231,7 @@ function tmPopExport(){
 /* ================== MENU BROADCAST NOTIFIKASI ==================
  * Mengirim pesan ke panel notifikasi (lonceng) Form Laporan Follow Up Pelanggan (Apps Script follow up) dan
  * Form Daily Report Sales Internal (Apps Script sales). Kirim dan hapus wajib Write Key; kunci tidak disimpan di browser. */
-const BCN={fu:true,sr:false,fuAll:true,fuSel:new Set(),fuQ:'',srAll:true,srSel:new Set(),title:'',body:'',link:'',days:'7',push:true,wk:'',busy:false,res:null,hist:{fu:null,sr:null},herr:{fu:'',sr:''}};
+const BCN={fu:false,sr:true,fuAll:true,fuSel:new Set(),fuQ:'',srAll:true,srSel:new Set(),title:'',body:'',link:'',days:'7',push:true,wk:'',busy:false,res:null,hist:{fu:null,sr:null},herr:{fu:'',sr:''}};
 const bcMitras=()=>Object.keys(MITRA_DB||{}).sort((a,b)=>a.localeCompare(b,'id'));
 const bcSales=()=>((SI.data&&SI.data.sales)||[]).map(s=>({n:s.n,h:siHp(s.h),j:s.j||''}));
 const bcErr=e=>e&&e.code==='bad-write-key'?'Write Key salah. Periksa huruf besar/kecilnya.':e&&e.code==='write-key-not-set'?'WRITE_KEY belum diatur di Script properties Apps Script follow up.':e&&(e.code==='bad-action'||/tidak dikenal|versi terbaru/i.test(e.message||''))?'Apps Script belum diperbarui. Tempel Code.gs terbaru, lalu Deploy > Manage deployments > pensil > Version: New version > Deploy.':((e&&e.message)||String(e));
@@ -7223,10 +7262,8 @@ function renderBc(){
   const y=window.scrollY,sales=bcSales();
   const dest=(k,t,d,ic)=>`<label class="bc-dest${BCN[k]?' on':''}"><input type="checkbox" id="bcD_${k}"${BCN[k]?' checked':''}><span class="bc-di">${ic}</span><span><b>${t}</b><small>${d}</small></span></label>`;
   const radios=(k,all,lAll,lSel)=>`<div class="bc-rad"><label><input type="radio" name="bcR_${k}" value="1"${all?' checked':''}> ${lAll}</label><label><input type="radio" name="bcR_${k}" value="0"${all?'':' checked'}> ${lSel}</label></div>`;
-  el.innerHTML=`<div class="sechead"><div><div class="eyebrow">Notifikasi untuk form</div><h2 class="big">Broadcast Notifikasi</h2></div></div>
-  <section class="card"><h3 class="bc-t">1. Pilih tujuan</h3><p class="foot" style="margin:0 0 8px">Pilih salah satu atau keduanya. Penerima tiap form diatur terpisah.</p>
-    <div class="bc-dests">${dest('fu','Form Laporan Follow Up Pelanggan','Panel notifikasi mitra','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>')}${dest('sr','Form Daily Report Sales Internal','Lonceng notifikasi petugas sales','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>')}</div>
-    ${BCN.fu?`<div class="bc-sub"><div class="bc-sh">Penerima Follow Up</div>${radios('fu',BCN.fuAll,'Semua mitra','Pilih mitra tertentu')}${BCN.fuAll?'':bcPick('fu',bcMitras().map(m=>({v:m,l:m})),BCN.fuSel,BCN.fuQ,'fu','mitra')}<label class="bc-chk"><input type="checkbox" id="bcPush"${BCN.push?' checked':''}> Kirim juga <b>push ke HP</b> mitra yang sudah mengaktifkan notifikasi (muncul walau form tidak dibuka)</label></div>`:''}
+  el.innerHTML=`<div class="sechead"><div><div class="eyebrow">Notifikasi untuk form</div><h2 class="big">Broadcast Notifikasi Form Sales Internal</h2></div></div>
+  <section class="card"><h3 class="bc-t">1. Penerima</h3><p class="foot" style="margin:0 0 8px">Pesan dikirim ke lonceng notifikasi Form Daily Report Sales Internal.</p>
     ${BCN.sr?`<div class="bc-sub"><div class="bc-sh">Penerima Daily Report Sales</div>${radios('sr',BCN.srAll,'Semua petugas sales','Pilih petugas tertentu')}${BCN.srAll?'':(sales.length?bcPick('sr',sales.map(s=>({v:s.h,l:s.n,s:s.j})),BCN.srSel,'','sr','petugas'):`<p class="note">${esc(SI.err||(SI.need?'Isi ADMIN_KEY di menu Daily Report dahulu.':'Memuat daftar petugas…'))}</p>`)}<p class="foot" style="margin:6px 0 0">Di form sales, pesan tampil di lonceng saat aplikasi dibuka atau berjalan di latar belakang.</p></div>`:''}
   </section>
   <section class="card"><h3 class="bc-t">2. Tulis pesan</h3><div class="bc-grid"><div>
@@ -7234,9 +7271,9 @@ function renderBc(){
     <label class="bc-l" for="bcBo">Pesan <em>*</em></label><textarea id="bcBo" rows="5" maxlength="800" placeholder="Tulis pesan singkat dan jelas">${esc(BCN.body)}</textarea><div class="foot" id="bcCnt">${BCN.body.length}/800</div>
     <div class="bc-2"><div><label class="bc-l" for="bcLi">Link (opsional)</label><input type="url" id="bcLi" maxlength="300" placeholder="https://…" value="${esc(BCN.link)}"></div><div><label class="bc-l" for="bcDy">Tampil selama</label><select id="bcDy">${[['1','Hari ini saja'],['3','3 hari'],['7','7 hari'],['14','14 hari'],['30','30 hari']].map(([v,l])=>`<option value="${v}"${BCN.days===v?' selected':''}>${l}</option>`).join('')}</select></div></div>
   </div><div><div class="bc-l">Pratinjau</div><div id="bcPrev">${bcPrevHtml()}</div></div></div></section>
-  <section class="card"><h3 class="bc-t">3. Kirim</h3><label class="bc-l" for="bcWk">Write Key <em>*</em></label><div class="bc-send"><input type="password" id="bcWk" autocomplete="off" placeholder="Masukkan Write Key" value="${esc(BCN.wk)}"><button type="button" id="bcGo" class="xls"${BCN.busy?' disabled':''}>${BCN.busy?'Mengirim…':'Kirim broadcast'}</button></div><p class="foot" style="margin:6px 0 0">Write Key sama dengan WRITE_KEY di Apps Script. Untuk form sales, tambahkan Script property <b>WRITE_KEY</b> yang sama di Apps Script Daily Report Sales. Kunci tidak disimpan di browser.</p>
+  <section class="card"><h3 class="bc-t">3. Kirim</h3><label class="bc-l" for="bcWk">Write Key <em>*</em></label><div class="bc-send"><input type="password" id="bcWk" autocomplete="off" placeholder="Masukkan Write Key" value="${esc(BCN.wk)}"><button type="button" id="bcGo" class="xls"${BCN.busy?' disabled':''}>${BCN.busy?'Mengirim…':'Kirim broadcast'}</button></div><p class="foot" style="margin:6px 0 0">Write Key sama dengan Script property <b>WRITE_KEY</b> di Apps Script Daily Report Sales. Kunci tidak disimpan di browser.</p>
     ${BCN.res?`<div class="bc-res">${BCN.res.map(r=>`<div class="bc-r ${r.ok?'ok':'no'}"><b>${esc(r.label)}</b> ${esc(r.msg)}</div>`).join('')}</div>`:''}</section>
-  <section class="card"><div class="bc-hh"><h3 class="bc-t">Riwayat broadcast</h3><button type="button" id="bcLoad" class="xls">Muat riwayat</button></div><div class="bc-cols"><div><div class="bc-sh">Form Follow Up Mitra</div>${bcHist('fu')}</div><div><div class="bc-sh">Form Daily Report Sales</div>${bcHist('sr')}</div></div></section>`;
+  <section class="card"><div class="bc-hh"><h3 class="bc-t">Riwayat broadcast</h3><button type="button" id="bcLoad" class="xls">Muat riwayat</button></div><div><div class="bc-sh">Form Daily Report Sales Internal</div>${bcHist('sr')}</div></section>`;
   const sc=(q,f)=>el.querySelectorAll(q).forEach(f);
   ['fu','sr'].forEach(k=>{const c=$('bcD_'+k);if(c)c.onchange=()=>{BCN[k]=c.checked;BCN.res=null;renderBc()}});
   sc('input[name=bcR_fu]',r=>r.onchange=()=>{BCN.fuAll=r.value==='1';renderBc()});sc('input[name=bcR_sr]',r=>r.onchange=()=>{BCN.srAll=r.value==='1';renderBc()});
@@ -7265,15 +7302,13 @@ async function bcSend(){
   BCN.busy=false;BCN.res=res;
   if(res.every(r=>r.ok)){BCN.title='';BCN.body='';BCN.link=''}
   /* tujuan yang gagal tetap terpilih agar bisa dikirim ulang tanpa mengirim dobel ke yang sudah berhasil */
-  else res.forEach(r=>{if(r.ok)BCN[r.k]=false});
+
   renderBc();toast(res.every(r=>r.ok)?'Broadcast terkirim':'Ada tujuan yang gagal, lihat keterangan');
   if(res.some(r=>r.ok)&&(BCN.hist.fu||BCN.hist.sr))bcLoadHist();
 }
 async function bcLoadHist(){
   BCN.herr={fu:'',sr:''};
   const jobs=[];
-  if(BCN.wk)jobs.push(apiCall('bc_admin',{wkey:BCN.wk}).then(j=>{BCN.hist.fu=j.items||[]}).catch(e=>{BCN.herr.fu=bcErr(e)}));
-  else BCN.herr.fu='Masukkan Write Key untuk melihat riwayat follow up.';
   jobs.push(siApi('sr_bc_list',{}).then(j=>{BCN.hist.sr=j.items||[]}).catch(e=>{BCN.herr.sr=bcErr(e)}));
   await Promise.all(jobs);if(CUR==='bc')renderBc();
 }
@@ -7512,7 +7547,7 @@ const SI_DEF='https://script.google.com/macros/s/AKfycbxaak82utIbXtR_U9EqeYqz_ya
 /*CORE-BEGIN*/const SI_LOK={mitra:'Kantor mitra',lapangan:'Lapangan',ho:'Kantor Head Office Surge',kantor:'Kantor',lain:'Lainnya'};/*CORE-END*/
 const SI_KEY='9b56a213a8804a0d8e1af64c814e14ea';
 const siCfg=()=>{let c=null;try{c=JSON.parse(localStorage.getItem('siCfg')||'null')}catch(e){}return {url:(c&&c.url)||SI_DEF||'',key:(c&&c.key)||SI_KEY||''}};
-/*CORE-BEGIN*/const SI_ISS={community:'Community case',apps:'Apps issue',network:'Network',mitra:'Internal mitra',lain:'Lainnya'};
+/*CORE-BEGIN*/const SI_ISS={community:'Community case',apps:'Apps issue',network:'Network',mitra:'Internal mitra',sdm:'Kekurangan tim sales & IKR',area:'Area belum siap (RFS) & terbatas',promosi:'Kekurangan material promosi',kompetitor:'Persaingan dengan pesaing & RT/RW net',insentif:'Insentif sales belum cair',infra:'ODP & kabel rusak / tidak rapi',lapangan:'Potensi rendah & kendala lapangan',lain:'Lainnya'};
 const SI_VT={join:'Join visit sales mitra',ling:'Visit lingkungan / affiliator',odp:'Cek ODP',tawar:'Penawaran langsung',temuan:'Temuan lapangan'};
 const SI_ITEM={wo:'WO open',wfp:'Waiting first payment',iso:'Isolir (suspend)',rtd:'Ready to dismantle',dis:'Dismantle',reg:'Registrasi & aktivasi baru',akt:'Pelanggan aktif (retensi)',pro:'Prospek & penawaran',odp:'ODP & jaringan',ikr:'IKR & instalasi',lain:'Lainnya'};
 const siJam=s=>{if(!s)return '-';s=String(s);if(/Z$/.test(s))s=new Date(Date.parse(s)+7*36e5).toISOString();return s.length>=16?s.slice(11,16):'-'};
@@ -7524,8 +7559,9 @@ async function siApi(action,data){
   if(!c.url){ /* mode demo: data dari form sales di browser yang sama */
     let D;try{D=JSON.parse(localStorage.getItem('srDemo')||'null')||{lap:[],iss:[],tl:[],sal:[]}}catch(e){D={lap:[],iss:[],tl:[],sal:[]}}
     if(action==='sr_img')return {ok:true,imgs:{}};
+    if(action==='sr_regroup'){if(!data.wkey)throw Object.assign(new Error('Write Key salah.'),{code:'bad-write-key'});D.grp=D.grp||{};if(data.g)D.grp[data.gkey]=data.g;else delete D.grp[data.gkey];localStorage.setItem('srDemo',JSON.stringify(D));return {ok:true,grp:D.grp}}
     if(action==='sr_match'){const map={};(data.phones||[]).forEach(p=>{if(/7890$/.test(p))map[p]={status:'active',aktif:'2026-11-22'}});return {ok:true,map}}
-    if(action==='sr_admin')return {ok:true,demo:true,today:todayWib(),reports:D.lap,issues:D.iss,tl:D.tl,sales:D.sal};
+    if(action==='sr_admin')return {ok:true,demo:true,today:todayWib(),reports:D.lap,issues:D.iss,tl:D.tl,sales:D.sal,grp:D.grp||{},home:D.home||{}};
     if(action==='sr_delete'){const r=D.lap.find(x=>x.id===data.id);if(!r)throw new Error('Laporan tidak ditemukan');D.lap=D.lap.filter(x=>x.id!==data.id);D.iss=(D.iss||[]).filter(x=>x.laporan_id!==data.id);D.tl=(D.tl||[]).filter(x=>x.laporan_id!==data.id);localStorage.setItem('srDemo',JSON.stringify(D));return {ok:true,id:data.id}}
     if(action==='sr_bc_send'){D.bc=D.bc||[];const n=new Date(Date.now()+7*36e5);D.bc.push({id:'bc'+Date.now().toString(36),ts:n.toISOString().slice(0,19),title:data.title,body:data.body,link:data.link||'',sales:data.sales||[],exp:new Date(n.getTime()+(Math.max(1,+data.days||7)-1)*864e5).toISOString().slice(0,10)});localStorage.setItem('srDemo',JSON.stringify(D));return {ok:true}}
     if(action==='sr_bc_list')return {ok:true,items:(D.bc||[]).slice().reverse()};
@@ -7553,7 +7589,7 @@ async function siMatch(){
   const ph=[...new Set(all)].filter(x=>x.length>=10).slice(-300);
   if(!ph.length){SI.match={};return}
   try{const r=await siApi('sr_match',{phones:ph});SI.match=r.map||{};SI.matchErr=''}catch(e){SI.match=null;SI.matchErr=e.message||String(e)}
-  if(CUR==='si')renderSi();
+  if(CUR==='si')renderSi();else if(CUR==='sa')renderSa();
 }
 function siMatchCells(p){
   const m=SI.match,k=siHp(String(p.telp||'').replace(/^'/,''));
@@ -7579,8 +7615,10 @@ function siCalc(){
     if(siJam(r.checkin_at)>'09:00')o.late++});
   const pros=[];per.forEach(r=>(r.visit||[]).forEach(v=>{if(v.jenis==='tawar')pros.push({tanggal:r.tanggal,sales:r.nama,mitra:r.mitra,stasiun:r.stasiun,nama:v.nama,telp:v.telp,alamat:v.alamat,paket:v.paket,hasil:v.hasil,jam:v.jam})}));
   pros.sort((a,b)=>a.tanggal<b.tanggal?1:a.tanggal>b.tanggal?-1:String(b.jam).localeCompare(String(a.jam)));
+  const prosAll=[];reps.forEach(r=>(r.visit||[]).forEach(v=>{if(v.jenis==='tawar')prosAll.push({tanggal:r.tanggal,sales:r.nama,mitra:r.mitra,stasiun:r.stasiun,nama:v.nama,telp:v.telp,alamat:v.alamat,paket:v.paket,hasil:v.hasil,jam:v.jam})}));
+  prosAll.sort((a,b)=>a.tanggal<b.tanggal?1:a.tanggal>b.tanggal?-1:String(b.jam).localeCompare(String(a.jam)));
   const iss=(D.issues||[]).filter(x=>!off.has(siHp(x.hp))),tl=(D.tl||[]).filter(x=>!off.has(siHp(x.hp)));
-  return {D,day,from,reps,today,per,roster,agg:[...agg.values()].sort((a,b)=>b.visit-a.visit||b.tawar-a.tawar),pros,iss,tl};
+  return {D,day,from,reps,today,per,roster,agg:[...agg.values()].sort((a,b)=>b.visit-a.visit||b.tawar-a.tawar),pros,prosAll,iss,tl};
 }
 /* ---------- tampilan ---------- */
 /*CORE-BEGIN*/function siTile(l,v,s,c){return `<div class="si-tile" style="--c:${c||'#1d4ed8'}"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`}/*CORE-END*/
@@ -7640,6 +7678,7 @@ const siCiGeo=r=>{const c=r.checkin||{};return siGeo((c.selfie||{}).geo)||siGeo(
 const siCoGeo=r=>siGeo((((r.checkout||{}).selfie)||{}).geo);
 const siVfList=v=>Array.isArray(v.fotos)?v.fotos.map((p,k)=>['Foto '+(k+1)+(p.cap?' · '+p.cap:''),p]):[['Foto 1',(v.foto||{}).a],['Foto 2',(v.foto||{}).b]];
 const siVGeo=v=>siGeo(v.geo)||(siVfList(v).map(x=>x[1]).filter(p=>p&&p.geo).map(p=>siGeo(p.geo)).filter(Boolean)[0]||null);
+const siHome=h=>{const m=(SI.data||{}).home||{};for(const k in m)if(siHp(k)===h){const g=siGeo(m[k]);if(g)return g}return null};
 const siGm=g=>'https://maps.google.com/?q='+g.lat+','+g.lng;
 /* foto terakhir sales: selfie check-out bila ada, jika tidak selfie check-in */
 function siLastPhoto(r){const co=(r.checkout||{}).selfie,ci=(r.checkin||{}).selfie;return co&&co.id?{p:co,l:'Selfie check-out',t:r.checkout_at}:ci&&ci.id?{p:ci,l:'Selfie check-in',t:r.checkin_at}:null}
@@ -7655,15 +7694,15 @@ function siLoadLeaflet(){
 function siMapData(C){
   const sel=SI.mp&&C.roster.some(x=>x.s.h===SI.mp)?SI.mp:'';
   if(sel){
-    const reps=C.reps.filter(r=>siHp(r.hp)===sel&&r.tanggal<=C.day).sort((a,b)=>a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:0),pts=[],lines=[];
+    const reps=C.reps.filter(r=>siHp(r.hp)===sel&&r.tanggal<=C.day).sort((a,b)=>a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:0),pts=[],lines=[],home=siHome(sel);
     reps.forEach(r=>{const seq=[],add=(k,g,jam,txt,v,rr)=>{if(!g)return;pts.push({k,g,d:r.tanggal,jam,txt,r:rr||r,v});seq.push([g.lat,g.lng])};
       (r.sesi||[]).forEach(z=>{const rr=Object.assign({},r,{checkin:z.checkin,checkout:z.checkout,checkin_at:z.checkin_at,checkout_at:z.checkout_at,mitra:z.mitra||r.mitra,stasiun:z.stasiun||r.stasiun,penutup:z.penutup,jarak_rumah:z.jarak_rumah,status:'lengkap'});add('in',siCiGeo(rr),z.checkin_at,'Check-in',null,rr);add('out',siCoGeo(rr),z.checkout_at,'Check-out',null,rr)});
       add('in',siCiGeo(r),r.checkin_at,'Check-in');
       (r.visit||[]).forEach(v=>add('visit',siVGeo(v),v.jam,SI_VT[v.jenis]||v.jenis,v));
       add('out',siCoGeo(r),r.checkout_at,'Check-out');
-      if(seq.length>1)lines.push({d:r.tanggal,s:seq})});
+      if(seq.length>1||(home&&seq.length))lines.push({d:r.tanggal,s:home?[[home.lat,home.lng]].concat(seq):seq,h:!!home})});
     const dates=[...new Set(pts.map(p=>p.d))].sort().reverse().map(d=>({d,n:pts.filter(p=>p.d===d).length})),md=dates.some(x=>x.d===SI.md)?SI.md:'';
-    return {mode:'one',sel,pts:md?pts.filter(p=>p.d===md):pts,lines:md?lines.filter(l=>l.d===md):lines,nrep:md?reps.filter(r=>r.tanggal===md).length:reps.length,dates,md};
+    return {mode:'one',sel,home,pts:md?pts.filter(p=>p.d===md):pts,lines:md?lines.filter(l=>l.d===md):lines,nrep:md?reps.filter(r=>r.tanggal===md).length:reps.length,dates,md};
   }
   const pts=[],none=[];
   C.roster.forEach(({s,r})=>{
@@ -7686,7 +7725,7 @@ function siMapParts(C){
   if(D.mode==='one'){
     const nm=(ppl.find(x=>x.h===D.sel)||{}).n||'';
     sub=`Aktivitas <b>${esc(nm)}</b> dari ${nf(D.nrep)} laporan${D.md?' tanggal '+esc(fmtD(D.md)):' (60 hari terakhir sampai '+esc(fmtD(C.day))+')'} &middot; ${nf(D.pts.length)} titik lokasi &middot; klik titik atau daftar untuk melihat hasil aktivitas`;
-    leg=Object.keys(SI_AK).map(k=>`<span><i style="background:${SI_AK[k][0]}"></i>${SI_AK[k][1]}: <b>${nf(D.pts.filter(p=>p.k===k).length)}</b></span>`).join('')+(D.pts.length?'':'<span>Belum ada laporan dengan lokasi GPS untuk sales ini.</span>');
+    leg=Object.keys(SI_AK).map(k=>`<span><i style="background:${SI_AK[k][0]}"></i>${SI_AK[k][1]}: <b>${nf(D.pts.filter(p=>p.k===k).length)}</b></span>`).join('')+(D.pts.length?'':'<span>Belum ada laporan dengan lokasi GPS untuk sales ini.</span>')+`<span><i class="si-hi"></i>Rumah: <b>${D.home?'terdaftar':'belum terdaftar'}</b></span><span>Garis putus-putus menunjukkan jarak antar titik (rumah ke check-in berwarna oranye). Jarak tampil saat peta didekatkan atau satu tanggal dipilih.</span>`;
     if(D.dates.length)dt=`<div class="ds-chips si-mdt"><button type="button" data-siad="" class="${D.md?'':'on'}">Semua tanggal</button>${D.dates.map(x=>`<button type="button" data-siad="${x.d}" class="${D.md===x.d?'on':''}" title="${esc(fmtD(x.d))}">${siD3(x.d)} <b>${nf(x.n)}</b></button>`).join('')}</div>`;
     if(D.pts.length)lst=`<div class="si-acl">${D.pts.map((p,i)=>({p,i})).reverse().map(({p,i})=>`<button type="button" data-siac="${i}"><i style="background:${SI_AK[p.k][0]}"></i><span><b>${esc(p.txt)}</b><small>${esc(siD3(p.d))} &middot; ${siJam(p.jam)} &middot; ${esc((p.r.mitra||'-')+' · '+(p.r.stasiun||'-'))}</small></span><em aria-hidden="true">&rsaquo;</em></button>`).join('')}</div>`;
   }else{
@@ -7800,7 +7839,7 @@ async function siMapShow(){
     SI.map=LF.map(SI.mapEl,{minZoom:5,maxBounds:[[-12.5,93],[7,142]],scrollWheelZoom:false,zoomSnap:.25,zoomDelta:.5});
     (()=>{const osm=LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'origin',attribution:'&copy; OpenStreetMap'}).addTo(SI.map);let er=0;osm.on('tileerror',()=>{if(++er===4){SI.map.removeLayer(osm);LF.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(SI.map)}})})();
     SI.lay=LF.layerGroup().addTo(SI.map);SI.map.setView([-7.4,109.9],7);if(window.ResizeObserver)new ResizeObserver(()=>{if(!SI.mapEl.offsetWidth)return;SI.map.invalidateSize();if(SI.fitWait)siMapFit()}).observe(SI.mapEl);
-    SI.map.on('zoomend',()=>{if(SI.mapD&&SI.mapD.mode==='all')siMapShow()});
+    SI.map.on('zoomend',()=>{const d=SI.mapD;if(d&&d.mode==='all')siMapShow();else if(d&&d.mode==='one'&&SI.segLay){const on=d.md||SI.map.getZoom()>=11,has=SI.lay.hasLayer(SI.segLay);if(on&&!has)SI.lay.addLayer(SI.segLay);else if(!on&&has)SI.lay.removeLayer(SI.segLay)}});
     SI.map.on('popupopen',e=>{const el=e.popup.getElement(),a=el&&el.querySelector('[data-lb]');if(a)a.onclick=ev=>{ev.preventDefault();siLightbox(a.dataset.lb,a.dataset.cap)}});
   }
   if(SI.mapEl.parentNode!==h2){h2.innerHTML='';h2.appendChild(SI.mapEl)}SI.map.invalidateSize();
@@ -7815,17 +7854,38 @@ async function siMapShow(){
       const ico=LF.divIcon({className:'',html:`<span class="si-pm"><span class="si-pn">${esc(p.s.n)}</span><span class="si-pin" style="border-color:${col}"><b>${esc(siIni(p.s.n))}</b>${ph?`<img src="${esc(siPh(ph.p.id))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span></span>`,iconSize:[46,62],iconAnchor:[23,38],popupAnchor:[0,-26]});
       LF.marker(SP[i0].ll,{icon:ico,title:p.s.n}).bindPopup(pop(p.s.n,ph,[esc(p.s.j||''),`<span class="si-st ${p.k==='out'?'ok':p.k==='in'?'mid':'no'}">${SI_MK[p.k][1]}</span>`,esc((p.r.mitra||'-')+' · '+(p.r.stasiun||'-')),c?esc(c):'',p.k==='off'?`Check-out terakhir ${esc(fmtD(p.r.tanggal))} ${siJam(p.w)}`:`${esc(fmtD(p.r.tanggal))} · check-in ${siJam(p.r.checkin_at)}`+(p.r.checkout_at?` · check-out ${siJam(p.r.checkout_at)}`:'')],p.g),{minWidth:190}).addTo(SI.lay);ll.push([p.g.lat,p.g.lng])});
   }else{
-    D.lines.forEach(l=>LF.polyline(l.s,{color:'#94a3b8',weight:2,dashArray:'4 5'}).addTo(SI.lay));
+    SI.segLay=LF.layerGroup();
+    D.lines.forEach(l=>{LF.polyline(l.s,{color:'#94a3b8',weight:2,dashArray:'4 5'}).addTo(SI.lay);
+      for(let i=1;i<l.s.length;i++){const a=l.s[i-1],b=l.s[i],km=siHav({lat:a[0],lng:a[1]},{lat:b[0],lng:b[1]}),hm=l.h&&i===1;if(km<.03)continue;
+        if(hm)LF.polyline([a,b],{color:'#b45309',weight:3,dashArray:'2 6'}).addTo(SI.lay);
+        LF.marker([(a[0]+b[0])/2,(a[1]+b[1])/2],{icon:LF.divIcon({className:'si-sg',html:'<span'+(hm?' class="hm"':'')+'>'+siKmTxt(km)+'</span>',iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(SI.segLay)}});
+    if(D.home){LF.marker([D.home.lat,D.home.lng],{icon:LF.divIcon({className:'',html:'<span class="si-hmk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg></span>',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-16]}),title:'Rumah',zIndexOffset:500}).bindPopup('<div class="si-pp"><b>Rumah '+esc(((SI.data.sales||[]).find(x=>siHp(x.h)===D.sel)||{}).n||'')+'</b><div>Titik berangkat dari rumah. Garis oranye = jarak lurus rumah ke lokasi check-in.</div><a href="'+siGm(D.home)+'" target="_blank" rel="noopener">Buka di Google Maps</a></div>').addTo(SI.lay);ll.push([D.home.lat,D.home.lng])}
     D.pts.forEach((p,i)=>{const c=SI_AK[p.k][0];
       LF.circleMarker([p.g.lat,p.g.lng],{radius:p.k==='visit'?7:9,color:'#fff',weight:2,fillColor:c,fillOpacity:.95}).bindTooltip(`${esc(p.txt)} · ${esc(fmtD(p.d))} ${siJam(p.jam)}`).on('click',()=>siAcOpen(i)).addTo(SI.lay);ll.push([p.g.lat,p.g.lng]);if(i===0||D.pts[i-1].d!==p.d)LF.marker([p.g.lat,p.g.lng],{icon:LF.divIcon({className:'si-dl',html:'<span>'+siD3(p.d)+'</span>',iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(SI.lay)});
   }
+  if(D.mode==='one'&&SI.segLay&&(D.md||SI.map.getZoom()>=11))SI.lay.addLayer(SI.segLay);
   const sig=D.mode+'|'+D.sel+'|'+ll.length;
   SI.mapLL=ll;if(SI.mapSig!==sig){SI.mapSig=sig;siMapFit()}
 }
 const SI_MEDAL=[['g','Sales Terbaik'],['s','Peringkat 2'],['b','Peringkat 3']];
+/* jarak tempuh: titik berangkat -> check-in -> tiap visit (urut jam) -> check-out, garis lurus antar titik GPS */
+const siHav=(a,b)=>{const r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*6371*Math.asin(Math.sqrt(x))};
+const SI_VN={join:'Join visit',ling:'Lingkungan / affiliator',odp:'ODP',tawar:'Penawaran',temuan:'Temuan'};
+function siRute(r){
+  if(r._rt)return r._rt;
+  const P=[],add=(lab,g)=>{if(g&&isFinite(+g.lat)&&isFinite(+g.lng))P.push({lab,lat:+g.lat,lng:+g.lng})},c=r.checkin||{};
+  add('Berangkat',(c.berangkat||{}).geo);add('Check-in',(c.selfie||{}).geo||(c.tempat||{}).geo);
+  let nv=0;
+  (r.visit||[]).map((v,i)=>({v,i})).sort((a,b)=>String(a.v.jam||'').localeCompare(String(b.v.jam||''))||a.i-b.i).forEach(({v,i})=>{if(v.geo){nv++;add('Kunjungan '+(i+1)+' · '+(SI_VN[v.jenis]||v.jenis||'')+((v.nama||v.odp)?' ('+String(v.nama||v.odp).slice(0,30)+')':''),v.geo)}});
+  add('Check-out',((r.checkout||{}).selfie||{}).geo);
+  const legs=[];let km=0;
+  for(let i=1;i<P.length;i++){const d=siHav(P[i-1],P[i]);km+=d;legs.push({a:P[i-1].lab,b:P[i].lab,km:d})}
+  return r._rt={km,nv,legs,ok:nv>0&&legs.length>0};
+}
+const siKm=v=>Number(v||0).toLocaleString('id-ID',{maximumFractionDigits:1})+' km';
 function siRank(C){
-  const m=new Map();C.roster.forEach(x=>m.set(x.s.h,{h:x.s.h,n:x.s.n,j:x.s.j||'',lap:0,lkp:0,menit:0,visit:0,pros:0,reg:0,aktif:0,hasil:0,isian:0}));
-  C.per.forEach(r=>{const o=m.get(siHp(r.hp));if(!o)return;const c=siCounts(r);o.lap++;if(r.status==='lengkap'){o.lkp++;o.menit+=siDur(r)}o.visit+=c.v;o.isian+=c.i+(r.tl||[]).length;
+  const m=new Map();C.roster.forEach(x=>m.set(x.s.h,{h:x.s.h,n:x.s.n,j:x.s.j||'',lap:0,lkp:0,menit:0,visit:0,pros:0,reg:0,aktif:0,hasil:0,isian:0,km:0,kmN:0,nv:0}));
+  C.per.forEach(r=>{const o=m.get(siHp(r.hp));if(!o)return;const c=siCounts(r);o.lap++;{const q=siRute(r);if(q.ok){o.km+=q.km;o.kmN++;o.nv+=q.nv}}if(r.status==='lengkap'){o.lkp++;o.menit+=siDur(r)}o.visit+=c.v;o.isian+=c.i+(r.tl||[]).length;
     (r.visit||[]).forEach(v=>{if(v.jenis!=='tawar')return;o.pros++;if(v.hasil==='Langsung registrasi')o.reg++;const x=SI.match&&SI.match[siHp(String(v.telp||'').replace(/^'/,''))];if(x&&x.status==='active'&&!(x.aktif&&x.aktif<r.tanggal))o.aktif++})});
   siImHitung(m,(C.iss||[]).filter(x=>x.sumber==='mitra').map(x=>({h:siHp(x.hp),d:String(x.tanggal).slice(0,10),dl:String(x.deadline).slice(0,10),st:x.status,sel:String(x.selesai_at||'').slice(0,10),key:x.mitra+'|'+x.stasiun+'|'+x.kategori})),C.from,C.day,x=>x.h);
   const L=siSkorkan([...m.values()]);
@@ -7837,6 +7897,8 @@ function siFotoMap(C){
   return last;
 }
 const siBadge=o=>o&&o.rank>=1&&o.rank<=3?`<span class="kpi-bd ${SI_MEDAL[o.rank-1][0]}" title="Peringkat ${o.rank} periode terpilih · skor ${siSkor(o.poin)} dari 100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 8.9l6-.8z"/></svg>KPI #${o.rank} · ${SI_MEDAL[o.rank-1][1]}</span>`:'';
+const siKmTxt=km=>km<1?Math.round(km*1000)+' m':km<10?km.toFixed(1).replace('.',',')+' km':Math.round(km)+' km';
+const siJarakCell=o=>`<div class="lg-c lg-inf" title="Jarak rata-rata per kunjungan: total jarak tempuh ÷ jumlah kunjungan ber-GPS. Informasi saja, tidak masuk skor."><span class="lg-l">Jarak rata²</span><b>${o.nv?siKmTxt(o.km/o.nv):'-'}</b><small>${o.nv?`total ${siKmTxt(o.km)} · ${nf(o.nv)} kunjungan`:'tanpa GPS'}</small></div>`;
 function siSRank(C){
   const SEMUA=siRank(C),F=siFotoMap(C),jab=o=>String(o.j||'').trim()||'(Tanpa jabatan)';
   const JB=[...new Set(SEMUA.map(jab))].sort((a,b)=>a.localeCompare(b,'id'));
@@ -7844,18 +7906,18 @@ function siSRank(C){
   /* skor tetap sama; nomor urut dihitung ulang di dalam jabatan yang dipilih */
   let no=0;const L=SEMUA.filter(o=>!SI.jb||jab(o)===SI.jb).map(o=>Object.assign({},o,{rank:o.lap?++no:0})),ada=L.some(o=>o.lap);
   const av=o=>{const r=F.get(o.h);return `<span class="lg-av"><span>${esc(siIni(o.n))}</span>${r?`<img src="${esc(siPh(r.checkin.selfie.id))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${o.rank>=1&&o.rank<=3?`<em class="lg-md ${SI_MEDAL[o.rank-1][0]}" title="Peringkat ${o.rank}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 8.9l6-.8z"/></svg>${o.rank}</em>`:''}</span>`};
-  const nilai={menit:o=>[siJamTxt(o.menit),o.lkp?`rata-rata ${siJamTxt(Math.round(o.menit/o.lkp))}`:''],lkp:o=>[nf(o.lkp),`dari ${nf(o.lap)} laporan`],visit:o=>[nf(o.visit),'kegiatan'],hasil:o=>[nf(o.pros)+' prospek',`${nf(o.reg)} reg · ${nf(o.aktif)} aktif`],isian:o=>[nf(o.isian),'data'],imit:o=>[nf(o.imBaru)+' issue',`${nf(o.imTepat)} tepat waktu`]};
+  const nilai={menit:o=>[siJamTxt(o.menit),o.lkp?`rata-rata ${siJamTxt(Math.round(o.menit/o.lkp))}`:''],lkp:o=>[nf(o.lkp),`dari ${nf(o.lap)} laporan`],visit:o=>[nf(o.visit)+' kegiatan',o.kmN?'rata² '+(o.km/o.kmN>=10?Math.round(o.km/o.kmN)+' km':siKm(o.km/o.kmN))+'/hari':'tanpa GPS'],hasil:o=>[nf(o.pros)+' prospek',`${nf(o.reg)} reg · ${nf(o.aktif)} aktif`],isian:o=>[nf(o.isian),'data'],imit:o=>[nf(o.imBaru)+' issue',`${nf(o.imTepat)} tepat waktu`]};
   const sel=(o,b)=>{const v=nilai[b.k](o);return `<div class="lg-c" title="${esc(b.l)}: ${siSkor(o.skor[b.k])} dari ${b.w} poin"><span class="lg-l">${b.l}</span><b>${v[0]}</b><small>${v[1]||'&nbsp;'}</small></div>`};
   const row=o=>`<div class="lg-r${o.rank>=1&&o.rank<=3?' top '+SI_MEDAL[o.rank-1][0]:''}" data-sih="${esc(o.h)}" data-x="${SI.lgx&&SI.lgx[o.h]?1:0}" role="button" tabindex="0" title="Lihat laporan ${esc(o.n)} per hari">
     <span class="lg-no">${o.rank||'-'}</span>${av(o)}
     <div class="lg-who"><b>${esc(o.n)}</b><small>${esc(o.j||'-')}</small></div>
     <button type="button" class="lg-tg" data-lgx="${esc(o.h)}" aria-expanded="${SI.lgx&&SI.lgx[o.h]?'true':'false'}" aria-label="Rincian penilaian ${esc(o.n)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
-    <div class="lg-cs">${SI_BOBOT.map(b=>sel(o,b)).join('')}</div>
+    <div class="lg-cs">${SI_BOBOT.map(b=>sel(o,b)).join('')}${siJarakCell(o)}</div>
     <div class="lg-s"><b>${siSkor(o.poin)}</b><small>dari 100</small></div></div>`;
   return `<section class="card rg-sec ds-sec" id="siRank">
     <div class="lg-hd"><div><h2>Peringkat Sales terbaik berdasarkan Report daily</h2><p>${fmtD(C.from)} – ${fmtD(C.day)} (${SI.per} hari) · tiap komponen dibandingkan dengan nilai tertinggi pada periode ini${SI.jb?` · nomor urut khusus jabatan <b>${esc(SI.jb)}</b>, skor tetap dibandingkan dengan semua sales`:''}</p></div><label class="lg-fil"><span>Jabatan</span><select id="siJb" aria-label="Filter jabatan"><option value="">Semua jabatan (${nf(SEMUA.length)})</option>${JB.map(j=>`<option value="${esc(j)}"${SI.jb===j?' selected':''}>${esc(j)} (${nf(SEMUA.filter(o=>jab(o)===j).length)})</option>`).join('')}</select></label></div>
-    ${ada?`<div class="lg"><div class="lg-h"><span>#</span><span></span><span class="lg-hn">Sales</span>${SI_BOBOT.map(b=>`<span title="${esc(b.d)}">${b.l}<em>bobot ${b.w}</em></span>`).join('')}<span>Skor</span></div>${L.map(row).join('')}</div>`:'<p class="ds-empty">Belum ada laporan pada periode ini, jadi peringkat belum ada.</p>'}
-    <details class="lg-how"><summary>Cara menghitung skor</summary><ul>${SI_BOBOT.map(b=>`<li><b>${b.l} (${b.w})</b>: ${b.d}.</li>`).join('')}<li>Skor komponen = nilai sales ÷ nilai tertinggi × bobot. Skor total maksimal 100.</li><li>Jam kerja hanya dihitung bila sudah check-out, maksimal 12 jam per laporan.</li><li>"Sudah aktif" = nomor prospek sudah menjadi pelanggan aktif pada atau sesudah tanggal penawaran.</li></ul></details></section>`;
+    ${ada?`<div class="lg"><div class="lg-h"><span>#</span><span></span><span class="lg-hn">Sales</span>${SI_BOBOT.map(b=>`<span title="${esc(b.d)}">${b.l}<em>bobot ${b.w}</em></span>`).join('')}<span title="Total jarak tempuh dibagi jumlah kunjungan ber-GPS. Hanya informasi, tidak masuk skor.">Jarak rata-rata<em>info, tanpa bobot</em></span><span>Skor</span></div>${L.slice(0,SI.rkAll?L.length:5).map(row).join('')}</div>${L.length>5?`<div style="text-align:center;margin-top:10px"><button type="button" class="btn sm sec" data-rkall>${SI.rkAll?'Tampilkan 5 besar saja':'Lihat semua sales ('+L.length+')'}</button></div>`:''}`:'<p class="ds-empty">Belum ada laporan pada periode ini, jadi peringkat belum ada.</p>'}
+    <details class="lg-how"><summary>Cara menghitung skor</summary><ul>${SI_BOBOT.map(b=>`<li><b>${b.l} (${b.w})</b>: ${b.d}.</li>`).join('')}<li>Skor komponen = nilai sales ÷ nilai tertinggi × bobot. Skor total maksimal 100.</li><li>Jam kerja hanya dihitung bila sudah check-out, maksimal 12 jam per laporan.</li><li>Jarak rata-rata adalah informasi saja (tidak masuk skor): total jarak tempuh garis lurus antar titik GPS dibagi jumlah kunjungan ber-GPS.</li><li>"Sudah aktif" = nomor prospek sudah menjadi pelanggan aktif pada atau sesudah tanggal penawaran.</li></ul></details></section>`;
 }function siS1(C){
   const RKL=siRank(C),RK=new Map(RKL.map(o=>[o.h,o])),RKI=new Map(RKL.map((o,i)=>[o.h,i]));
   const R=C.roster,ci=R.filter(x=>x.r).length,lk=R.filter(x=>x.r&&x.r.status==='lengkap').length,rv=R.filter(x=>x.r&&x.r.ditinjau_at).length,tl=R.filter(x=>siBad(x.r)).length,tot=R.length;
@@ -7900,15 +7962,15 @@ function siMatchCell(p){
   return `<span class="ds-st mid">${esc(SI_CST[x.status]||x.status)}</span>`;
 }
 function siS3(C){
-  const P=C.pros,by={};P.forEach(p=>by[p.hasil]=(by[p.hasil]||0)+1);
+  const P=C.prosAll,by={},rg=P.length?fmtD(P[P.length-1].tanggal)+' – '+fmtD(P[0].tanggal):'-';P.forEach(p=>by[p.hasil]=(by[p.hasil]||0)+1);
   const act=SI.match?P.filter(p=>{const x=SI.match[siHp(String(p.telp||'').replace(/^'/,''))];return x&&x.status==='active'}).length:null;
   const hc=h=>h==='Langsung registrasi'?'ok':h==='Tidak tertarik'?'no':'mid';
-  return `<section class="card rg-sec ds-sec" id="si3">${siHead(2,'Prospek dari penawaran langsung',`${fmtD(C.from)} – ${fmtD(C.day)} · status dicocokkan otomatis dari nomor telepon dengan database pelanggan`)}
+  return `<section class="card rg-sec ds-sec" id="si3">${siHead(2,'Prospek dari penawaran langsung',`Semua data yang masuk (${rg}) · tidak mengikuti filter tanggal · status dicocokkan otomatis dari nomor telepon dengan database pelanggan`)}
     <div class="ds-kpis">${siKpi('Calon pelanggan',nf(P.length),'pada periode ini','#1d4ed8')}${siKpi('Langsung registrasi',nf(by['Langsung registrasi']||0),'saat penawaran','#15803d')}${siKpi('Tertarik',nf(by['Tertarik']||0),'perlu ditindaklanjuti','#d97706')}${siKpi('Pikir-pikir / tidak',nf((by['Pikir-pikir']||0)+(by['Tidak tertarik']||0)),`${nf(by['Pikir-pikir']||0)} pikir-pikir · ${nf(by['Tidak tertarik']||0)} tidak`,'#475569')}${siKpi('Sudah aktif',act==null?'…':nf(act),'terverifikasi','#0f766e')}</div>
     <div class="ds-tw ds-gt" style="max-height:440px"><table class="ds-t ds-pt"><colgroup><col style="width:11%"><col style="width:14%"><col style="width:18%"><col style="width:25%"><col style="width:10%"><col style="width:11%"><col style="width:11%"></colgroup>
       <thead><tr><th>Tanggal</th><th>Sales</th><th>Mitra · stasiun</th><th>Calon pelanggan</th><th>Paket</th><th>Hasil</th><th>Status</th></tr></thead><tbody>${P.slice(0,500).map(p=>`<tr><td>${fmtD(p.tanggal)}<small>${siJam(p.jam)}</small></td><td><b>${esc(p.sales)}</b></td><td>${esc(p.mitra)}<small>${esc(p.stasiun)}</small></td><td><b>${esc(p.nama)}</b><small><a href="https://wa.me/${siHp(p.telp)}" target="_blank" rel="noopener">${esc(p.telp)}</a>${p.alamat?' · '+esc(p.alamat):''}</small></td><td>${esc(p.paket||'-')}</td><td><span class="ds-st ${hc(p.hasil)}">${esc(p.hasil||'-')}</span></td><td>${siMatchCell(p)}</td></tr>`).join('')||'<tr><td colspan="7" class="ds-mut">Belum ada prospek pada periode ini.</td></tr>'}</tbody></table></div></section>`;
 }
-const SI_IMK={kapasitas:'Kapasitas jaringan penuh',gangguan:'Gangguan jaringan',data:'Data & labeling ODP/WO',sdm:'Kekurangan SDM mitra',latih:'Kompetensi & pelatihan tim mitra',akun:'Akun & akses tim mitra',apps:'Aplikasi & sistem',instalasi:'Instalasi tertunda',admin:'Administrasi & fasum',eksternal:'Faktor eksternal',lain:'Lainnya'};
+const SI_IMK={kapasitas:'Kapasitas jaringan penuh',gangguan:'Gangguan jaringan',data:'Data & labeling ODP/WO',sdm:'Kekurangan SDM mitra',latih:'Kompetensi & pelatihan tim mitra',akun:'Akun & akses tim mitra',apps:'Kendala aplikasi',instalasi:'Instalasi tertunda',admin:'Administrasi & fasum',eksternal:'Faktor eksternal',lain:'Lainnya'};
 const siIssL=x=>x&&x.sumber==='mitra'?(SI_IMK[x.kategori]||x.kategori):(SI_ISS[x.kategori]||x.kategori);
 function siS4(C){
   const day=C.day,open=C.iss.filter(x=>x.status!=='selesai'),tlo=C.tl.filter(x=>x.status!=='selesai'),late=tlo.filter(x=>x.deadline&&x.deadline<day);
@@ -8024,16 +8086,17 @@ function renderSi(){
   const el=$('v-si');if(!el)return;
   if(!SI.data&&!SI.busy&&!SI.err&&!SI.need)siLoad().then(()=>{if(CUR==='si'){renderSi();updateHeader()}});
   const y=window.scrollY,C=SI.data?siCalc():null;
+  const barH=`<div class="ds-bar"><div class="ds-barl"><label class="ds-date"><span>Tanggal</span><input type="date" id="siD" value="${esc(SI.day||todayWib())}" aria-label="Tanggal laporan"></label>${trSeg('siper',[['1','1 hari'],['7','7 hari'],['30','30 hari']],SI.per)}</div>
+    <div class="ds-barr"><button id="siR" class="ds-b pri">Muat ulang</button><details class="ds-dd" id="siDd"><summary class="ds-b">Menu</summary><div class="ds-ddp"><button type="button" id="siL">Salin link form</button><button type="button" id="siX">Unduh Excel</button><button type="button" id="siP">Unduh PDF</button><button type="button" id="siS">Pengaturan</button></div></details></div></div>`;
   el.innerHTML=`<div class="sechead"><div><div class="eyebrow">Daily Report Sales Internal Starlite</div><h2 class="big">Daily Report Internal Sales Starlite FTTH</h2></div>
     </div>
-    <div class="ds-bar"><div class="ds-barl"><label class="ds-date"><span>Tanggal</span><input type="date" id="siD" value="${esc(SI.day||todayWib())}" aria-label="Tanggal laporan"></label>${trSeg('siper',[['1','1 hari'],['7','7 hari'],['30','30 hari']],SI.per)}</div>
-    <div class="ds-barr"><button id="siR" class="ds-b pri">Muat ulang</button><details class="ds-dd" id="siDd"><summary class="ds-b">Menu</summary><div class="ds-ddp"><button type="button" id="siL">Salin link form</button><button type="button" id="siX">Unduh Excel</button><button type="button" id="siP">Unduh PDF</button><button type="button" id="siS">Pengaturan</button></div></details></div></div>
+    ${C?'':barH}
     ${SI.share?siShare():''}
     ${SI.demo?'<p class="note"><b>Mode demo.</b> Web App sales belum diatur, data dibaca dari form sales demo di browser ini. Buka Pengaturan untuk mengisi alamat Web App dan ADMIN_KEY.</p>':''}
     ${SI.need?'<p class="note"><b>Masukkan ADMIN_KEY sekali di browser ini.</b> Salin nilai <b>ADMIN_KEY</b> dari Apps Script Daily Report Sales (Project Settings &gt; Script properties), tempel di kolom ADMIN_KEY di bawah, lalu klik <b>Simpan &amp; muat</b>. Kunci tersimpan di browser ini, jadi tidak perlu diisi lagi.</p>':''}
     ${SI.set||SI.err||SI.need?siSet():''}
     ${SI.err?`<p class="note"><b>Data tidak bisa dimuat.</b> ${esc(SI.err)}${/kunci admin/i.test(SI.err)?' Periksa ADMIN_KEY di kolom atas: salin ulang dari Script properties tanpa spasi, lalu klik Simpan &amp; muat.':''}</p>`:''}
-    ${!C?(SI.err||SI.need?'':'<section class="card"><p class="wo-mut">Memuat laporan sales internal…</p></section>'):siMapCard(C)+siSRank(C)+siS1(C)+siS3(C)+siS4(C)}
+    ${!C?(SI.err||SI.need?'':'<section class="card"><p class="wo-mut">Memuat laporan sales internal…</p></section>'):siMapCard(C)+barH+siSRank(C)+siS1(C)+siSales(C)+siQual(C)}
     <p class="note"><b>Catatan.</b> Laporan diisi sales internal melalui form <b>sales.html</b>: check-in pagi (selfie, foto tempat kerja, mitra & stasiun, analisa WO), lalu laporan lengkap dan check-out. Data WO dan achievement di form diambil otomatis dari database per mitra dan stasiun yang dipilih. Foto tersimpan di Google Drive akun laporan sales.</p>`;
   window.scrollTo(0,y);
   const sc=(s,fn)=>el.querySelectorAll(s).forEach(fn);
@@ -8119,7 +8182,77 @@ const SI_RP_CSS=`.rp-an{border:1.5px solid #c7d6f7;background:#f5f8ff;border-rad
 .rp-t th,.rp-t td{border:1px solid #dde2e9;padding:6px 8px;text-align:left;vertical-align:top}
 .rp-t th{background:#f3f5f9;font-size:11.5px}
 .rp-t td.n{font-weight:700}
-.rp-sub{margin:10px 0 2px;font-size:13px;font-weight:700}\n.si-tiles.rp-k{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}\n.rp-rows{margin-top:4px;border:1px solid #dde2e9;border-radius:8px;overflow:hidden;background:#fff}\n.rp-r{display:grid;grid-template-columns:minmax(92px,32%) 1fr;gap:0;padding:0;border-bottom:1px solid #dde2e9;font-size:12.5px;line-height:1.45}\n.rp-r span{color:#475569;font-weight:600;background:#f3f5f9;padding:5px 9px;border-right:1px solid #dde2e9}\n.rp-r div{padding:5px 9px;min-width:0;overflow-wrap:anywhere}\n.rp-r:last-child{border-bottom:0}\n.rp-ag{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:start;margin:4px 0}\n.rp-ag .rp-t{margin:0}.rp-t th.rp-agt{background:#e6edfb;color:#12306b;height:34px;vertical-align:middle}.rp-t .c{text-align:center}\n@media(max-width:560px){.rp-ag{grid-template-columns:1fr}}\n.tlh{display:flex;flex-wrap:wrap;row-gap:12px;padding:2px 0 10px;margin:4px 0 8px;scrollbar-width:thin}\n.tlh-i{position:relative;flex:1 0 116px;min-width:116px;padding:0 6px;text-align:center}\n.tlh-i::before{content:'';position:absolute;top:30px;left:0;right:0;height:3px;background:#cbd5e1}\n.tlh-i:first-child::before{left:50%}.tlh-i:last-child::before{right:50%}.tlh-i:only-child::before{display:none}\n.tlh-dot{position:absolute;top:20px;left:50%;margin-left:-12px;width:24px;height:24px;border:2px solid var(--c);border-radius:50%;background:#fff;z-index:1}.tlh-dot i{position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--c)}\n.tlh-t{font-weight:800;font-size:14px;color:var(--c);height:22px;line-height:22px}\n.tlh-b{margin-top:26px}.tlh-b b{display:block;font-size:12px;line-height:1.3}.tlh-d{color:#475569;font-size:11px;line-height:1.35;margin-top:2px}\n.tlh-g{display:inline-block;margin-top:4px;font-size:10px;font-weight:700;color:#6b7589;background:#f1f4f9;border-radius:999px;padding:0 8px}`;
+.rp-sub{margin:10px 0 2px;font-size:13px;font-weight:700}\n.si-tiles.rp-k{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}\n.rp-rows{margin-top:4px;border:1px solid #dde2e9;border-radius:8px;overflow:hidden;background:#fff}\n.rp-r{display:grid;grid-template-columns:minmax(92px,32%) 1fr;gap:0;padding:0;border-bottom:1px solid #dde2e9;font-size:12.5px;line-height:1.45}\n.rp-r span{color:#475569;font-weight:600;background:#f3f5f9;padding:5px 9px;border-right:1px solid #dde2e9}\n.rp-r div{padding:5px 9px;min-width:0;overflow-wrap:anywhere}\n.rp-r:last-child{border-bottom:0}\n.rp-ag{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:start;margin:4px 0}\n.rp-ag .rp-t{margin:0}.rp-t th.rp-agt{background:#e6edfb;color:#12306b;height:34px;vertical-align:middle}.rp-t .c{text-align:center}\n@media(max-width:560px){.rp-ag{grid-template-columns:1fr}}\n.tlh{display:flex;flex-wrap:wrap;row-gap:12px;padding:2px 0 10px;margin:4px 0 8px;scrollbar-width:thin}\n.tlh-i{position:relative;flex:1 0 116px;min-width:116px;padding:0 6px;text-align:center}\n.tlh-i::before{content:'';position:absolute;top:30px;left:0;right:0;height:3px;background:#cbd5e1}\n.tlh-i:first-child::before{left:50%}.tlh-i:last-child::before{right:50%}.tlh-i:only-child::before{display:none}\n.tlh-dot{position:absolute;top:20px;left:50%;margin-left:-12px;width:24px;height:24px;border:2px solid var(--c);border-radius:50%;background:#fff;z-index:1}.tlh-dot i{position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--c)}\n.tlh-t{font-weight:800;font-size:14px;color:var(--c);height:22px;line-height:22px}\n.tlh-b{margin-top:26px}.tlh-b b{display:block;font-size:12px;line-height:1.3}.tlh-d{color:#475569;font-size:11px;line-height:1.35;margin-top:2px}\n.tlh-g{display:inline-block;margin-top:4px;font-size:10px;font-weight:700;color:#6b7589;background:#f1f4f9;border-radius:999px;padding:0 8px}.sa-gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-top:10px}.sa-g{border:1.5px solid #c3ccdb;border-radius:12px;padding:12px 14px;background:#fff}.sa-g.kr{border-color:#e7a29b;background:#fffafa}
+.sa-rgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}.sa-rgs .sa-rc{border:1.5px solid #dfe5f0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;background:#fff}.sa-rh{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:1px}.sa-rh b{font-size:15px}.sa-rh:hover b{color:#1d4ed8}.sa-rh span{font-size:12px;color:#7a8499}.sa-rh em{font-style:normal;color:#b42318;font-weight:700}.sa-rl{display:grid;grid-template-columns:1fr 34px;grid-template-rows:auto auto;gap:2px 8px;border:0;background:none;padding:3px 4px;border-radius:8px;cursor:pointer;font:inherit;color:inherit;text-align:left}.sa-rl:hover{background:#f1f5fb}.sa-rn{font-weight:600;font-size:12.5px;grid-column:1}.sa-rl b{grid-row:1/3;grid-column:2;text-align:right;align-self:center;font-size:15px}.sa-rl .sa-tr{grid-column:1;height:10px}
+.sa-cg{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.sa-cg .sa-cs{margin:0;min-width:0}.sa-cg .sa-ch1{flex-direction:column;gap:5px}@media(max-width:760px){.sa-cg{grid-template-columns:1fr}}
+.sa-gb{border:1.5px solid #c3ccdb;background:#fff;color:#475569;border-radius:8px;width:28px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.sa-gb:hover{color:#1d4ed8;border-color:#1d4ed8}
+.sa-gp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#f4f7fc;border-radius:10px;padding:8px;margin:6px 0}.sa-gp[hidden]{display:none}.sa-gp select,.sa-gp input{min-width:0;flex:1 1 140px;padding:6px 8px;border:1.5px solid #c3ccdb;border-radius:8px;font:inherit}.sa-gm{flex-basis:100%;color:#7a8499}
+.sa-rkb{border:1.5px solid #f3b7b0;background:#fff5f4;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:5px}.sa-rk2{margin-top:4px;display:inline-block}.sa-gt{display:block}
+#mgFu[hidden],.tb-g[hidden],.mg[data-off],.mg[data-fulock][hidden]{display:none!important}.menu-bottom .fu-lbl{font-size:11.5px;opacity:.75}.sa-mgrid,.sa-fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.sa-mc,.sa-fc{position:relative;background:#fff;border:1.5px solid #dfe5f0;border-radius:14px;padding:12px 14px 12px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden}
+.sa-mc{cursor:pointer;transition:box-shadow .15s,border-color .15s}.sa-mc:hover,.sa-mc:focus-visible{border-color:#1d4ed8;box-shadow:0 4px 14px rgba(29,78,216,.12);outline:none}
+.sa-mc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#d97706}.sa-mc.es::before{background:#b42318}
+.sa-mh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sa-mn{min-width:0}.sa-mn b{display:block;font-size:14px;line-height:1.25}.sa-mn small{color:#7a8499;font-size:12px}
+.sa-sc{flex:none;min-width:34px;height:34px;border-radius:10px;background:#f1f5fb;color:#0f1b3d;font:800 15px system-ui;display:flex;align-items:center;justify-content:center}.sa-mc.es .sa-sc{background:#fde8e6;color:#b42318}
+.sa-ms{display:flex;flex-wrap:wrap;gap:5px}.sa-ms span{font-size:11.5px;background:#eef1f6;color:#475569;border-radius:99px;padding:2px 9px}.sa-ms .mo{background:none;color:#7a8499}
+.sa-mk{display:flex;flex-direction:column;gap:3px;border-top:1px solid #eef1f6;padding-top:8px}.sa-mk .sa-gi{font-size:12.5px}
+.sa-mf{display:flex;justify-content:space-between;color:#475569;font-size:12.5px;font-weight:600}.sa-mf i{font-style:normal;color:#1d4ed8}.sa-mr{display:flex;gap:5px;flex-wrap:wrap}
+.sa-fk{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;font-weight:600;color:#475569}.sa-fk .bad{color:#b42318}
+.sa-fl3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.sa-fl3 li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.4}.sa-lt{min-width:0}.sa-lt em{font-style:normal;font-weight:700;color:#0f1b3d}.sa-fl3 .sa-dl,.sa-fl3 .sa-tg{flex:none;min-width:66px;text-align:center}
+.sa-dt summary{cursor:pointer;color:#1d4ed8;font-size:12.5px;font-weight:600;margin:2px 0 6px}
+.sa-two{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}.sa-two.sa-cols{gap:16px 22px}.sa-two>div{min-width:0}.sa-two.sa-fl3{display:grid}
+.sa-dl.ok{background:#e6f6ec;color:#15803d}.sa-sm{display:block}.sx-tn{display:block;font-size:12px;color:#33415c;margin-top:2px}
+.sx-b{display:grid;grid-template-columns:128px 1fr 42px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}.sx-b small{grid-column:1/-1;color:#7a8499;margin-top:-3px;font-size:11.5px}.sx-b b{text-align:right}
+.sx-tr{height:9px;border-radius:99px;background:#eef1f6;overflow:hidden;display:block}.sx-tr i{display:block;height:100%;border-radius:99px}
+.sx-stk{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#eef1f6;margin:6px 0}.sx-stk i{display:block;height:100%}
+.sx-lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#475569;margin-bottom:10px}.sx-lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.sx-g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.sx-r{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:12.5px;padding:5px 0;border-bottom:1px solid #eef1f6}.sx-r small{grid-column:1/-1;color:#7a8499;font-size:11.5px}
+.sx-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}.sx-p{border:1.5px solid #dfe5f0;border-radius:14px;padding:12px 14px;min-width:0}.sx-p h3{font-size:14px;margin:0 0 8px}.sx-w{margin:8px 0}
+@media(max-width:760px){.sa-two{grid-template-columns:1fr}.sx-b{grid-template-columns:110px 1fr 40px}}
+button.sa-kc{font:inherit;cursor:pointer;color:inherit}[data-sxp]{cursor:pointer}[data-sxp]:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+button.sa-kc:hover,.sx-b[data-sxp]:hover{background:#eef4ff}.sa-fl3 li[data-sxp]{padding:6px 8px;margin:0 -8px;border-radius:8px}.sa-fl3 li[data-sxp]:hover,.sa-xl tbody tr[data-sxp]:hover{background:#eef4ff}
+.sx-hb{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;cursor:pointer;font-weight:800;font-size:14px}.sx-hb em{font-style:normal;font-weight:600;font-size:12px;color:#1d4ed8}.sx-hb:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.sx-ks td:first-child{min-width:0!important}.sx-ks td:nth-child(2){min-width:130px}.sx-ks td:nth-child(3){min-width:200px}.sx-ks .btn{white-space:nowrap;padding:4px 10px;min-height:30px}.sx-bw{grid-template-columns:230px 1fr 52px}.sx-bw .sx-tr{height:12px}.sx-stkb{display:flex;height:100%}.sx-stkb i{border-radius:0!important}.sx-b[data-sxp]{cursor:pointer}.sx-ag{margin:8px 0 12px;padding:8px 10px;border:1px solid #e3e8f2;border-radius:12px;cursor:pointer}.sx-ag:hover{background:#eef4ff}.sx-ag>b{display:block;margin-bottom:4px}@media(max-width:760px){.sx-bw{grid-template-columns:120px 1fr 44px}}
+.sx-bul{margin:8px 0 12px;padding-left:20px}.sx-bul li{margin:4px 0;line-height:1.5}.sx-sn{display:block;font-size:12.5px;line-height:1.4}.sx-tx{min-width:220px}.ks-tb{max-width:720px;margin:12px auto 0;text-align:right}.sx-w2 td:first-child{min-width:150px}.sx-w2 th{white-space:normal!important}.sx-b2{min-width:100px}.sx-b{border-radius:8px;padding:2px 4px;margin:3px -4px}.sx-b2{grid-template-columns:1fr 40px;margin:0}
+.sa-h3.sx-dn{color:#b42318;margin-top:14px}.sa-h3.sx-up{color:#15803d;margin-top:16px}.sa-h3 small{color:#7a8499;font-weight:600}
+.sa-xl tr.sx-dn td:first-child{box-shadow:inset 4px 0 0 #b42318}.sa-xl tr.sx-up td:first-child{box-shadow:inset 4px 0 0 #15803d}.sa-xl tr.sx-tot td{background:#eef2f9;border-top:2px solid #c3ccdb}
+.sa-xl small.sa-sm{font-weight:400}
+.sa-sq{display:flex;gap:10px;flex-wrap:wrap}.sa-sq input{flex:1 1 240px;max-width:none}.sa-sq select{flex:0 1 200px;padding:8px 12px;border:1.5px solid #c3ccdb;border-radius:10px;font:inherit;background:#fff}
+.sa-xl{width:100%;border-collapse:collapse;table-layout:auto}.sa-xl th,.sa-xl td{border:1px solid #dfe5f0;padding:7px 9px;vertical-align:top;font-size:12.5px}.sa-xl thead th{background:#eef2f9;color:#33415c;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;position:sticky;top:0}
+.sa-xl tbody tr{cursor:pointer}.sa-xl tbody tr:nth-child(even){background:#fafbfd}.sa-xl tbody tr:hover,.sa-xl tbody tr:focus-visible{background:#eef4ff;outline:none}
+.sa-xl td.c,.sa-xl th.c{text-align:center;white-space:nowrap}.sa-xl .sa-tm b{display:block;font-size:13px}.sa-more{color:#7a8499}.sa-xl .sa-sc{display:inline-flex;min-width:30px;height:28px;font-size:13.5px}
+.sa-xl tr.sa-es td:first-child{box-shadow:inset 4px 0 0 #b42318}.sa-xl tr.sa-fl td:first-child{box-shadow:inset 4px 0 0 #d97706}.sa-xl .sa-gi{gap:12px}
+.sa-kv{border-top:1px dashed #dfe5f0;padding-top:8px;display:flex;flex-direction:column;gap:4px}.sa-kvh{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.sa-kvh em{font-style:normal;font-weight:700;font-size:12px;color:#33415c}.sa-kvh small{color:#7a8499;font-size:11.5px}
+.sa-kvr{display:grid;grid-template-columns:54px 1fr;gap:6px;font-size:12.5px;line-height:1.4}.sa-kvr b{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#b42318;padding-top:1px}.sa-kvr.sl b{color:#15803d}.sa-kvr i{color:#98a2b3}
+.sa-mn small b{display:inline;font-size:inherit}.sa-mn .bad{color:#b42318}
+.sa-sq{margin:4px 0 10px}.sa-sq input{width:100%;max-width:380px;padding:8px 12px;border:1.5px solid #c3ccdb;border-radius:10px;font:inherit}
+.sa-t tr.sa-es td:first-child{box-shadow:inset 4px 0 0 #b42318}.sa-t tr.sa-fl td:first-child{box-shadow:inset 4px 0 0 #d97706}
+.sa-gi{display:flex;justify-content:space-between;gap:8px;padding:1px 0;font-size:12.5px}.sa-gi span{font-weight:600}.sa-gi b{color:#475569}.sa-gi:first-child span{color:#0f1b3d}.sa-gi:not(:first-child) span{font-weight:500;color:#475569}
+.sa-kcs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sa-kc{display:inline-flex;align-items:baseline;gap:6px;padding:6px 11px;border-radius:99px;background:#f4f7fc;border:1.5px solid color-mix(in srgb,var(--c) 35%,#fff);font-size:12.5px}.sa-kc b{font-size:17px;color:var(--c)}
+.sa-bk{margin:0 0 10px}.sa-fw{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sa-fw>div{min-width:0}.sa-h3{font-size:13.5px;margin:6px 0}
+.sa-fl2{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:7px}.sa-fl2 li{display:flex;gap:9px;align-items:flex-start;border-bottom:1px solid #eef1f6;padding-bottom:7px}.sa-fl2 li>div{min-width:0}.sa-fl2 small{display:block;color:#7a8499}
+.sa-dl{flex:none;min-width:74px;text-align:center;font-weight:700;font-size:11.5px;background:#eef4ff;color:#1d4ed8;border-radius:8px;padding:3px 6px}.sa-dl.bad{background:#fde8e6;color:#b42318}
+@media(max-width:760px){.sa-fw{grid-template-columns:1fr}}
+.sa-rk{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.sa-rr{display:grid;grid-template-columns:28px minmax(150px,1.1fr) 2fr 38px 48px;align-items:center;gap:10px;width:100%;border:0;background:none;padding:5px 6px;border-radius:10px;font:inherit;color:inherit;cursor:pointer;text-align:left}.sa-rr:hover{background:#f1f5fb}.sa-no{width:26px;height:26px;border-radius:50%;color:#fff;font:800 12px system-ui;display:flex;align-items:center;justify-content:center}.sa-nm{font-weight:700}.sa-nm em{display:block;font:600 11px system-ui;color:#b42318;font-style:normal}.sa-tr{height:16px;background:#eef1f6;border-radius:99px;overflow:hidden}.sa-tr i{display:block;height:100%;border-radius:99px}.sa-rr b{text-align:right;font-size:15px}.sa-rr small{color:#7a8499;text-align:right}@media(max-width:640px){.sa-rr{grid-template-columns:26px 1fr 34px 42px}.sa-tr{grid-column:2/5;order:5}}
+.sa-sb{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;margin:8px 0 12px}.sa-sg{border:0;padding:0;cursor:pointer;min-width:4px;color:#fff;font:800 12px system-ui;display:flex;align-items:center;justify-content:center}.sa-sg:hover{filter:brightness(1.12)}
+.sa-lgd{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 14px}.sa-li{display:flex;align-items:center;gap:7px;border:0;background:none;padding:4px 2px;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:6px}.sa-li:hover{background:#f1f5fb}.sa-li i{width:11px;height:11px;border-radius:3px;flex:none}.sa-li span{flex:1}.sa-li small{color:#7a8499}
+.sa-ex-b{grid-column:1/-1;text-align:center;margin:4px 0}
+.sa-gh{display:flex;align-items:center;gap:8px}.sa-gh b{font-size:14px;flex:1}.sa-n{font-size:20px;font-weight:800;color:#12306b}.sa-bar{height:6px;background:#eef1f6;border-radius:999px;margin:6px 0 8px;overflow:hidden}.sa-bar i{display:block;height:100%;background:#1d4ed8;border-radius:999px}.sa-g.kr .sa-bar i{background:#b42318}
+.sa-m{font-size:12px;color:#475569;line-height:1.5;margin:2px 0}.sa-ev{font-size:12.5px;background:#eef4ff;border-radius:8px;padding:6px 9px;margin:8px 0}.sa-ex{list-style:none;margin:6px 0 0;padding:0}.sa-ex li{border-top:1px solid #e6eaf2;padding:6px 0;font-size:12.5px;line-height:1.45}.sa-ex small,.sa-sm{display:block;color:#7a8499;font-size:11px}
+.sa-lk{border:0;background:none;padding:0;font:inherit;color:#12306b;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#b9c8ee}.sa-lk:hover{color:#1d4ed8}
+.sa-tg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;background:#eef1f5;color:#475569}.sa-tg.bad{background:#fdecea;color:#b42318}.sa-tg.mid{background:#fdf3e4;color:#b45309}.sa-ch{display:inline-block;font-size:11px;background:#f1f4f9;color:#475569;border-radius:6px;padding:1px 7px;margin:1px 3px 1px 0}
+.sa-t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}.sa-t th,.sa-t td{border:1px solid #dde2e9;padding:6px 8px;text-align:left;vertical-align:top}.sa-t th{background:#f3f5f9;font-size:11.5px}.sa-t td.n,.sa-t th.n{text-align:center}.sa-t td,.sa-t th{white-space:normal}.sa-st{max-width:150px;word-break:break-word}.sa-t td:nth-child(5){min-width:200px;max-width:300px}
+.sa-rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}.sa-rc{border:1px solid #dde2e9;border-radius:10px;padding:10px 12px}.sa-rc small{display:block;color:#7a8499;font-size:11.5px;margin-bottom:4px}.sa-rc ol{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55}
+.sa-gh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.sa-gh:hover b{color:#1d4ed8}
+.sa-g{display:flex;flex-direction:column}.sa-fu{font-size:12.5px;background:#eef4ff;border-radius:8px;padding:6px 9px;margin:6px 0;line-height:1.45}
+.sa-ex li{display:flex;flex-direction:column;gap:1px}.sa-ex li span{color:#475569}.sa-ex .sa-lk{text-decoration:none}.sa-ex .sa-lk b{text-decoration:underline;text-decoration-color:#b9c8ee}
+.sa-pr{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap;align-items:center}
+.sa-ph{width:var(--s,74px);height:var(--s,74px);border:1.5px solid #c3ccdb;border-radius:8px;padding:0;overflow:hidden;background:#eef1f6;cursor:zoom-in;flex:none}.sa-ph img{width:100%;height:100%;object-fit:cover;display:block}.sa-ph.x{cursor:default}.sa-ph.x img{display:none}.sa-ph.x::after{content:'foto';font-size:10px;color:#7a8499}
+.sa-more{width:64px;height:64px;border:1.5px dashed #93a9e6;border-radius:8px;background:#f7f9ff;color:#1d4ed8;font-weight:800;cursor:pointer}
+.sa-cl{cursor:pointer}.sa-cl:hover{outline:2px solid #1d4ed8;outline-offset:-2px}
+.sa-cs{border:1.5px solid #c3ccdb;border-radius:12px;padding:12px 14px;margin-bottom:12px;background:#fff}.sa-ch1{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}.sa-tags{display:flex;gap:5px;flex-wrap:wrap}
+.sa-tx{margin:8px 0;font-size:13.5px;line-height:1.55;white-space:pre-line}.sa-pg{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}.sa-pg small{display:block;font-size:11px;color:#7a8499;margin-top:2px}
+.tlh-g.km{background:#e0f2fe;color:#075985;margin-left:4px}.tlh-tot{margin-left:10px;font-size:11.5px;font-weight:600;color:#075985;background:#e0f2fe;border-radius:999px;padding:2px 10px}.tlh-tot i{font-weight:400;font-style:normal;color:#4b6a85}`;
 const SI_PRINT_CSS=`@page{size:A4;margin:12mm}
 *{box-sizing:border-box}
 body{margin:0;font:12px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:#0f1b3d;background:#fff}
@@ -8221,27 +8354,478 @@ function siWoTable(sn,ag){
 /* garis waktu kegiatan sepanjang hari: check-in, tiap visit, check-out */
 const SI_RV={ya:['Terlaksana','ok'],sebagian:['Sebagian','mid'],tidak:['Tidak terlaksana','no']};
 const SI_STEPN=['Absensi & rencana','Briefing','Achievement','Visit lapangan','Issue & evaluasi','Review rencana & penutup'];
+/* ================== SURAT KESEPAKATAN / KOMITMEN (dipakai bersama form sales dan dashboard) ================== */
+const KS_CSS='<style>.ks-paper{background:#fff;color:#111;font:14px/1.6 Georgia,"Times New Roman",serif;max-width:720px;margin:0 auto;padding:34px 40px;border:1px solid #cfd6e4;border-radius:6px;box-shadow:0 2px 10px rgba(15,27,61,.08)}.ks-paper h2{margin:0;text-align:center;font-size:17px;letter-spacing:.06em;text-transform:uppercase}.ks-no{text-align:center;color:#444;margin:2px 0 16px;font-size:13px}.ks-paper p{margin:8px 0}.ks-pt{border-collapse:collapse;margin:4px 0 10px 8px}.ks-pt td{padding:1px 10px 1px 0;vertical-align:top;font-size:14px}.ks-pt td:first-child{width:92px;color:#333}.ks-ol{margin:6px 0 10px;padding-left:24px}.ks-ol li{margin:5px 0}.ks-ol li.hi{background:#fff4c2;border-radius:3px;padding:1px 4px}.ks-sub{font-weight:700;margin:12px 0 2px}.ks-sg{display:flex;gap:24px;margin-top:22px}.ks-sg>div{flex:1;text-align:center;font-size:13.5px}.ks-sg .bx{height:92px;border-bottom:1px solid #111;margin:6px 8px 4px;display:flex;align-items:flex-end;justify-content:center}.ks-sg .bx img{max-width:100%;max-height:88px}.ks-sg small{display:block;color:#555;font-size:12px}.ks-ft{margin-top:14px;font-size:11.5px;color:#666;text-align:center}@media (max-width:560px){.ks-paper{padding:20px 16px}.ks-sg{gap:10px}}@media print{.ks-paper{border:0;box-shadow:none;padding:0;max-width:none}}</style>';
+function ksE(s){return String(s==null?'':s).trim().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function ksTgl(d){try{return new Date(d+'T00:00:00Z').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(e){return d}}
+function ksNo(r){const d=String(r.tanggal||'').replace(/-/g,''),h=String(r.hp||'').slice(-4),m=String(r.mitra||'').split(/[^A-Za-z0-9]+/).filter(Boolean).map(w=>w[0]).join('').toUpperCase().slice(0,5);return 'KSP/'+d+'/'+h+'/'+(m||'MITRA')}
+function ksStat(r){const t=((r.kantor||{}).ttd)||{};const a=!!t.sales,b=!!t.pic;return {s:a,p:b,k:a&&b?'lengkap':a||b?'sebagian':'belum'}}
+/* hi = indeks poin yang disorot (opsional) */
+function ksSurat(r,hi){
+  const k=r.kantor||{},t=k.ttd||{},P=a=>(a||[]).map(s=>String(s||'').replace(/\s+/g,' ').trim()).filter(Boolean);
+  const sp=P(k.sepakat),ag=P(k.agenda),kd=P(k.kendala);
+  const lok=[r.mitra,r.stasiun].filter(Boolean).join(' - ')+(r.region||r.regional?' ('+(r.region||r.regional)+')':'');
+  const sg=(lbl,sub,nm,jb,img,at)=>`<div><div>${ksE(lbl)}</div><small>${ksE(sub)}</small><div class="bx">${img?`<img src="${ksE(img)}" alt="Tanda tangan ${ksE(lbl)}">`:''}</div><b>${ksE(nm||'.....................')}</b>${jb?`<small>${ksE(jb)}</small>`:''}<small>${img&&at?'Ditandatangani '+ksE(String(at).slice(0,10)):'Belum ditandatangani'}</small></div>`;
+  return KS_CSS+`<div class="ks-paper"><h2>Surat Kesepakatan dan Komitmen</h2><div class="ks-no">Nomor: ${ksE(ksNo(r))}</div>
+  <p>Pada hari ${ksE(ksTgl(r.tanggal))}, bertempat di kantor ${ksE(lok||'mitra')}, kami yang bertanda tangan di bawah ini:</p>
+  <table class="ks-pt"><tr><td>Pihak Pertama</td><td>:</td><td><b>${ksE(r.nama||'-')}</b>${r.jabatan?', '+ksE(r.jabatan):''}, sales internal</td></tr>
+  <tr><td>Pihak Kedua</td><td>:</td><td><b>${ksE(k.pic||'-')}</b>${k.jab_pic?', '+ksE(k.jab_pic):''}, mewakili ${ksE(r.mitra||'mitra')}</td></tr></table>
+  ${ag.length?`<div class="ks-sub">Hal yang dibahas</div><ol class="ks-ol">${ag.map(x=>`<li>${ksE(x)}</li>`).join('')}</ol>`:''}
+  ${kd.length?`<div class="ks-sub">Kendala yang disampaikan mitra</div><ol class="ks-ol">${kd.map(x=>`<li>${ksE(x)}</li>`).join('')}</ol>`:''}
+  <div class="ks-sub">Kesepakatan dan komitmen</div>
+  ${sp.length?`<ol class="ks-ol">${sp.map((x,i)=>`<li${hi===i?' class="hi"':''}>${ksE(x)}</li>`).join('')}</ol>`:'<p><i>Belum ada kesepakatan yang ditulis.</i></p>'}
+  <p>Demikian surat kesepakatan dan komitmen ini dibuat dengan sebenarnya untuk dilaksanakan oleh kedua belah pihak. Pelaksanaannya akan ditinjau pada kunjungan berikutnya.</p>
+  <div class="ks-sg">${sg('Pihak Pertama','Sales internal',r.nama,r.jabatan,t.sales,t.at)}${sg('Pihak Kedua','PIC mitra',k.pic,k.jab_pic,t.pic,t.at)}</div>
+  <div class="ks-ft">Dibuat dari laporan kunjungan ${ksE(fmtD(r.tanggal))} &middot; ${ksE(ksNo(r))}</div></div>`;
+}
+function ksPrint(el){
+  const w=window.open('','_blank');if(!w){alert('Pop up dicegah browser. Izinkan pop up untuk mencetak.');return}
+  w.document.write('<!doctype html><meta charset="utf-8"><title>Surat Kesepakatan</title><body style="margin:20px;background:#fff">'+el.innerHTML+'<script>onload=function(){setTimeout(function(){print()},300)}<\/script>');w.document.close();
+}
+
+/* nama sales yang pernah mengunjungi tiap mitra (untuk kolom "Sales" di tabel) */
+function sxSalesMap(){const rs=(SI.data&&SI.data.reports)||[];if(SX.smS===rs&&SX.sm)return SX.sm;const m=new Map();rs.forEach(r=>{if(!r.mitra||!r.nama)return;const s=m.get(r.mitra)||new Map();s.set(String(r.hp||r.nama).replace(/\D/g,'')||r.nama,r.nama);m.set(r.mitra,s)});SX.smS=rs;SX.sm=m;return m}
+function sxSalesTd(mi,M){const s=(M||sxSalesMap()).get(mi);return s&&s.size?[...s.values()].map(n=>`<span class="sx-sn">${esc(n)}</span>`).join(''):'-'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rkall]');if(b){SI.rkAll=!SI.rkAll;renderSi()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ksprint2]');if(b){const p=document.getElementById('ksPaper');if(p)ksPrint(p)}});
+
+/* ================== INFORMASI TAMBAHAN DARI LAPORAN SALES (kesepakatan, tren, penawaran per sales, cakupan, kepatuhan, lokasi, mitra berulang) ================== */
+const sxUp=s=>String(s||'').trim().toUpperCase();
+const sxReg=r=>sxUp(r.region||r.regional)||'-';
+const sxDays=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/864e5);
+const sxPc=(n,t)=>t?Math.round(n/t*100):0;
+const sxN=v=>(Math.round(v*10)/10).toLocaleString('id-ID');
+const sxByDate=(a,b)=>a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:0;
+const SX={pop:{},n:0};
+const sxKey=f=>{const k='p'+(++SX.n);SX.pop[k]=f;return k};
+const sxA=k=>`data-sxp="${k}" role="button" tabindex="0"`;
+const sxChip=(l,v,c,k)=>k?`<button type="button" class="sa-kc" style="--c:${c}" ${sxA(k)}><b>${nf(v)}</b>${esc(l)}</button>`:`<span class="sa-kc" style="--c:${c}"><b>${nf(v)}</b>${esc(l)}</span>`;
+const sxSec=(t,sub,body)=>`<section class="card rg-sec ds-sec"><div class="lg-hd"><div><h2>${t}</h2>${sub?`<p>${sub}</p>`:''}</div></div>${body}</section>`;
+const sxList=(rows,n,two)=>{const c=two?'sa-fl3 sa-two':'sa-fl3';return `<ul class="${c}">${rows.slice(0,n).join('')}</ul>${rows.length>n?`<details class="sa-dt"><summary>Lihat ${rows.length-n} lainnya</summary><ul class="${c}">${rows.slice(n).join('')}</ul></details>`:''}`};
+const sxBar=(l,n,t,c,k)=>`<div class="sx-b"${k?' '+sxA(k):''}><span>${l}</span><span class="sx-tr"><i style="width:${Math.max(n?3:0,sxPc(n,t))}%;background:${c}"></i></span><b>${sxPc(n,t)}%</b></div>`;
+const sxHead=(t,k)=>`<h3><button type="button" class="sx-hb" ${sxA(k)}><span>${t}</span><em>Lihat detail ›</em></button></h3>`;
+function sxShow(t,s,h){const el=siPopEl();$('siPT').textContent=t;$('siPS').innerHTML=s||'';$('siPP').hidden=true;$('siPB').innerHTML=h;$('siPB').querySelectorAll('[data-sxrep]').forEach(b=>b.onclick=e=>{e.stopPropagation();siPop(b.dataset.sxrep)});$('siPB').querySelectorAll('[data-saph]').forEach(b=>b.onclick=e=>{e.stopPropagation();siLightbox(saPhBig(b.dataset.saph),b.dataset.cap)});el.hidden=false;document.body.style.overflow='hidden';$('siPB').scrollTop=0}
+if(!window.__sxB){window.__sxB=1;
+  const go=e=>{const b=e.target.closest&&e.target.closest('[data-sxp]');if(!b||e.target.closest('a,[data-sxrep]'))return;const f=SX.pop[b.dataset.sxp];if(!f)return;e.preventDefault();f()};
+  document.addEventListener('click',go);
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-sxp]'))go(e)});
+}
+const sxTbl=(head,rows)=>`<div class="tw"><table class="sa-t sa-xl"><thead><tr>${head.map(h=>`<th${/^~/.test(h)?' class="c"':''}>${esc(h.replace(/^~/,''))}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const sxTbl2=(h,r)=>sxTbl(h,r).replace('<div class="tw">','<div class="tw sx-w2">');
+const sxRepRows=L=>sxTbl(['Tanggal','Sales','Mitra · stasiun','Status',''],L.map(r=>`<tr><td>${esc(fmtD(r.tanggal))}</td><td>${esc(r.nama||'-')}</td><td><b>${esc(r.mitra||'-')}</b><small class="sa-sm">${esc(r.stasiun||'')}</small></td><td>${siStatus(r)}</td><td><button type="button" class="btn sm sec" data-sxrep="${esc(r.id)}">Buka laporan</button></td></tr>`));
+const sxRepsOf=(C,m)=>C.reps.filter(r=>(r.mitra||'-')===m).sort((a,b)=>sxByDate(b,a));
+
+/* --- 1. kesepakatan dengan mitra yang belum ditindaklanjuti (menu Analisis) --- */
+function saSepakat(C){
+  SX.pop={};
+  const R=C.reps.filter(r=>r.tanggal<=C.day).slice().sort(sxByDate),O=[],SM=sxSalesMap(),cl=s=>String(s||'').replace(/\s+/g,' ').trim();
+  R.forEach(r=>{const ne=((r.kantor||{}).sepakat||[]).map(cl).filter(Boolean);ne.forEach((s,ix)=>{if(s.length<=3)return;
+    const nx=R.find(x=>x.mitra===r.mitra&&x.tanggal>r.tanggal);
+    O.push({m:r.mitra||'-',sta:r.stasiun||'',tgl:r.tanggal,s:r.nama||'',tx:s,age:sxDays(C.day,r.tanggal),nx:nx?nx.tanggal:'',r,ix})})});
+  const B=O.filter(x=>!x.nx).sort((a,b)=>b.age-a.age),late=B.filter(x=>x.age>14).length,signed=O.filter(x=>ksStat(x.r).k==='lengkap').length;
+  const kSur=x=>sxKey(()=>sxShow('Surat kesepakatan · '+x.m,`${esc(x.sta)} · disepakati ${esc(fmtD(x.tgl))} · ${esc(x.s)}`,`<div id="ksPaper">${ksSurat(x.r,x.ix)}</div><div class="ks-tb"><button type="button" class="btn sm" data-ksprint2>Cetak / simpan PDF</button></div>`));
+  const ttd=x=>{const s=ksStat(x.r);return s.k==='lengkap'?'<span class="sa-dl ok">Lengkap</span>':s.k==='sebagian'?'<span class="sa-dl">Sebagian</span>':'<span class="sa-dl" style="background:#f1f3f7;color:#667085">Belum</span>'};
+  const sBtn=x=>`<button type="button" class="btn sm sec" ${sxA(kSur(x))}>Surat</button>`;
+  const kAll=sxKey(()=>sxShow('Semua kesepakatan dengan mitra',`${nf(O.length)} kesepakatan · ${nf(B.length)} belum dikunjungi ulang · ${nf(signed)} bertanda tangan lengkap`,sxTbl(['~Umur','Mitra','Kesepakatan','Disepakati','Kunjungan ulang','~TTD','~Surat'],O.slice().sort((a,b)=>(a.nx?1:0)-(b.nx?1:0)||b.age-a.age).map(x=>`<tr><td class="c"><span class="sa-dl${!x.nx&&x.age>14?' bad':''}">${x.age} hari</span></td><td><b>${esc(x.m)}</b><small class="sa-sm">${esc(x.sta)}</small></td><td>${esc(x.tx)}</td><td>${esc(fmtD(x.tgl))}<small class="sa-sm">${esc(x.s)}</small></td><td>${x.nx?esc(fmtD(x.nx)):'<b style="color:#b42318">Belum</b>'}</td><td class="c">${ttd(x)}</td><td class="c">${sBtn(x)}</td></tr>`))));
+  const det=x=>sxKey(()=>{const mine=O.filter(y=>y.m===x.m).sort((a,b)=>b.tgl<a.tgl?-1:1);sxShow(x.m,`${esc(x.sta)} · ${nf(mine.length)} kesepakatan tercatat`,`<h4 class="rg-h4">Kesepakatan</h4><ul class="sa-fl3">${mine.map(y=>`<li><span class="sa-dl${!y.nx&&y.age>14?' bad':y.nx?' ok':''}">${y.nx?'sudah dicek':y.age+' hari'}</span><span class="sa-lt">${esc(y.tx)}<small class="sa-sm">${esc(fmtD(y.tgl))} · ${esc(y.s)}${y.nx?' · kunjungan ulang '+esc(fmtD(y.nx)):' · belum dikunjungi ulang'}</small></span>${sBtn(y)}</li>`).join('')}</ul><h4 class="rg-h4">Riwayat kunjungan</h4>${sxRepRows(sxRepsOf(C,x.m))}`)});
+  const tbl=L=>sxTbl2(['~Umur','Mitra · stasiun','Kesepakatan','Sales yang mengunjungi','Disepakati','~TTD','~Surat'],L.map(x=>`<tr ${sxA(det(x))}><td class="c"><span class="sa-dl${x.age>14?' bad':''}">${x.age} hari</span></td><td><b>${esc(x.m)}</b><small class="sa-sm">${esc(saClip(x.sta,40))}</small></td><td class="sx-tx">${esc(x.tx)}</td><td>${sxSalesTd(x.m,SM)}</td><td>${esc(fmtD(x.tgl))}<small class="sa-sm">${esc(x.s)}</small></td><td class="c">${ttd(x)}</td><td class="c">${sBtn(x)}</td></tr>`)).replace('sx-w2','sx-w2 sx-ks');
+  const body=B.length?tbl(B.slice(0,3))+(B.length>3?`<details class="sa-dt"><summary>Lihat ${B.length-3} lainnya</summary>${tbl(B.slice(3))}</details>`:''):`<p class="ds-empty">${O.length?'Semua kesepakatan sudah diikuti kunjungan ulang.':'Belum ada kesepakatan tercatat.'}</p>`;
+  return sxSec('Kesepakatan dengan mitra yang belum ditindaklanjuti','Dari review kantor mitra. Belum ditindaklanjuti = mitra belum dikunjungi lagi sejak kesepakatan dibuat. Klik baris untuk detail mitra, atau "Lihat surat" untuk surat kesepakatan yang bisa dicetak.',
+    `<div class="sa-kcs">${sxChip('kesepakatan tercatat',O.length,'#1d4ed8',kAll)}${sxChip('belum dikunjungi ulang',B.length,'#d97706',kAll)}${sxChip('lebih dari 14 hari',late,'#b42318',kAll)}${sxChip('sudah dikunjungi ulang',O.length-B.length,'#15803d',kAll)}${sxChip('tanda tangan lengkap',signed,'#0f766e',kAll)}</div>${body}`);
+}
+
+/* --- 2. tren antar kunjungan di mitra yang sama --- */
+function saTren(C){
+  const M=new Map();C.reps.filter(r=>r.tanggal<=C.day&&r.ach&&r.ach.auto).forEach(r=>{const a=M.get(r.mitra)||[];a.push(r);M.set(r.mitra,a)});
+  const T=[],sn=r=>((r.wo||{}).snap)||{};
+  M.forEach((a,m)=>{a.sort(sxByDate);const u=[];a.forEach(r=>{if(u.length&&u[u.length-1].tanggal===r.tanggal)u[u.length-1]=r;else u.push(r)});
+    if(u.length<2)return;const p=u[u.length-2],n=u[u.length-1],A=n.ach.auto,B=p.ach.auto;
+    const r0=+B.reg7||0,r1=+A.reg7||0,a0=+B.act7||0,a1=+A.act7||0;
+    T.push({m,reg:sxReg(n),n:u.length,all:u,p:p.tanggal,t:n.tanggal,r0,r1,a0,a1,w0:sn(p).wo,w1:sn(n).wo,d:(r1-r0)+(a1-a0)})});
+  const detail=x=>sxKey(()=>sxShow(x.m,`${esc(x.reg)} · ${x.n} kunjungan · ${x.d>0?'membaik':'memburuk'} dari ${esc(fmtD(x.p))} ke ${esc(fmtD(x.t))}`,sxTbl(['Tanggal','Sales','~Registrasi/hari','~Aktivasi/hari','~WO open','~WFP','~Suspend','Penyebab pencapaian'],x.all.slice().reverse().map(r=>{const A=r.ach.auto,s=sn(r);return `<tr><td>${esc(fmtD(r.tanggal))}</td><td>${esc(r.nama||'-')}</td><td class="c">${sxN(+A.reg7||0)}</td><td class="c">${sxN(+A.act7||0)}</td><td class="c">${s.wo!=null?nf(s.wo):'-'}</td><td class="c">${s.wfp!=null?nf(s.wfp):'-'}</td><td class="c">${s.sus!=null?nf(s.sus):'-'}</td><td>${esc((r.ach.penyebab||[]).join(', ')||'-')}<small class="sa-sm">${esc((r.ach.poin||[]).slice(0,3).join('; '))}</small></td></tr>`}))));
+  const tab=(L,cls)=>sxTbl2(['Mitra','Region','Sales yang mengunjungi','~Registrasi/hari','~Aktivasi/hari','~WO open','Periode kunjungan','~Tren'],L.map(x=>`<tr class="${cls}" ${sxA(detail(x))}><td><b>${esc(x.m)}</b><small class="sa-sm">${x.n} kunjungan</small></td><td>${esc(x.reg)}</td><td>${sxSalesTd(x.m)}</td><td class="c">${sxN(x.r0)} → <b>${sxN(x.r1)}</b></td><td class="c">${sxN(x.a0)} → <b>${sxN(x.a1)}</b></td><td class="c">${x.w0!=null&&x.w1!=null?`${nf(x.w0)} → <b>${nf(x.w1)}</b>`:'-'}</td><td>${esc(fmtD(x.p))} → ${esc(fmtD(x.t))}</td><td class="c"><span class="sa-dl ${x.d>0?'ok':'bad'}">${x.d>0?'▲ naik':'▼ turun'}</span></td></tr>`));
+  const blk=(t,L,cls,e)=>`<h3 class="sa-h3 ${cls}">${t} <small>(${L.length})</small></h3>${L.length?tab(L.slice(0,3),cls)+(L.length>3?`<details class="sa-dt"><summary>Lihat ${L.length-3} lainnya</summary>${tab(L.slice(3),cls)}</details>`:''):`<p class="ds-empty">${e}</p>`}`;
+  const bad=T.filter(x=>x.d<-0.3).sort((a,b)=>a.d-b.d),good=T.filter(x=>x.d>0.3).sort((a,b)=>b.d-a.d),flat=T.length-bad.length-good.length;
+  return sxSec('Tren mitra antar kunjungan','Kunjungan terakhir dibandingkan kunjungan sebelumnya di mitra yang sama (rata-rata 7 hari dari data pencapaian). Klik baris untuk riwayatnya.',
+    `<div class="sa-kcs">${sxChip('mitra dibandingkan',T.length,'#1d4ed8')}${sxChip('memburuk',bad.length,'#b42318')}${sxChip('membaik',good.length,'#15803d')}${sxChip('stabil',flat,'#475569')}</div>${T.length?blk('Memburuk',bad,'sx-dn','Tidak ada mitra yang memburuk.')+blk('Membaik',good,'sx-up','Belum ada mitra yang membaik.'):'<p class="ds-empty">Belum ada mitra dengan 2 kunjungan atau lebih.</p>'}`);
+}
+
+/* --- 4. grafik isolir dan dismantle (menu Analisis) --- */
+const saSnap=r=>((r.wo||{}).snap)||null;
+/* teks laporan yang menyinggung isolir / dismantle */
+function saTxts(C){
+  const out=[],cl=s=>String(s||'').replace(/\s+/g,' ').trim(),RX=/isolir|suspend|dismantle|\brtd\b|\bdis\b|tarik|cabut|churn|berhenti berlangganan|\bwfp\b|first payment|tunggak|tagih/i;
+  const add=(r,src,tx,force,f)=>{tx=cl(tx);if(tx.length>3&&(force||RX.test(tx)))out.push({tgl:r.tanggal,m:r.mitra||'-',sta:r.stasiun||'',s:r.nama||'',src,tx,f:saFt(f)})};
+  C.reps.filter(r=>r.tanggal<=C.day).forEach(r=>{
+    ((r.wo||{}).prior||[]).forEach(p=>{if(['iso','rtd','dis'].includes(p.item))add(r,'Rencana tindakan',p.tindakan,true)});
+    (r.issue||[]).forEach(x=>add(r,'Issue',(x.poin||[]).join('; ')+(x.lain?' ('+x.lain+')':''),false,x.foto));
+    (r.visit||[]).forEach(v=>{if(v.jenis==='temuan')add(r,'Temuan',(v.poin||[]).join('; '),false,v.fotos)});
+    const k=r.kantor||{};[['kendala','Kendala dari mitra'],['temuan','Temuan di kantor mitra'],['sepakat','Kesepakatan']].forEach(([f,l])=>(k[f]||[]).forEach(t=>add(r,l,t,false,k.fotos)));
+    ((r.ach||{}).poin||[]).forEach(t=>add(r,'Achievement',t));
+  });
+  ((SI.data&&SI.data.tl)||[]).forEach(x=>add({tanggal:String(x.tanggal).slice(0,10),mitra:x.mitra,stasiun:x.stasiun,nama:x.sales},'Tindak lanjut',(x.masalah||'')+' '+(x.solusi||'')));
+  return out;
+}
+const SA_ISO=[
+  ['Pelanggan belum membayar / sulit ditagih',/bayar|tagih|tunggak|invoice|payment|\bwfp\b|first payment|pembayaran/i],
+  ['Tim IKR / penarik perangkat kurang',/\bikr\b|teknisi|\bhc\b|tenaga|man ?power|\bsdm\b|kurang (tim|orang)|personel|tim (tarik|dismantle)/i],
+  ['Pelanggan tidak di tempat / menolak / pindah',/tidak (ada|di) (di )?(rumah|tempat|lokasi)|rumah kosong|menolak|tidak (bisa|mau|boleh) (ditarik|diakses|masuk)|pindah|ditolak|tidak (dapat )?dihubungi|tidak merespon|tidak respon/i],
+  ['Stok / logistik perangkat (ONT, kabel)',/\bont\b|stok|stock|logistik|gudang|kabel|perangkat|\bstb\b/i],
+  ['Data / status tidak sinkron',/data|status|sistem|tidak sesuai|selisih|belum (di)?update|label|sinkron/i],
+  ['Area sulit / akses / cuaca',/area|cuaca|hujan|akses jalan|jauh|medan|banjir/i],
+  ['Menunggu PO, persetujuan, atau jadwal',/\bpo\b|persetujuan|approval|jadwal|menunggu|antre|pending|reschedule/i]
+];
+function saIsoAn(C){
+  const TT='Isolir dan dismantle',DATA='Data / status tidak sinkron',NOEX='Penyebab tidak dijelaskan di laporan';
+  const lm=new Map();C.reps.filter(r=>r.tanggal<=C.day&&saSnap(r)).slice().sort(sxByDate).forEach(r=>lm.set(r.mitra||'-',r));
+  const S=[...lm.values()];
+  if(!S.length)return sxSec(TT,'',`<p class="ds-empty">Belum ada laporan dengan data isolir dan dismantle.</p>`);
+  const M=new Map(),add3=(a,b)=>{if(Array.isArray(b))b.forEach((v,i)=>a[i]+=(+v||0))};
+  S.forEach(r=>{const k=r.mitra||'-',s=saSnap(r),ag=(r.wo||{}).age||{},o={m:k,reg:sxReg(r),sus:+s.sus||0,rtd:+s.rtd||0,dsg:+s.dsg||0,dis30:+s.dis30||0,wfp:+s.wfp||0,bs:[0,0,0],bd:[0,0,0],ikr:null,st:[{sta:r.stasiun||'-',t:r.tanggal,s}]};
+    if(ag.sus)add3(o.bs,ag.sus.b);if(ag.dis)add3(o.bd,ag.dis.b);
+    const ik=+((r.kantor||{}).ikr_aktif);if(isFinite(ik)&&ik>0&&(r.kantor||{}).ikr_aktif!=='')o.ikr=ik;M.set(k,o)});
+  const L=[...M.values()].sort((a,b)=>(b.sus+b.rtd+b.dsg)-(a.sus+a.rtd+a.dsg)),sum=f=>L.reduce((t,x)=>t+f(x),0);
+  const SUS=sum(x=>x.sus),RTD=sum(x=>x.rtd),DSG=sum(x=>x.dsg),D30=sum(x=>x.dis30);
+  const bs=[0,1,2].map(i=>sum(x=>x.bs[i])),bd=[0,1,2].map(i=>sum(x=>x.bd[i]));
+  /* teks (tanpa kelompok data / status) */
+  const cls=t=>{for(const r of SA_ISO)if(r[1].test(t.tx))return r[0];return NOEX};
+  const TX=saTxts(C).filter(t=>cls(t)!==DATA);
+  const FM=new Map();TX.forEach(t=>{const k=cls(t),a=FM.get(k)||[];a.push(t);FM.set(k,a)});
+  const FR=[...FM.entries()].sort((a,b)=>(a[0]===NOEX?1:0)-(b[0]===NOEX?1:0)||b[1].length-a[1].length);
+  const tpop=(t,s,A)=>sxKey(()=>sxShow(t,s,sxTbl(['Tanggal','Mitra · stasiun','Sales','Sumber','Isi laporan','Foto'],A.slice().sort((a,b)=>a.tgl<b.tgl?1:-1).map(x=>`<tr><td>${esc(fmtD(x.tgl))}</td><td><b>${esc(x.m)}</b><small class="sa-sm">${esc(x.sta)}</small></td><td>${esc(x.s)}</td><td>${esc(x.src)}</td><td>${esc(x.tx)}</td><td>${(x.f||[]).slice(0,4).map(f=>saThumb(f,x.m+' · '+x.src,56)).join('')||'-'}</td></tr>`))));
+  const mpop=x=>sxKey(()=>sxShow(x.m,`${esc(x.reg)} · isolir ${nf(x.sus)} · ready dismantle ${nf(x.rtd)} · dismantling ${nf(x.dsg)} · selesai 30 hari ${nf(x.dis30)}`,`<h4 class="rg-h4">Posisi pada laporan terakhir</h4>${sxTbl(['Stasiun','Laporan','~Isolir','~RTD','~Dismantling','~Dismantle 30 hr','~WFP'],x.st.map(a=>`<tr><td>${esc(a.sta)}</td><td>${esc(fmtD(a.t))}</td><td class="c">${nf(a.s.sus||0)}</td><td class="c">${nf(a.s.rtd||0)}</td><td class="c">${nf(a.s.dsg||0)}</td><td class="c">${nf(a.s.dis30||0)}</td><td class="c">${nf(a.s.wfp||0)}</td></tr>`))}<h4 class="rg-h4">Umur</h4>${sxTbl(['Kelompok',...SI_AGL.sus.map(l=>'~'+l+' hari')],[`<tr><td>Isolir</td>${x.bs.map(v=>`<td class="c">${nf(v)}</td>`).join('')}</tr>`])}${sxTbl(['Kelompok',...SI_AGL.dis.map(l=>'~'+l+' hari')],[`<tr><td>Dismantle</td>${x.bd.map(v=>`<td class="c">${nf(v)}</td>`).join('')}</tr>`])}<h4 class="rg-h4">Catatan sales tentang isolir dan dismantle</h4>${sxTbl(['Tanggal','Sales','Sumber','Isi laporan','Foto'],TX.filter(t=>t.m===x.m).sort((a,b)=>a.tgl<b.tgl?1:-1).map(t=>`<tr><td>${esc(fmtD(t.tgl))}</td><td>${esc(t.s)}</td><td>${esc(t.src)}</td><td>${esc(t.tx)}</td><td>${(t.f||[]).slice(0,4).map(f=>saThumb(f,t.m+' · '+t.src,56)).join('')||'-'}</td></tr>`))}`));
+  const tblAll=sxKey(()=>sxShow('Isolir dan dismantle per mitra',`${nf(L.length)} mitra · laporan terakhir tiap mitra`,sxTbl2(['Mitra','Sales yang mengunjungi','~Isolir','~Ready dismantle','~Dismantling','~Selesai 30 hr','~IKR aktif'],L.map(x=>`<tr ${sxA(mpop(x))}><td><b>${esc(x.m)}</b><small class="sa-sm">${esc(x.reg)}</small></td><td>${sxSalesTd(x.m)}</td><td class="c">${nf(x.sus)}</td><td class="c"><b>${nf(x.rtd)}</b></td><td class="c">${nf(x.dsg)}</td><td class="c">${nf(x.dis30)}</td><td class="c">${x.ikr==null?'-':nf(x.ikr)}</td></tr>`))));
+  /* grafik 1: tumpukan per mitra */
+  const mx=Math.max(1,...L.map(x=>x.sus+x.rtd+x.dsg)),CS=[['Ready dismantle','#b42318','rtd'],['Dismantling','#7c3aed','dsg'],['Isolir','#d97706','sus']];
+  const bar=x=>{const t=x.sus+x.rtd+x.dsg||1;return `<div class="sx-b sx-bw" ${sxA(mpop(x))} title="Ready dismantle ${nf(x.rtd)} · dismantling ${nf(x.dsg)} · isolir ${nf(x.sus)}"><span>${esc(saClip(x.m,32))}</span><span class="sx-tr"><span class="sx-stkb" style="width:${Math.max(3,t/mx*100)}%">${CS.map(c=>x[c[2]]?`<i style="width:${x[c[2]]/t*100}%;background:${c[1]}"></i>`:'').join('')}</span></span><b>${nf(x.sus+x.rtd+x.dsg)}</b></div>`};
+  const g1=`<div class="sx-lg">${CS.map(c=>`<span><i style="background:${c[1]}"></i>${c[0]}</span>`).join('')}</div>${L.slice(0,10).map(bar).join('')}${L.length>10?`<details class="sa-dt"><summary>Lihat ${L.length-10} mitra lainnya</summary>${L.slice(10).map(bar).join('')}</details>`:''}`;
+  /* grafik 2: umur */
+  const agB=(title,labels,arr,cols,L2,key)=>{const t=arr.reduce((a,b)=>a+b,0)||1;
+    const k=sxKey(()=>sxShow(title,`${nf(arr.reduce((a,b)=>a+b,0))} pelanggan · klik mitra untuk detail`,sxTbl2(['Mitra',...labels.map(l=>'~'+l+' hari')],L.filter(x=>x[key].some(v=>v)).sort((a,b)=>b[key][2]-a[key][2]).map(x=>`<tr ${sxA(mpop(x))}><td><b>${esc(x.m)}</b></td>${x[key].map(v=>`<td class="c">${nf(v)}</td>`).join('')}</tr>`))));
+    return `<div class="sx-ag" ${sxA(k)}><b>${title}</b><div class="sx-stk">${arr.map((v,i)=>v?`<i style="width:${v/t*100}%;background:${cols[i]}" title="${labels[i]} hari: ${nf(v)}"></i>`:'').join('')}</div><div class="sx-lg">${labels.map((l,i)=>`<span><i style="background:${cols[i]}"></i>${l} hari <b>${nf(arr[i])}</b> (${sxPc(arr[i],t)}%)</span>`).join('')}</div></div>`};
+  const g2=agB('Umur isolir',SI_AGL.sus,bs,['#15803d','#d97706','#b42318'],L,'bs')+agB('Umur dismantle',SI_AGL.dis,bd,['#15803d','#d97706','#b42318'],L,'bd');
+  /* grafik 3: faktor menurut laporan sales */
+  const fm=Math.max(1,...FR.map(f=>f[1].length)),FC=['#b42318','#d97706','#7c3aed','#0f766e','#1d4ed8','#be185d','#475569'];
+  const g3=FR.length?FR.map(([k,A],i)=>`<div class="sx-b sx-bw" ${sxA(tpop(k,`${nf(A.length)} penyebutan di ${nf(new Set(A.map(x=>x.m)).size)} mitra`,A))}><span>${esc(k)}</span><span class="sx-tr"><i style="width:${Math.max(3,A.length/fm*100)}%;background:${k===NOEX?'#98a2b3':FC[i%FC.length]}"></i></span><b>${nf(A.length)}</b><small>${nf(new Set(A.map(x=>x.m)).size)} mitra</small></div>`).join(''):'<p class="ds-empty">Belum ada laporan yang menyinggung isolir atau dismantle.</p>';
+  return sxSec(TT,'Klik grafik atau angka untuk melihat detailnya. Posisi diambil dari laporan terakhir tiap mitra.',`<div class="sa-kcs">${sxChip('pelanggan isolir',SUS,'#d97706',tblAll)}${sxChip('ready dismantle',RTD,'#b42318',tblAll)}${sxChip('dismantling',DSG,'#7c3aed',tblAll)}${sxChip('dismantle selesai 30 hari',D30,'#15803d',tblAll)}${sxChip('mitra tercatat',L.length,'#1d4ed8',tblAll)}</div><h3 class="sa-h3">Pengelompokan per issue</h3>${g3}`);
+}
+
+/* --- 3. hasil penawaran langsung per sales (menu Laporan dan Peringkat Sales) --- */
+function siSales(C){
+  SX.pop={};
+  const S=new Map(),HS=['Langsung registrasi','Tertarik','Pikir-pikir','Tidak tertarik'];
+  C.reps.forEach(r=>(r.visit||[]).forEach(v=>{if(v.jenis!=='tawar')return;const k=siHp(r.hp),o=S.get(k)||{n:r.nama||'-',P:[]};o.P.push({tanggal:r.tanggal,jam:v.jam,mitra:r.mitra||'-',stasiun:r.stasiun||'',nama:v.nama,telp:v.telp,alamat:v.alamat,paket:v.paket,hasil:v.hasil||'-'});S.set(k,o)}));
+  const L=[...S.values()].map(o=>{o.t=o.P.length;HS.forEach((h,i)=>o['h'+i]=o.P.filter(p=>p.hasil===h).length);o.act=SI.match?o.P.filter(p=>{const m=SI.match[siHp(String(p.telp||'').replace(/^'/,''))];return m&&m.status==='active'}).length:null;return o}).sort((a,b)=>b.h0-a.h0||b.t-a.t);
+  if(!L.length)return sxSec('Hasil penawaran langsung per sales','',`<p class="ds-empty">Belum ada penawaran langsung pada periode ini.</p>`);
+  const T=L.reduce((t,o)=>t+o.t,0),H=HS.map((h,i)=>L.reduce((t,o)=>t+o['h'+i],0)),CL=['#15803d','#d97706','#1d4ed8','#98a2b3'];
+  const ACT=SI.match?L.reduce((t,o)=>t+o.act,0):null;
+  const stk=`<div class="sx-stk">${HS.map((h,i)=>H[i]?`<i style="width:${H[i]/T*100}%;background:${CL[i]}" title="${esc(h)}: ${H[i]}"></i>`:'').join('')}</div><div class="sx-lg">${HS.map((h,i)=>`<span><i style="background:${CL[i]}"></i>${esc(h)} <b>${nf(H[i])}</b> (${sxPc(H[i],T)}%)</span>`).join('')}</div>`;
+  const pop=o=>sxKey(()=>sxShow(o.n,`${nf(o.t)} penawaran · ${nf(o.h0)} langsung registrasi · konversi ${sxPc(o.h0,o.t)}% · semua data yang masuk`,sxTbl(['Tanggal','Mitra · stasiun','Calon pelanggan','Paket','Hasil','Status','Aktif sejak'],o.P.slice().sort((a,b)=>a.tanggal<b.tanggal?1:-1).map(p=>`<tr><td>${esc(fmtD(p.tanggal))}<small class="sa-sm">${esc(siJam(p.jam))}</small></td><td>${esc(p.mitra)}<small class="sa-sm">${esc(p.stasiun)}</small></td><td><b>${esc(p.nama||'-')}</b><small class="sa-sm"><a href="https://wa.me/${siHp(p.telp)}" target="_blank" rel="noopener">${esc(p.telp||'')}</a>${p.alamat?' · '+esc(p.alamat):''}</small></td><td>${esc(p.paket||'-')}</td><td>${esc(p.hasil)}</td>${siMatchCells(p)}</tr>`))));
+  const rows=L.map(o=>`<tr ${sxA(pop(o))}><td><b>${esc(o.n)}</b></td><td class="c">${nf(o.t)}</td><td class="c"><b style="color:#15803d">${nf(o.h0)}</b></td><td class="c">${nf(o.h1)}</td><td class="c">${nf(o.h2)}</td><td class="c">${nf(o.h3)}</td><td><div class="sx-b sx-b2"><span class="sx-tr"><i style="width:${sxPc(o.h0,o.t)}%;background:#15803d"></i></span><b>${sxPc(o.h0,o.t)}%</b></div></td><td class="c">${o.act==null?'…':nf(o.act)}</td></tr>`);
+  const tot=`<tr class="sx-tot"><td><b>Total</b></td><td class="c">${nf(T)}</td><td class="c"><b>${nf(H[0])}</b></td><td class="c">${nf(H[1])}</td><td class="c">${nf(H[2])}</td><td class="c">${nf(H[3])}</td><td class="c"><b>${sxPc(H[0],T)}%</b></td><td class="c">${ACT==null?'…':nf(ACT)}</td></tr>`;
+  return sxSec('Hasil penawaran langsung per sales',`${nf(T)} calon pelanggan · semua data yang masuk (${C.prosAll.length?esc(fmtD(C.prosAll[C.prosAll.length-1].tanggal))+' – '+esc(fmtD(C.prosAll[0].tanggal)):'-'}) · tidak mengikuti filter tanggal · klik nama sales untuk daftar calon pelanggannya`,
+    `${stk}${sxTbl2(['Sales','~Penawaran','~Langsung registrasi','~Tertarik','~Pikir-pikir','~Tidak tertarik','Konversi','~Sudah aktif'],rows.concat([tot]))}`);
+}
+
+/* --- menu Laporan dan Peringkat Sales: cakupan, kepatuhan, bukti lokasi, mitra berulang --- */
+const SX_GEO={akurasi:100,selfieTempat:.3,jarakMitra:2,coJauh:3};
+function sxMed(a){a=a.slice().sort((x,y)=>x-y);return a[Math.floor(a.length/2)]}
+const sxLL=g=>g&&isFinite(+g.lat)&&isFinite(+g.lng)?{lat:+g.lat,lng:+g.lng}:null;
+const sxMapA=g=>g&&sxLL(g)?`<a href="https://www.google.com/maps?q=${+g.lat},${+g.lng}" target="_blank" rel="noopener">${(+g.lat).toFixed(5)}, ${(+g.lng).toFixed(5)}</a>${g.acc!=null?' (±'+Math.round(g.acc)+' m)':''}`:'-';
+function sxGeoFlags(r,ref){
+  const c=r.checkin||{},s=c.selfie||{},t=c.tempat||{},f=[],g=sxLL(s.geo||t.geo);
+  if(!g)f.push('tanpa GPS check-in');
+  else{
+    const acc=(s.geo||t.geo).acc;
+    if(+acc>SX_GEO.akurasi)f.push('akurasi GPS rendah (±'+Math.round(acc)+' m)');
+    if(sxLL(s.geo)&&sxLL(t.geo)&&siHav(sxLL(s.geo),sxLL(t.geo))>SX_GEO.selfieTempat)f.push('selfie & foto tempat berjauhan');
+    if(c.lokasi==='mitra'&&ref&&ref.n>=3){const d=siHav(g,ref);if(d>SX_GEO.jarakMitra)f.push('±'+sxN(d)+' km dari lokasi biasa mitra')}
+    const co=sxLL(((r.checkout||{}).selfie||{}).geo);
+    if(c.lokasi==='mitra'&&co&&siHav(g,co)>SX_GEO.coJauh)f.push('check-out jauh dari check-in');
+  }
+  const ts=s.ts||t.ts;
+  if(ts&&isFinite(Date.parse(ts))&&new Date(Date.parse(ts)+7*36e5).toISOString().slice(0,10)!==r.tanggal)f.push('foto bukan di hari laporan');
+  return f;
+}
+function siQual(C){
+  const per=C.reps.filter(r=>r.tanggal<=C.day),T=per.length,desc=L=>L.slice().sort((a,b)=>sxByDate(b,a));
+  /* cakupan */
+  const last=new Map();C.reps.filter(r=>r.tanggal<=C.day).forEach(r=>{const k=r.mitra||'-',o=last.get(k);if(!o||r.tanggal>=o.tgl)last.set(k,{m:k,tgl:r.tanggal,s:r.nama,reg:sxReg(r)})});
+  const seen=new Set(per.map(r=>r.mitra||'-')),all=[...last.values()].map(o=>Object.assign(o,{age:sxDays(C.day,o.tgl),ik:o.age<=14})).sort((a,b)=>b.age-a.age),stale=all.filter(o=>o.age>14);
+  const mitraPop=m=>sxKey(()=>sxShow(m,'Riwayat kunjungan sales ke mitra ini (60 hari terakhir)',sxRepRows(sxRepsOf(C,m))));
+  const kCov=sxKey(()=>sxShow('Cakupan kunjungan per mitra',`${nf(all.length)} mitra · ${nf(stale.length)} belum dikunjungi lebih dari 14 hari`,sxTbl(['Mitra','Region','Terakhir dikunjungi','~Hari lalu','Oleh','~Dikunjungi ≤14 hari'],all.map(o=>`<tr ${sxA(mitraPop(o.m))}><td><b>${esc(o.m)}</b></td><td>${esc(o.reg)}</td><td>${esc(fmtD(o.tgl))}</td><td class="c"><span class="sa-dl${o.age>14?' bad':''}">${o.age}</span></td><td>${esc(o.s||'-')}</td><td class="c">${o.ik?'Ya':'<b style="color:#b42318">Tidak</b>'}</td></tr>`))));
+  const pCov=`<div class="sx-p">${sxHead('Cakupan kunjungan',kCov)}<div class="sa-kcs">${sxChip('mitra tercatat',last.size,'#1d4ed8',kCov)}${sxChip('dikunjungi ≤14 hari',all.length-stale.length,'#15803d',kCov)}${sxChip('belum dikunjungi >14 hari',stale.length,'#b42318',kCov)}</div>${stale.length?sxList(stale.map(o=>`<li ${sxA(mitraPop(o.m))}><span class="sa-dl bad">${o.age} hari</span><span class="sa-lt"><em>${esc(o.m)}</em><small class="sa-sm">${esc(o.reg)} · terakhir ${esc(fmtD(o.tgl))} oleh ${esc(o.s||'-')}</small></span></li>`),5):'<p class="ds-empty">Semua mitra dikunjungi dalam 14 hari terakhir.</p>'}<p class="foot">Mitra yang dihitung: yang pernah muncul di laporan 60 hari terakhir.</p></div>`;
+  /* kepatuhan */
+  const CR=[['Laporan lengkap',r=>r.status==='lengkap','#15803d'],['Check-out + selfie',r=>!!(r.checkout&&r.checkout.selfie),'#1d4ed8'],['Foto check-in lengkap',r=>{const c=r.checkin||{};return !!(c.selfie&&c.tempat)},'#0f766e'],['Isian issue terisi',r=>!!(r.noIssue||(r.issue||[]).length),'#d97706'],['Sudah ditinjau',r=>!!r.ditinjau_at,'#7c3aed']];
+  const bs=new Map();per.forEach(r=>{const k=siHp(r.hp),o=bs.get(k)||{n:r.nama,R:[]};o.R.push(r);bs.set(k,o)});
+  const salesPop=o=>sxKey(()=>sxShow(o.n,`${nf(o.R.length)} laporan yang masuk · ${nf(o.R.filter(r=>r.status==='lengkap').length)} lengkap`,sxRepRows(desc(o.R))));
+  const kKep=sxKey(()=>sxShow('Kepatuhan pengisian laporan per sales',`${nf(T)} laporan · ${esc(fmtD(C.from))} – ${esc(fmtD(C.day))}`,sxTbl(['Sales','~Laporan','~Lengkap','~Check-out','~Foto','~Isian issue','~Ditinjau'],[...bs.values()].sort((a,b)=>a.R.filter(CR[0][1]).length/a.R.length-b.R.filter(CR[0][1]).length/b.R.length).map(o=>`<tr ${sxA(salesPop(o))}><td><b>${esc(o.n)}</b></td><td class="c">${o.R.length}</td>${CR.map(c=>{const n=o.R.filter(c[1]).length;return `<td class="c"${n<o.R.length?' style="color:#b42318;font-weight:700"':''}>${n}/${o.R.length}</td>`}).join('')}</tr>`))));
+  const critPop=c=>sxKey(()=>{const bad=desc(per.filter(r=>!c[1](r)));sxShow(c[0]+': belum terpenuhi',`${nf(bad.length)} dari ${nf(T)} laporan`,bad.length?sxRepRows(bad):'<p class="ds-empty">Semua laporan memenuhi.</p>')});
+  const worst=[...bs.values()].filter(o=>o.R.length>=2&&o.R.some(r=>r.status!=='lengkap')).sort((a,b)=>a.R.filter(CR[0][1]).length/a.R.length-b.R.filter(CR[0][1]).length/b.R.length||b.R.length-a.R.length).slice(0,4);
+  const pKep=`<div class="sx-p">${sxHead('Kepatuhan pengisian laporan',kKep)}${T?`${CR.map(c=>sxBar(c[0],per.filter(c[1]).length,T,c[2],critPop(c))).join('')}${worst.length?`<p class="foot sx-w"><b>Perlu dibina:</b> ${worst.map(o=>`<button type="button" class="lnk" ${sxA(salesPop(o))}>${esc(o.n)} (${o.R.filter(CR[0][1]).length}/${o.R.length} lengkap)</button>`).join(' · ')}</p>`:'<p class="foot sx-w">Semua sales melengkapi laporannya.</p>'}`:'<p class="ds-empty">Belum ada laporan pada periode ini.</p>'}</div>`;
+  /* bukti lokasi */
+  const R=new Map();C.reps.forEach(r=>{const c=r.checkin||{},g=sxLL((c.selfie||{}).geo||(c.tempat||{}).geo);if(c.lokasi==='mitra'&&g){const k=(r.mitra||'')+'|'+(r.stasiun||''),o=R.get(k)||{la:[],ln:[]};o.la.push(g.lat);o.ln.push(g.lng);R.set(k,o)}});
+  R.forEach(o=>{o.n=o.la.length;o.lat=sxMed(o.la);o.lng=sxMed(o.ln)});
+  const Z=per.map(r=>({r,ref:R.get((r.mitra||'')+'|'+(r.stasiun||'')),f:null}));Z.forEach(x=>x.f=sxGeoFlags(x.r,x.ref));
+  const bad=Z.filter(x=>x.f.length).sort((a,b)=>b.f.length-a.f.length||(a.r.tanggal<b.r.tanggal?1:-1)),ct=new Map();
+  bad.forEach(x=>x.f.forEach(f=>{const k=f.replace(/\(.*\)|±[\d.,]+ km /g,'').replace(/\s+/g,' ').trim();ct.set(k,(ct.get(k)||0)+1)}));
+  const detPop=x=>sxKey(()=>{const r=x.r,c=r.checkin||{},s=c.selfie||{},t=c.tempat||{},g=sxLL(s.geo||t.geo),co=((r.checkout||{}).selfie||{}).geo,ts=s.ts||t.ts;
+    const kv=[['Sales',esc(r.nama||'-')],['Mitra · stasiun',`${esc(r.mitra||'-')} · ${esc(r.stasiun||'-')}`],['Jenis lokasi',esc(c.lokasi||'-')],['Check-in (selfie)',sxMapA(s.geo)],['Foto tempat',sxMapA(t.geo)],['Jarak selfie ke foto tempat',sxLL(s.geo)&&sxLL(t.geo)?sxN(siHav(sxLL(s.geo),sxLL(t.geo))*1000)+' m':'-'],['Lokasi biasa mitra',x.ref&&x.ref.n>=3?`${sxMapA({lat:x.ref.lat,lng:x.ref.lng})} dari ${x.ref.n} laporan`:'belum cukup data (minimal 3 laporan)'],['Jarak ke lokasi biasa mitra',g&&x.ref&&x.ref.n>=3?sxN(siHav(g,x.ref))+' km':'-'],['Check-out',sxMapA(co)],['Jarak check-in ke check-out',g&&sxLL(co)?sxN(siHav(g,sxLL(co)))+' km':'-'],['Waktu foto (WIB)',ts&&isFinite(Date.parse(ts))?esc(new Date(Date.parse(ts)+7*36e5).toISOString().replace('T',' ').slice(0,16)):'-']];
+    sxShow((r.nama||'-')+' · '+fmtD(r.tanggal),'Pemeriksaan lokasi laporan',`<h4 class="rg-h4">Catatan</h4>${x.f.length?`<ul class="sa-fl3">${x.f.map(f=>`<li><span class="sa-tg bad">!</span><span class="sa-lt">${esc(f)}</span></li>`).join('')}</ul>`:'<p class="ds-empty">Tidak ada catatan.</p>'}<h4 class="rg-h4">Detail</h4><div class="tw"><table class="sa-t sa-xl"><tbody>${kv.map(([k,v])=>`<tr><th style="width:36%;text-align:left">${esc(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table></div><p style="margin-top:10px"><button type="button" class="btn sm sec" data-sxrep="${esc(r.id)}">Buka laporan lengkap</button></p>`)});
+  const kLok=sxKey(()=>sxShow('Laporan dengan catatan lokasi',`${nf(bad.length)} dari ${nf(T)} laporan`,bad.length?sxTbl(['Tanggal','Sales','Mitra','Catatan'],bad.map(x=>`<tr ${sxA(detPop(x))}><td>${esc(fmtD(x.r.tanggal))}</td><td>${esc(x.r.nama||'-')}</td><td>${esc(x.r.mitra||'-')}</td><td>${x.f.map(esc).join('; ')}</td></tr>`)):'<p class="ds-empty">Semua titik GPS dan foto sesuai.</p>'));
+  const pLok=`<div class="sx-p">${sxHead('Bukti lokasi kunjungan',kLok)}<div class="sa-kcs">${sxChip('laporan diperiksa',T,'#1d4ed8',kLok)}${sxChip('ada catatan lokasi',bad.length,bad.length?'#b42318':'#15803d',kLok)}</div>${bad.length?`<p class="foot sx-w">${[...ct.entries()].sort((a,b)=>b[1]-a[1]).map(([k,n])=>esc(k)+' <b>'+n+'</b>').join(' · ')}</p>${sxList(bad.map(x=>`<li ${sxA(detPop(x))}><span class="sa-tg bad">${x.f.length}</span><span class="sa-lt"><em>${esc(x.r.nama||'-')}</em> ${esc(x.r.mitra||'-')}<small class="sa-sm">${esc(fmtD(x.r.tanggal))} · ${esc(x.f.join('; '))}</small></span></li>`),4)}`:'<p class="ds-empty">Semua titik GPS dan foto sesuai.</p>'}<p class="foot">Dicek: GPS ada, akurasi, jarak selfie ke foto tempat, jarak ke lokasi biasa mitra, tanggal foto.</p></div>`;
+  /* mitra berulang */
+  const C2=Object.assign({},C,{per:C.reps,from:trAdd(C.day,-60)}),it=saItems(C2),M=new Map();
+  it.forEach(x=>{const k=x.mitra+'|'+x.g,o=M.get(k)||{m:x.mitra,g:x.g,d:new Set(),n:0,last:'',reg:x.reg};o.d.add(x.rid||x.tgl);o.n++;if(x.tgl>o.last)o.last=x.tgl;M.set(k,o)});
+  const RP=[...M.values()].filter(o=>o.d.size>=2).sort((a,b)=>b.d.size-a.d.size||b.n-a.n),gn=o=>(SA_GM[o.g]||[0,o.g])[1];
+  const rpPop=o=>sxKey(()=>{SA.I=it;saPopList(o.m+' · '+gn(o),`${o.d.size} laporan · ${nf(o.n)} kasus · 60 hari terakhir`,it.filter(x=>x.mitra===o.m&&x.g===o.g))});
+  const kRep=sxKey(()=>sxShow('Mitra dengan masalah berulang',`${nf(RP.length)} masalah berulang dari ${nf(new Set(RP.map(o=>o.m)).size)} mitra`,RP.length?sxTbl(['Mitra','Masalah','~Dilaporkan','~Kasus','Terakhir'],RP.map(o=>`<tr ${sxA(rpPop(o))}><td><b>${esc(o.m)}</b><small class="sa-sm">${esc(o.reg)}</small></td><td>${esc(gn(o))}</td><td class="c"><span class="sa-dl bad">${o.d.size}×</span></td><td class="c">${nf(o.n)}</td><td>${esc(fmtD(o.last))}</td></tr>`)):'<p class="ds-empty">Belum ada.</p>'));
+  const pRep=`<div class="sx-p">${sxHead('Mitra dengan masalah berulang',kRep)}<div class="sa-kcs">${sxChip('mitra',new Set(RP.map(o=>o.m)).size,'#b42318',kRep)}${sxChip('masalah berulang',RP.length,'#d97706',kRep)}</div>${RP.length?sxList(RP.map(o=>`<li ${sxA(rpPop(o))}><span class="sa-dl bad">${o.d.size}× lapor</span><span class="sa-lt"><em>${esc(o.m)}</em> ${esc(gn(o))}<small class="sa-sm">${esc(o.reg)} · ${nf(o.n)} kasus · terakhir ${esc(fmtD(o.last))}</small></span></li>`),5):'<p class="ds-empty">Belum ada masalah yang sama dilaporkan 2 kali atau lebih.</p>'}<p class="foot">Kelompok masalah yang sama dilaporkan di 2 laporan atau lebih dalam 60 hari. Kandidat surat peringatan atau take over.</p></div>`;
+  return `<section class="card rg-sec ds-sec"><div class="lg-hd"><div><h2>Cakupan &amp; kualitas laporan</h2><p>Semua data yang masuk (${T?esc(fmtD(per.map(r=>r.tanggal).sort()[0]))+' – '+esc(fmtD(per.map(r=>r.tanggal).sort().pop())):'-'}) · tidak mengikuti filter tanggal · ${nf(T)} laporan · klik kartu atau barisnya untuk detail</p></div></div><div class="sx-g">${pCov}${pKep}${pLok}${pRep}</div></section>`;
+}
+
+/* ================== ANALISIS HASIL KUNJUNGAN SALES ================== */
+const SA={q:'',rg:'',tlAll:false,isAll:false,wk:'',all:false,exp:false,rk:false,I:[],E:[],EM:[]};
+const SA_COL=['#1d4ed8','#b42318','#0f766e','#d97706','#7c3aed','#0891b2','#be185d','#4d7c0f','#475569','#c2410c','#4338ca','#0d9488','#a16207','#9333ea','#64748b','#15803d'];
+/* gabungkan hasil per mitra & stasiun menjadi satu baris per mitra */
+function saEscMitra(E){
+  const mrg=(a,b)=>{const r=Object.assign({},a||{});Object.keys(b||{}).forEach(k=>r[k]=(r[k]||0)+b[k]);return r};
+  const m=new Map();
+  E.forEach(o=>{let x=m.get(o.mitra);if(!x){x={mitra:o.mitra,reg:o.reg,sk:0,es:false,sta:[],why:new Set(),L:[]};m.set(o.mitra,x)}
+    x.sk=Math.max(x.sk,o.sk);x.rek=mrg(x.rek,o.rek);x.rkx=(x.rkx||[]).concat(o.rkx||[]);x.es=x.es||o.es;if(!x.sta.includes(o.sta))x.sta.push(o.sta);o.why.forEach(w=>x.why.add(w));x.L.push(...o.L)});
+  return [...m.values()].sort((a,b)=>b.sk-a.sk||b.L.length-a.L.length);
+}
+/* kelompok: [kunci, nama, pola kata, saran follow up, kritis] — dicocokkan berurutan, yang pertama cocok dipakai */
+const SA_G=[
+  ['gangguan','Gangguan layanan & jaringan',/gangguan|\bdown\b|mati|putus|lemot|lambat|intermittent|trouble|redaman|\blos\b|no internet|tidak bisa konek|tidak ada sinyal|tidak nyala|tpi no inet/i,'Koordinasi NOC dan teknisi; pastikan tiket gangguan dibuat dan dipantau sampai selesai.',1],
+  ['odpfull','ODP penuh / port tidak tersedia',/penuh|port habis|tidak ada port|port 0|sisa port\s*0|kapasitas|\bfull\b/i,'Evaluasi kapasitas ODP dan ajukan penambahan atau migrasi port.',1],
+  ['odprusak','ODP & kabel rusak / tidak rapi',/label|rusak|kabel|tiang|odp.{0,20}(hilang|miring|terbuka|salah|tidak sesuai|tidak terkoneksi)|jalur|splitter|drop ?core|tidak rapi|tidak rapih|vandal|semut|ring pengaman|box/i,'Minta mitra memperbaiki fisik atau label dan kirim foto sesudah perbaikan.',0],
+  ['data','Data pelanggan & koordinat salah',/koordinat|alamat|titik|tidak ditemukan|salah (input|data|nomor|titik)|data (tidak|salah)|duplikat|nomor (hp|telepon|wa)/i,'Validasi data WO bersama mitra sebelum penjadwalan, lalu koreksi di sistem.',0],
+  ['wo','Pemasangan lambat / belum aktif',/\bwo\b|instalasi|pemasangan|pasang|jadwal|antre|pending|teknisi|belum (dipasang|diinstal|install)|reschedule|aktifasi|aktivasi|belum aktif/i,'Percepat WO yang tertahan; tetapkan PIC dan tanggal target pemasangan.',0],
+  ['bayar','Kendala pembayaran & tagihan',/bayar|payment|tagihan|isolir|invoice|\bwfp\b/i,'Dorong pembayaran pertama dan cek kendala tagihan bersama tim terkait.',0],
+  ['pesaing','Persaingan dengan pesaing & RT/RW net',/indihome|biznet|myrepublic|first ?media|pesaing|kompetitor|competitor|komoetitor|iconnet|oxygen|\bcbn\b|megavision|\bisp\b|rt\/?rw ?net|bumdes|pindah ke provider|provider lain|harga/i,'Siapkan strategi penawaran dan promo untuk area yang terdampak pesaing.',0],
+  ['komplain','Komplain & penolakan pelanggan',/komplain|keluhan|mengeluh|kecewa|batal|cancel|refund|menolak|tidak (mau|berminat|bersedia)|gratisan/i,'Tindak lanjuti pelanggan lewat mitra dan catat alasannya untuk evaluasi paket dan layanan.',0],
+  ['app','Kendala aplikasi',/aplikasi|\bapps?\b|error|sistem|login|homeconnect|\bbug\b|akun sales/i,'Teruskan ke tim aplikasi beserta bukti (screenshot).',0],
+  ['sdm','Kekurangan tim sales & IKR',/kurang(nya)?\s+(tim|team|sales|man ?power)|penambahan\s+(tim|team|sales|man ?power)|add tim|perlu(nya)? (penambahan|tambah)|perbanyak|merangkap|belum ada sales|hanya (ada )?1|recruit|candidat|kandidat|coaching|belum (ber)?pengalaman|sales representatif|tumpang tindih|area (sales )?(yang )?sama|rebutan/i,'Susun rencana penambahan atau pendampingan tim sales dan IKR bersama mitra.',0],
+  ['insentif','Insentif sales belum cair',/donasi|insentif|komisi|belum cair|\bcair\b|\bfee\b|bonus|tidak semangat/i,'Cek status pencairan insentif ke mitra dan beri kepastian jadwal ke sales.',0],
+  ['promosi','Kekurangan material promosi',/banner|media promosi|bahan hc|\bhc\b|brosur|spanduk|material/i,'Penuhi kebutuhan material promosi dan bahan HC di stasiun terkait.',0],
+  ['area','Area belum siap (RFS) & terbatas',/\brfs\b|expand|ekspansi|area (terbatas|baru|kurang)|relokasi|tumpang tindih|bloking|pembangunan|\bodc\b|take ?over|migrasi|\bolt\b|drm|stasiun baru/i,'Percepat RFS atau ekspansi area dan rapikan pembagian wilayah sales.',0],
+  ['lapangan','Potensi rendah & kendala lapangan',/hujan|cuaca|rumah kosong|lansia|penghuni|trauma|potensi|paralel|capel|berpikir|belum berminat|monitoring|\bto\b/i,'Sesuaikan jadwal dan sasaran kunjungan dengan kondisi lapangan dan potensi area.',0],
+  ['mitra','Kinerja mitra kurang',/mitra|\bikr\b|vendor|target|tidak aktif|\bsdm\b|personel|pelatihan/i,'Bahas di evaluasi mitra dan susun rencana pendampingan.',0],
+  ['lain','Lainnya',/./,'Tinjau manual dan kelompokkan ulang bila ada yang berulang.',0]
+];
+/* kategori baru di form issue langsung dipetakan ke kelompok analisis */
+const SA_KAT={network:'gangguan',apps:'app',community:'komplain',mitra:'mitra',sdm:'sdm',area:'area',promosi:'promosi',kompetitor:'pesaing',insentif:'insentif',infra:'odprusak',lapangan:'lapangan'};
+const SA_GM=Object.fromEntries(SA_G.map(g=>[g[0],g]));
+/* aturan pengelompokan (urutan = prioritas); kata kunci khusus ditaruh di atas */
+const SA_P=[
+  ['app',/binding|provisioning|internal error|\berr?o?r\b|erorr|\botp\b|live chat|aplikasi|\bapps?\b|akun sales|homeconnect|\bbug\b|\blogin\b/i],
+  ['lapangan',/hujan|cuaca/i],
+  ['sdm',/kurang(nya)?\s+(tim|team|sales|man ?power)|kekurangan\s+(tim|team|sales|man ?power)|penambahan\s+(tim|team|sales|man ?power)|add tim|perbanyak\s+(tim|team|sales)|tumpang tindih|merangkap|(belum|tidak) ada (sales|team|tim)|hanya (ada |tersedia )?1 ?(sales|team|tim)|recruit|kandidat|coaching|belum (ber)?pengalaman|sales representatif/i],
+  ['promosi',/banner|media promosi|bahan hc|brosur|spanduk|material promosi/i],
+  ['gangguan',/gangguan|\bdown\b|\bmati\b|putus|lemot|intermittent|trouble|redaman|\blos\b|no inet|non internet|tidak ada sinyal|tidak nyala|indicator ont|indikator ont|olt panas|genset|\bups\b|off ?- ?on/i],
+  ['odpfull',/port.{0,20}(penuh|habis)|odp.{0,30}(penuh|full)|occup|full port|sisa port\s*0|tidak ada port|port 0/i],
+  ['odprusak',/label|rusak|kabel|ring pengaman|odp.{0,20}(hilang|miring|terbuka|salah|tidak sesuai|tidak terkoneksi)|splitter|drop ?core|tidak rapi|tidak rapih|vandal|semut|\bbox\b|pohon tumbang/i],
+  ['insentif',/donasi|insentif|komisi|belum cair|\bcair\b|\bfee\b|bonus|tidak semangat/i],
+  ['area',/\brfs\b|expand|ekspansi|area (sudah )?(penuh|full|terbatas|baru|kurang)|bloking|relokasi|\bolt\b.{0,40}(pindah|migrasi|ganti)|migrasi|take ?over|pembangunan|stasiun baru|\bodc\b/i],
+  ['data',/koordinat|alamat|titik|tidak ditemukan|salah (input|data|nomor|titik)|data (tidak|salah)|duplikat|nomor (hp|telepon|wa)/i],
+  ['bayar',/bayar|payment|tagihan|isolir|invoice|\bwfp\b|skema free/i],
+  ['pesaing',/indihome|biznet|myrepublic|first ?media|pesaing|kompetitor|competitor|iconnet|oxygen|\bcbn\b|megavision|\bisp\b|rt\/?rw ?net|bumdes|pindah ke provider|provider lain|harga/i],
+  ['komplain',/komplain|keluhan|mengeluh|kecewa|batal|cancel|refund|menolak|tidak (mau|berminat|bersedia)/i],
+  ['lapangan',/rumah kosong|lansia|penghuni|trauma|potensi|paralel|capel|berpikir|mempertimbangkan|belum berminat|monitoring|\bto\b/i],
+  ['wo',/\bwo\b|instalasi|pemasangan|pasang|jadwal|antre|pending|teknisi|reschedule|aktifasi|aktivasi|belum aktif/i],
+  ['mitra',/mitra|\bikr\b|vendor|target|tidak aktif|\bsdm\b|personel|pelatihan/i]
+];
+function saGrp(it){
+  if(it.kat&&SA_KAT[it.kat]&&!['mitra','network','apps','community'].includes(it.kat))return SA_KAT[it.kat];
+  for(const [k,re] of SA_P){if(re.test(it.tx))return k}
+  return SA_KAT[it.kat]||'lain';
+}
+const saFt=a=>{const o=[];(Array.isArray(a)?a:[a]).forEach(f=>{if(!f)return;if(typeof f==='string'){if(f.length>8)o.push({id:f});return}if(f.id)o.push(f)});return o};
+function saItems(C){
+  const out=[],D=SI.data||{},up=s=>String(s||'').trim().toUpperCase();
+  const rg=r=>up(r.region||r.regional)||'(TANPA REGION)';
+  const clip=s=>String(s||'').replace(/\s+/g,' ').trim();
+  C.per.forEach(r=>{
+    const b={rid:r.id,tgl:r.tanggal,mitra:r.mitra||'-',sta:r.stasiun||'-',reg:rg(r),sales:r.nama||''};
+    (r.issue||[]).forEach((x,xi)=>{const tx=clip((x.poin||[]).filter(Boolean).join('; ')+(x.lain?' ('+x.lain+')':''));if(tx)out.push(Object.assign({},b,{type:'Issue',key:r.id+'|i'+xi,kat:x.kat,urg:x.urg||'',dampak:+x.dampak||0,tx,fotos:saFt(x.foto)}))});
+    (r.visit||[]).forEach((v,vi)=>{
+      if(v.jenis==='temuan'){const tx=clip((v.poin||[]).filter(Boolean).join('; '));if(tx)out.push(Object.assign({},b,{type:'Temuan',key:r.id+'|v'+vi,urg:'',dampak:0,tx,fotos:saFt(v.fotos)}))}
+      else if(v.jenis==='odp'&&v.pot==='tidak'){const tx=clip('ODP '+(v.odp||'')+' tidak potensial: '+(v.alasan||'-'));out.push(Object.assign({},b,{type:'Temuan',key:r.id+'|v'+vi,urg:'',dampak:0,tx,fotos:saFt(v.fotos)}))}
+    });
+  });
+  (D.issues||[]).filter(x=>x.sumber==='mitra'&&String(x.tanggal).slice(0,10)>=C.from&&String(x.tanggal).slice(0,10)<=C.day).forEach(x=>{
+    const tx=clip(String(x.poin||'').replace(/•/g,' '));if(!tx)return;
+    out.push({rid:'',tgl:String(x.tanggal).slice(0,10),mitra:x.mitra||'-',sta:x.stasiun||'-',reg:up(x.region)||'(TANPA REGION)',sales:x.sales||'',type:'Issue',kat:x.kategori,urg:x.urgensi||'',dampak:+x.dampak||0,tx,mand:1,key:'im|'+x.id,fotos:saFt(x.foto)});
+  });
+  const GM=(D.grp&&typeof D.grp==='object')?D.grp:{};out.forEach((it,i)=>{it.g=saGrp(it);it.ix=i;const m=it.key&&GM[it.key];if(m&&SA_GM[m]){it.g=m;it.man=1}});
+  return out;
+}
+const saTop=(m,n)=>[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,n);
+function saCount(arr,f){const m=new Map();arr.forEach(x=>{const k=f(x);m.set(k,(m.get(k)||0)+1)});return m}
+const saPri=x=>(x.urg==='tinggi'?2:0)+(x.fotos&&x.fotos.length?1:0);
+function saGroups(items){
+  return SA_G.map(g=>{
+    const L=items.filter(x=>x.g===g[0]);if(!L.length)return null;
+    return {k:g[0],n:g[1],aksi:g[3],kritis:g[4],L,tot:L.length,iss:L.filter(x=>x.type==='Issue').length,tem:L.filter(x=>x.type==='Temuan').length,
+      mitra:new Set(L.map(x=>x.mitra)).size,tinggi:L.filter(x=>x.urg==='tinggi').length,reg:saTop(saCount(L,x=>x.reg),3)};
+  }).filter(Boolean).sort((a,b)=>b.tot-a.tot);
+}
+/* wajib eskalasi dan follow up: nilai per mitra|stasiun */
+function saEscal(items,C){
+  const D=SI.data||{},m=new Map(),day=C.day;
+  const get=(mi,st,rg)=>{const k=mi+'|'+st;let o=m.get(k);if(!o){o={mitra:mi,sta:st,reg:rg,sk:0,why:new Set(),L:[],tgl:new Set()};m.set(k,o)}if(!o.reg||o.reg==='(TANPA REGION)')o.reg=rg||o.reg;return o};
+  items.forEach(it=>{
+    const o=get(it.mitra,it.sta,it.reg);o.L.push(it);o.tgl.add(it.tgl);
+    if(it.urg==='tinggi'){o.sk+=3;o.why.add('Urgensi tinggi')}else if(it.urg==='sedang')o.sk+=1;
+    if(it.dampak>=100){if(!o.dm)o.sk+=2;o.dm=Math.max(o.dm||0,it.dampak)}
+    const g=SA_GM[it.g];if(g&&g[4]){o.sk+=2;o.why.add(g[1])}
+    if(it.g==='pesaing'){o.sk+=1;o.why.add('Ada pesaing')}
+    if(/tidak potensial/i.test(it.tx))o.sk+=1;
+  });
+  C.per.forEach(r=>{const k=r.rekom&&r.rekom.s;if(k!=='sp'&&k!=='takeover')return;
+    const o=get(r.mitra||'-',r.stasiun||'-',String(r.region||r.regional||'').trim().toUpperCase()||'(TANPA REGION)');
+    o.rek=o.rek||{};o.rek[k]=(o.rek[k]||0)+1;(o.rkx=o.rkx||[]).push({k,t:String(r.rekom.r||''),by:r.nama||'',tgl:r.tanggal});
+    o.sk+=k==='takeover'?6:4;o.why.add(k==='takeover'?'Layak take over':'Layak SP')});
+  m.forEach(o=>{
+    if(o.dm)o.why.add('Dampak '+nf(o.dm)+' pelanggan');
+    if(o.L.length>=3){o.sk+=2;o.why.add('Berulang '+o.L.length+'×')}
+    if(o.tgl.size>=2){o.sk+=1;o.why.add('Muncul di '+o.tgl.size+' hari')}
+  });
+  (D.issues||[]).filter(x=>String(x.status)!=='selesai'&&x.deadline&&String(x.deadline).slice(0,10)<day&&x.mitra).forEach(x=>{const o=m.get(x.mitra+'|'+x.stasiun);if(!o)return;o.sk+=3;o.why.add('Issue lewat deadline')});
+  (D.tl||[]).filter(x=>String(x.status)!=='selesai'&&x.deadline&&String(x.deadline).slice(0,10)<day&&x.mitra).forEach(x=>{const o=m.get(x.mitra+'|'+x.stasiun);if(!o)return;o.sk+=2;o.why.add('Tindak lanjut lewat deadline')});
+  return [...m.values()].filter(o=>o.sk>=3).sort((a,b)=>b.sk-a.sk||b.L.length-a.L.length).map(o=>{
+    o.L.sort((a,b)=>String(b.tgl).localeCompare(String(a.tgl)));o.es=o.sk>=7;return o});
+}
+const saClip=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
+/* foto: gambar kecil, klik membuka pratinjau besar */
+const saPhBig=id=>siPh(id).replace('sz=w400','sz=w1600');
+const saThumb=(f,cap,sz)=>`<button type="button" class="sa-ph" data-saph="${esc(f.id)}" data-cap="${esc(cap)}" style="--s:${sz||74}px"><img src="${esc(siPh(f.id))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('x')"></button>`;
+function saTopG(o){const t=saTop(saCount(o.L,x=>x.g),1)[0];return t?`<b class="sa-gt">${esc(SA_GM[t[0]][1])}</b><small class="sa-sm">${t[1]} dari ${o.L.length} kasus</small>`:'<span class="foot">-</span>'}
+function saRekChips(o){const r=o.rek||{},n=k=>r[k]>1?' ('+r[k]+' laporan)':'';return (r.takeover?`<span class="sa-tg bad sa-rk2">Layak take over${n('takeover')}</span>`:'')+(r.sp?`<span class="sa-tg mid sa-rk2">Layak SP${n('sp')}</span>`:'')}
+function saRekBox(o){if(!o||!o.rkx||!o.rkx.length)return '';return `<div class="sa-rkb"><b>Rekomendasi sales untuk mitra ini</b>${o.rkx.map(x=>`<div><span class="sa-tg ${x.k==='takeover'?'bad':'mid'}">${x.k==='takeover'?'Layak di-take over':'Layak diberi SP'}</span> ${esc(x.t||'-')} <small>— ${esc(x.by)}, ${esc(fmtD(x.tgl))}</small></div>`).join('')}</div>`}
+const SA_ICO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>';
+function saGrpPanel(x){return `<div class="sa-gp" data-sagp="${x.ix}" hidden><select aria-label="Kelompok issue">${SA_G.map(g=>`<option value="${g[0]}"${g[0]===x.g?' selected':''}>${esc(g[1])}</option>`).join('')}<option value="">Kembali ke otomatis</option></select><input type="password" autocomplete="off" placeholder="Write Key" aria-label="Write Key" value="${esc(SA.wk||'')}"><button type="button" class="btn sm" data-sagsave="${x.ix}">Simpan</button><small class="sa-gm"></small></div>`}
+async function saRegroup(btn){
+  const ix=+btn.dataset.sagsave,x=SA.I[ix],pn=btn.closest('.sa-gp'),msg=pn.querySelector('.sa-gm'),v=pn.querySelector('select').value,wk=pn.querySelector('input').value.trim();
+  if(!x||!x.key){msg.textContent='Kasus ini tidak bisa dikelompokkan manual.';return}
+  if(!wk){msg.textContent='Masukkan Write Key.';return}
+  btn.disabled=true;msg.textContent='Menyimpan…';
+  try{
+    const r=await siApi('sr_regroup',{wkey:wk,gkey:x.key,g:v});
+    SA.wk=wk;SI.data.grp=r.grp||{};x.g=v||saGrp(x);x.man=v?1:0;
+    const tg=pn.closest('.sa-cs').querySelector('.sa-gtag');if(tg)tg.textContent=SA_GM[x.g][1]+(x.man?' ✎':'');
+    msg.textContent='Tersimpan.';toast('Kelompok issue diperbarui');renderSa();
+  }catch(e){msg.textContent=e&&e.code==='bad-write-key'?'Write Key salah.':e&&(e.code==='bad-action'||/versi terbaru/i.test(e.message||''))?'Web App sales belum diperbarui (tempel Code.gs terbaru lalu Deploy).':((e&&e.message)||String(e))}
+  btn.disabled=false;
+}
+function saCase(x){
+  const g=SA_GM[x.g]||SA_GM.lain,F=x.fotos||[];
+  return `<div class="sa-cs"><div class="sa-ch1"><div><b>${esc(x.mitra)}</b> · ${esc(x.sta)}</div><div class="sa-tags"><span class="sa-tg ${x.type==='Issue'?'mid':''}">${esc(x.type)}</span>${x.urg?`<span class="sa-tg ${x.urg==='tinggi'?'bad':'mid'}">urgensi ${esc(x.urg)}</span>`:''}<span class="sa-tg sa-gtag">${esc(g[1])}${x.man?' ✎':''}</span>${x.key?`<button type="button" class="sa-gb" data-sagr="${x.ix}" title="Ubah kelompok issue (perlu Write Key)" aria-label="Ubah kelompok issue">${SA_ICO}</button>`:''}</div></div>${x.key?saGrpPanel(x):''}
+    <div class="foot">${esc(x.reg)} · ${esc(fmtD(x.tgl))}${x.sales?' · '+esc(x.sales):''}${x.dampak?' · dampak '+nf(x.dampak)+' pelanggan':''}</div>
+    <p class="sa-tx">${esc(x.tx)}</p>
+    ${F.length?`<div class="sa-pg">${F.map(f=>`<div>${saThumb(f,x.mitra+' · '+x.sta+' · '+fmtD(x.tgl),110)}<small>${f.ts?esc(siJam(f.ts)):''}${f.geo?` · <a href="https://maps.google.com/?q=${f.geo.lat},${f.geo.lng}" target="_blank" rel="noopener">peta</a>`:''}</small></div>`).join('')}</div>`:'<div class="foot">Tidak ada foto pada kasus ini.</div>'}
+    ${x.rid?`<button type="button" class="xls" data-sarep="${esc(x.rid)}">Buka laporan lengkap</button>`:'<span class="foot">Dilaporkan lewat Issue Mitra (tanpa laporan harian).</span>'}</div>`;
+}
+function saPopList(title,sub,L,extra){
+  const el=siPopEl();$('siPT').textContent=title;$('siPS').textContent=sub;$('siPP').hidden=true;
+  const S=L.slice().sort((a,b)=>saPri(b)-saPri(a)||String(b.tgl).localeCompare(String(a.tgl)));
+  $('siPB').innerHTML=(extra||'')+'<div class="sa-cg">'+S.slice(0,80).map(saCase).join('')+'</div>'+(S.length>80?`<p class="foot">Menampilkan 80 dari ${nf(S.length)} kasus (urutan: prioritas lalu terbaru).</p>`:'')||'<p class="ds-empty">Tidak ada kasus.</p>';
+  $('siPB').querySelectorAll('[data-saph]').forEach(b=>b.onclick=()=>siLightbox(saPhBig(b.dataset.saph),b.dataset.cap));
+  $('siPB').querySelectorAll('[data-sagr]').forEach(b=>b.onclick=()=>{const p=b.closest('.sa-cs').querySelector('.sa-gp');if(p)p.hidden=!p.hidden});
+  $('siPB').querySelectorAll('[data-sagsave]').forEach(b=>b.onclick=()=>saRegroup(b));
+  $('siPB').querySelectorAll('[data-sarep]').forEach(b=>b.onclick=()=>siPop(b.dataset.sarep));
+  el.hidden=false;document.body.style.overflow='hidden';$('siPB').scrollTop=0;
+}
+function saTop3(o){const t=saTop(saCount(o.L,x=>x.g),3);return t.length?t.map(([k,n])=>`<div class="sa-gi"><span>${esc(SA_GM[k][1])}</span><b>${n}</b></div>`).join(''):'<span class="foot">-</span>'}
+function saEscHtml(){
+  const q=String(SA.q||'').trim().toLowerCase(),EM=SA.EM||[];
+  const F=EM.filter(o=>(!SA.rg||o.reg===SA.rg)&&(!q||o.mitra.toLowerCase().includes(q)||o.sta.some(s=>String(s).toLowerCase().includes(q))));
+  const flt=q||SA.rg,EL=SA.all||flt?F:F.slice(0,3);
+  if(!EL.length)return `<p class="ds-empty">${flt?'Tidak ada mitra yang cocok dengan pencarian atau region ini.':'Tidak ada mitra yang perlu dieskalasi pada periode ini.'}</p>`;
+  const row=(o,n)=>{const nf2=o.L.reduce((t,x)=>t+(x.fotos||[]).length,0),ix=EM.indexOf(o),st=o.sta.slice(0,3),more=o.sta.length-st.length;
+    return `<tr class="${o.es?'sa-es':'sa-fl'}" data-saem="${ix}" tabindex="0" title="${o.es?'Eskalasi':'Follow up'} · klik untuk lihat kasus dan foto"><td class="c">${n}</td><td class="sa-tm"><b>${esc(o.mitra)}</b>${saRekChips(o)}</td><td>${esc(o.reg)}</td><td>${st.map(x=>esc(saClip(x,26))).join(', ')}${more>0?` <span class="sa-more">+${more}</span>`:''}</td><td>${sxSalesTd(o.mitra)}</td><td>${saTop(saCount(o.L,x=>x.g),3).map(([k,c])=>`<div class="sa-gi"><span>${esc(SA_GM[k][1])}</span><b>${c}</b></div>`).join('')}</td><td class="c">${nf(o.L.length)}${nf2?`<small class="sa-sm">${nf(nf2)} foto</small>`:''}</td><td class="c"><span class="sa-sc">${o.sk}</span></td></tr>`};
+  return `<div class="tw"><table class="sa-t sa-xl"><thead><tr><th class="c">No</th><th>Mitra</th><th>Region</th><th>Stasiun</th><th>Sales yang mengunjungi</th><th>Kelompok issue</th><th class="c">Kasus</th><th class="c">Skor</th></tr></thead><tbody>${EL.map((o,i)=>row(o,i+1)).join('')}</tbody></table></div><p class="foot">Garis <b style="color:#b42318">merah</b> = eskalasi, <b style="color:#d97706">kuning</b> = follow up. ${flt?nf(F.length)+' mitra ditemukan.':''}${!flt&&F.length>3?` <button type="button" class="lnk" id="saAll">${SA.all?'Tampilkan 3 teratas saja':'Tampilkan semua '+nf(F.length)+' mitra'}</button>`:''}</p>`;
+}function saBindEsc(){
+  const el=$('v-sa');if(!el)return;
+  el.querySelectorAll('[data-saem]').forEach(b=>{b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}};b.onclick=()=>{const o=SA.EM[+b.dataset.saem];if(o)saPopList(o.mitra+' · '+o.reg,o.sta.length+' stasiun · '+o.L.length+' kasus · skor '+o.sk,o.L,saRekBox(o))}});
+  const al=$('saAll');if(al)al.onclick=()=>{SA.all=!SA.all;$('saEsc').innerHTML=saEscHtml();saBindEsc()};
+}
+function saView(){
+  const C=siCalc(),items=saItems(C),G=saGroups(items),E=saEscal(items,C);SA.I=items;SA.E=E;
+  const REG=[...new Set(items.map(x=>x.reg))].sort((a,b)=>a.localeCompare(b,'id'));
+  const nIs=items.filter(x=>x.type==='Issue').length,nTm=items.length-nIs,nFt=items.filter(x=>x.fotos.length).length;
+  const TOT=Math.max(1,items.length),pc=n=>(n/TOT*100).toFixed(n/TOT*100>=10?0:1).replace('.',',')+'%';
+  const col=k=>SA_COL[G.findIndex(g=>g.k===k)%SA_COL.length];
+  const tiles=`<section class="card rg-sec ds-sec sa-comp"><div class="lg-hd"><div><h2>Komposisi issue &amp; temuan</h2><p>${nf(items.length)} kasus dari ${nf(C.per.length)} laporan (${esc(fmtD(C.from))} – ${esc(fmtD(C.day))}) · ${nf(nIs)} issue · ${nf(nTm)} temuan · ${nf(nFt)} berfoto. Klik salah satu baris untuk melihat kasus, mitra, dan fotonya.</p></div></div>
+    ${G.length?`<ol class="sa-rk">${G.slice(0,SA.rk?99:5).map((g,i)=>{const w=Math.max(3,Math.round(g.tot/G[0].tot*100)),cl=i===0?'#b42318':i===1?'#d97706':i===2?'#1d4ed8':'#8a97b3';return `<li><button type="button" class="sa-rr" data-sagk="${g.k}" title="Lihat ${g.tot} kasus"><span class="sa-no" style="background:${cl}">${i+1}</span><span class="sa-nm">${esc(g.n)}${g.tinggi?` <em>${nf(g.tinggi)} urgensi tinggi</em>`:''}</span><span class="sa-tr"><i style="width:${w}%;background:${cl}"></i></span><b>${nf(g.tot)}</b><small>${pc(g.tot)}</small></button></li>`}).join('')}</ol>${G.length>5?`<p class="sa-ex-b"><button type="button" class="btn sm sec" id="saRk">${SA.rk?'Tampilkan 5 teratas saja':'Lihat semua '+G.length+' kelompok'}</button></p>`:''}`:'<p class="ds-empty">Belum ada issue atau temuan pada periode ini.</p>'}</section>`;
+  const maxG=Math.max(1,...G.map(g=>g.tot));
+  const grpL=G.map((g,gi)=>{
+    const S=g.L.slice().sort((a,b)=>saPri(b)-saPri(a)||String(b.tgl).localeCompare(String(a.tgl)));
+    const ph=S.flatMap(x=>(x.fotos||[]).map(f=>({f,x}))).slice(0,4),nPh=g.L.reduce((t,x)=>t+(x.fotos||[]).length,0);
+    return `<div class="sa-g${g.kritis?' kr':''}"><button type="button" class="sa-gh" data-sagk="${g.k}" title="Lihat semua kasus"><b>${esc(g.n)}</b>${g.kritis?'<span class="sa-tg bad">kritis</span>':''}<span class="sa-n">${nf(g.tot)}</span></button>
+      <div class="sa-bar"><i style="width:${Math.round(g.tot/maxG*100)}%"></i></div>
+      <div class="sa-m">${nf(g.mitra)} mitra · ${nf(g.iss)} issue · ${nf(g.tem)} temuan${g.tinggi?` · <b>${nf(g.tinggi)} urgensi tinggi</b>`:''} · ${g.reg.map(r=>esc(r[0])+' '+r[1]).join(' · ')}</div>
+      ${ph.length?`<div class="sa-pr">${ph.map(p=>saThumb(p.f,p.x.mitra+' · '+p.x.sta+' · '+fmtD(p.x.tgl)+' · '+saClip(p.x.tx,80),64)).join('')}${nPh>4?`<button type="button" class="sa-more" data-sagk="${g.k}">+${nPh-4}</button>`:''}</div>`:''}
+      <ul class="sa-ex">${S.slice(0,3).map(x=>`<li><button type="button" class="sa-lk" data-sacase="${x.ix}"><b>${esc(x.mitra)}</b> · ${esc(saClip(x.sta,40))}</button><span>${esc(saClip(x.tx,80))}</span></li>`).join('')}</ul>
+      ${g.tot>3?`<button type="button" class="lnk" data-sagk="${g.k}">Lihat semua ${nf(g.tot)} kasus ›</button>`:''}</div>`;
+  });
+  const grp=grpL.slice(0,4).join('')+(grpL.length>4?(SA.exp?grpL.slice(4).join(''):'')+`</div><p class="sa-ex-b"><button type="button" class="btn sm sec" id="saExp" aria-expanded="${SA.exp?'true':'false'}">${SA.exp?'Ciutkan kelompok lainnya':'Expand: lihat '+(grpL.length-4)+' kelompok lainnya'}</button></p><div>`:'');
+  const regT=REG.length?`<div class="sa-rgs">${REG.map(r=>{const rs=items.filter(x=>x.reg===r),tg=saTop(saCount(rs,x=>x.g),3),mx=tg[0]?tg[0][1]:1,hi=rs.filter(x=>x.urg==='tinggi').length;return `<div class="sa-rc"><button type="button" class="sa-rh" data-sareg="${esc(r)}"><b>${esc(r)}</b><span>${nf(rs.length)} kasus · ${nf(new Set(rs.map(x=>x.mitra+'|'+x.sta)).size)} stasiun${hi?` · <em>${nf(hi)} urgensi tinggi</em>`:''}</span></button>${tg.map(([k,n],i)=>`<button type="button" class="sa-rl" data-sareg="${esc(r)}" data-sagk="${k}" title="Lihat ${n} kasus"><span class="sa-rn">${esc(SA_GM[k][1])}</span><span class="sa-tr"><i style="width:${Math.max(6,Math.round(n/mx*100))}%;background:${['#b42318','#d97706','#1d4ed8'][i]}"></i></span><b>${n}</b></button>`).join('')}</div>`}).join('')}</div>`:'<p class="ds-empty">Belum ada issue atau temuan pada periode ini.</p>';
+  const EM=saEscMitra(E);SA.EM=EM;
+  const esc2=`<div class="sa-sq"><input type="search" id="saQ" placeholder="Cari mitra atau stasiun…" value="${esc(SA.q||'')}" aria-label="Cari mitra atau stasiun"><select id="saRg" aria-label="Filter region"><option value="">Semua region</option>${[...new Set(EM.map(o=>o.reg))].filter(Boolean).sort().map(r=>`<option value="${esc(r)}"${SA.rg===r?' selected':''}>${esc(r)}</option>`).join('')}</select></div><div id="saEsc">${saEscHtml()}</div>`;
+
+  return `${tiles}
+    <section class="card rg-sec ds-sec"><div class="lg-hd"><div><h2>Kelompok issue &amp; temuan</h2><p>Dikelompokkan otomatis dari isi laporan. Klik judul kelompok, foto, atau nama mitra untuk melihat detail dan foto bukti.</p></div></div>${G.length?`<div class="sa-gs">${grp}</div>`:'<p class="ds-empty">Belum ada issue atau temuan pada periode ini.</p>'}</section>
+    <section class="card rg-sec ds-sec"><div class="lg-hd"><div><h2>Issue &amp; temuan per regional</h2><p>Tiga masalah terbesar di tiap regional. Klik nama regional atau baris masalah untuk melihat kasus, mitra, dan foto.</p></div></div>${regT}</section>
+    <section class="card rg-sec ds-sec"><div class="lg-hd"><div><h2>Mitra wajib eskalasi dan follow up</h2></div></div>${esc2}</section>${saSepakat(C)}${saTren(C)}${saIsoAn(C)}`;
+}
+function renderSa(){
+  const el=$('v-sa');if(!el)return;
+  if(!SI.data&&!SI.busy&&!SI.err&&!SI.need)siLoad().then(()=>{if(CUR==='sa'){renderSa();updateHeader()}});
+  const y=window.scrollY,ok=!!SI.data;
+  el.innerHTML=`<div class="sechead"><div><div class="eyebrow">Daily Report Sales Internal Starlite</div><h2 class="big">Analisis Hasil Kunjungan Sales</h2></div></div>
+    ${SI.need||SI.err?`<p class="note"><b>Data belum bisa dimuat.</b> ${esc(SI.err||'Masukkan ADMIN_KEY di menu Daily Report Internal Sales Starlite FTTH (Pengaturan), lalu buka menu ini lagi.')}</p>`:''}
+    ${ok?saView():(SI.err||SI.need?'':'<section class="card"><p class="wo-mut">Memuat laporan sales internal…</p></section>')}`;
+  window.scrollTo(0,y);
+  const sc=(s,fn)=>el.querySelectorAll(s).forEach(fn);
+  const rk=$('saRk');if(rk)rk.onclick=()=>{SA.rk=!SA.rk;renderSa()};
+  const ex=$('saExp');if(ex)ex.onclick=()=>{SA.exp=!SA.exp;renderSa()};
+  saBindEsc();
+  const qq=$('saQ');if(qq)qq.oninput=()=>{SA.q=qq.value;$('saEsc').innerHTML=saEscHtml();saBindEsc()};const rr=$('saRg');if(rr)rr.onchange=()=>{SA.rg=rr.value;$('saEsc').innerHTML=saEscHtml();saBindEsc()};
+  const ta=$('saTlAll');if(ta)ta.onclick=()=>{SA.tlAll=!SA.tlAll;renderSa()};const ia=$('saIsAll');if(ia)ia.onclick=()=>{SA.isAll=!SA.isAll;renderSa()};
+  const per=fmtD(siCalc().from)+' – '+fmtD(SI.day||todayWib());
+  sc('[data-saph]',b=>b.onclick=ev=>{ev.stopPropagation();siLightbox(saPhBig(b.dataset.saph),b.dataset.cap)});
+  sc('[data-sacase]',b=>b.onclick=()=>{const x=SA.I[+b.dataset.sacase];if(x)saPopList(x.mitra+' · '+x.sta,x.reg+' · '+per,[x])});
+  sc('[data-saes]',b=>b.onclick=()=>{const o=SA.E[+b.dataset.saes];if(o)saPopList(o.mitra+' · '+o.sta,o.reg+' · skor '+o.sk+' · '+[...o.why].join(', '),o.L)});
+  sc('[data-sagk],[data-sareg]',b=>{if(b.hasAttribute('data-saph')||b.hasAttribute('data-sacase')||b.hasAttribute('data-saes'))return;b.onclick=()=>{
+    const k=b.dataset.sagk,r=b.dataset.sareg,L=SA.I.filter(x=>(!k||x.g===k)&&(!r||x.reg===r));
+    saPopList((k?SA_GM[k][1]:'Semua kelompok')+(r?' · '+r:''),nf(L.length)+' kasus · '+per,L)}});
+}
+
 function siTlEvents(r){
   const c=r.checkin||{},E=[],join=a=>a.filter(Boolean).join(' · ');
   /* catatan waktu tiap langkah pengisian (jam mulai mengisi sampai terakhir diubah) */
   Object.keys(r.stepT||{}).forEach(k=>{const s=r.stepT[k],i=+k;if(!s||!s.a||!SI_STEPN[i])return;const a=siJam(s.a),b=siJam(s.b);
     const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),d=a!=='-'&&b!=='-'?mm(b)-mm(a):0;
     E.push({t:a,c:'#6366f1',h:'Mengisi '+SI_STEPN[i],d:d>0?`sampai ${b} (${d} menit)`:'',step:1})});
-  if(c.berangkat&&c.berangkat.jam)E.push({t:siJam(c.berangkat.jam),c:'#0891b2',h:'Berangkat ke tempat kerja',d:''});
-  if(r.checkin_at)E.push({t:siJam(r.checkin_at),c:'#1d4ed8',h:'Check-in',d:join([SI_LOK[c.lokasi]||'',c.kota||'',r.mitra,r.stasiun])});
+  if(c.berangkat&&c.berangkat.jam)E.push({t:siJam(c.berangkat.jam),c:'#0891b2',h:'Berangkat ke tempat kerja',d:'',g:c.berangkat.geo});
+  if(r.checkin_at)E.push({t:siJam(r.checkin_at),c:'#1d4ed8',h:'Check-in',d:join([SI_LOK[c.lokasi]||'',c.kota||'',r.mitra,r.stasiun]),g:(c.selfie||{}).geo||(c.tempat||{}).geo});
   (r.visit||[]).forEach(v=>{
     const who=v.jenis==='odp'?(v.odp?'ODP '+v.odp+(v.pot==='ya'?' (potensial)':v.pot==='tidak'?' (tidak potensial)':''):''):v.jenis==='tawar'?[v.nama,v.hasil].filter(Boolean).join(' · '):(v.nama||'');
     const nf2=Array.isArray(v.fotos)?v.fotos.length:0;
-    E.push({t:siJam(v.jam),c:{join:'#0f766e',ling:'#7c3aed',odp:'#d97706',tawar:'#b42318',temuan:'#475569'}[v.jenis]||'#475569',h:SI_VT[v.jenis]||v.jenis||'Visit',d:join([who,nf2?nf2+' foto':''])});
+    E.push({t:siJam(v.jam),c:{join:'#0f766e',ling:'#7c3aed',odp:'#d97706',tawar:'#b42318',temuan:'#475569'}[v.jenis]||'#475569',h:SI_VT[v.jenis]||v.jenis||'Visit',d:join([who,nf2?nf2+' foto':'']),g:v.geo});
   });
-  if(r.checkout_at)E.push({t:siJam(r.checkout_at),c:'#15803d',h:'Check-out · laporan dikirim',d:''});
+  if(r.checkout_at)E.push({t:siJam(r.checkout_at),c:'#15803d',h:'Check-out · laporan dikirim',d:'',g:((r.checkout||{}).selfie||{}).geo});
   return E.filter(e=>e.t&&e.t!=='-').sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
 }
 function siTravel(a,b){const x=siJam(a),y=siJam(b);if(x==='-'||y==='-')return '-';const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),m=mm(y)-mm(x);return m<0?'-':m>=60?Math.floor(m/60)+' jam '+(m%60)+' menit':m+' menit'}
 function siTimeline(r){
   const E=siTlEvents(r);if(!E.length)return '';
   const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),gap=(a,b)=>{const m=mm(b)-mm(a);return m>0?(m>=60?Math.floor(m/60)+' j'+(m%60?' '+m%60+' m':''):m+' m'):''};
-  return `<h4 class="rg-h4" style="margin-top:4px">Garis waktu kegiatan</h4><div class="tlh">${E.map((e,i)=>`<div class="tlh-i" style="--c:${e.c}"><div class="tlh-t">${esc(e.t)}</div><span class="tlh-dot" aria-hidden="true"><i></i></span><div class="tlh-b"><b>${esc(e.h)}</b>${e.d?`<div class="tlh-d">${esc(e.d)}</div>`:''}${i&&gap(E[i-1].t,e.t)?`<span class="tlh-g">+${gap(E[i-1].t,e.t)}</span>`:''}</div></div>`).join('')}</div>`;
+  let lg=null,tk=0;E.forEach(e=>{const g=e.g;if(g&&isFinite(+g.lat)&&isFinite(+g.lng)){const q={lat:+g.lat,lng:+g.lng};if(lg){e.km=siHav(lg,q);tk+=e.km}lg=q}});
+  const kmc=e=>e.km>=0.05?`<span class="tlh-g km">${siKm(e.km)}</span>`:'';
+  return `<h4 class="rg-h4" style="margin-top:4px">Garis waktu kegiatan${tk>=0.05?`<span class="tlh-tot">Total jarak tempuh ${siKm(tk)} <i>(garis lurus antar titik GPS)</i></span>`:''}</h4><div class="tlh">${E.map((e,i)=>`<div class="tlh-i" style="--c:${e.c}"><div class="tlh-t">${esc(e.t)}</div><span class="tlh-dot" aria-hidden="true"><i></i></span><div class="tlh-b"><b>${esc(e.h)}</b>${e.d?`<div class="tlh-d">${esc(e.d)}</div>`:''}${i&&gap(E[i-1].t,e.t)?`<span class="tlh-g">+${gap(E[i-1].t,e.t)}</span>`:''}${kmc(e)}</div></div>`).join('')}</div>`;
 }
 function siReport(r,o){
   o=o||{};
@@ -8437,10 +9021,10 @@ const siPrint=siPdf;
 /*CORE-END*/
 function siPop(id){
   const r=((SI.data&&SI.data.reports)||[]).find(x=>x.id===id);if(!r)return;
-  const el=siPopEl();
+  const el=siPopEl();$('siPP').hidden=false;
   $('siPT').textContent=r.nama+(r.jabatan?' ('+r.jabatan+')':'')+' · '+fmtD(r.tanggal);
   $('siPS').innerHTML=`${esc(r.mitra)} · <b>${esc(r.stasiun)}</b> · masuk ${siJam(r.checkin_at)} · pulang ${siJam(r.checkout_at)} · ${siRepSt(r.status,r.tanggal).k==='ok'?'laporan lengkap':siRepSt(r.status,r.tanggal).k==='no'?'laporan tidak lengkap':'baru check-in'}`;
-  $('siPB').innerHTML=`<iframe id="siRf" title="Laporan lengkap" scrolling="no" style="width:100%;height:480px;border:0;display:block;flex:none"></iframe>
+    $('siPB').innerHTML=`<iframe id="siRf" title="Laporan lengkap" scrolling="no" style="width:100%;height:480px;border:0;display:block;flex:none"></iframe>
     <h4 class="rg-h4">Tinjauan atasan</h4>
     <textarea id="siRv" class="si-rv" maxlength="1000" placeholder="Catatan untuk sales (opsional), tampil di riwayat form sales">${esc(r.catatan_review||'')}</textarea>
     <div class="ctl" style="margin-top:8px"><button id="siRvB" class="xls">${r.ditinjau_at?'Perbarui tinjauan':'Tandai sudah ditinjau'}</button><button id="siRvP" class="xls">Unduh PDF</button></div>
@@ -10715,7 +11299,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261211170000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214130000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
