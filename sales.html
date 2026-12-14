@@ -1630,6 +1630,7 @@ function remItems(){
   if(R&&R.sent&&R.sent.pagi&&!R.sent.akhir&&pxNowMin()>=PX_CO){
     let left=[];try{checks().forEach((x,i)=>{if(i>=2&&x.length)left.push(STEPS[i][1])})}catch(e){}
     o.push({k:'co',c:'bad',a:'co',t:'Anda belum check-out. Kirim laporan akhir sebelum pulang.'+(left.length?' Belum lengkap: '+left.join(', ')+'.':'')})}
+  if(R&&R.sent&&R.sent.pagi&&!R.sent.akhir&&!(pxNowMin()>=PX_CO))o.push({k:'co1',c:'info',a:'co',t:'Mau check-in di mitra berikutnya? Check-out dulu: lengkapi laporan lalu kirim laporan & check-out. Check-in ke-2 dan seterusnya baru bisa dimulai setelah check-out, supaya laporan tiap kunjungan lengkap.'});
   if(R&&R.sent&&R.sent.akhir&&nSesi()<2)o.push({k:'ses',c:'info',a:'ses',t:'Baru 1 kunjungan hari ini. Anda dihimbau melakukan lebih dari satu kunjungan per hari: check-in lagi di mitra atau lokasi berikutnya.'});
   if(homeMissing())o.push({k:'home',c:'bad',a:'home',t:'Lokasi rumah belum didaftarkan. Daftarkan saat Anda di rumah, sebelum check-in atau setelah check-out, agar laporan akurat.'});
   if(S.me&&!S.me.ho){const n=pfRows().filter(x=>x.due&&!x.fu.stop).length;if(n)o.push({k:'pf',c:'info',a:'pf',t:`${n} prospek perlu dihubungi lagi.`})}
@@ -2489,7 +2490,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214430000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
+PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214440000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
   manifest:{name:'Daily Report Sales Internal Starlite',short_name:'Daily Report',description:'Laporan harian sales internal Starlite: absensi, briefing, visit, issue, dan evaluasi',
     start_url:'sales.html?'+(T?'t='+encodeURIComponent(T)+'&':'')+'pwa=1',scope:'sales.html',
     icons:[{src:'sales-icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'sales-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'sales-icon-512-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},

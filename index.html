@@ -8861,21 +8861,28 @@ function renderSa(){
 
 function siTlEvents(r){
   const c=r.checkin||{},E=[],join=a=>a.filter(Boolean).join(' · ');
+  /* sesi check-in: ke-1..n-1 dari r.sesi, ke-n = check-in terakhir. Kegiatan dikelompokkan menurut jam check-in tiap sesi, urut: check-in, kegiatan, check-out. */
+  const SS=(r.sesi||[]).map(z=>({ci:z.checkin_at,co:z.checkout_at,c:z.checkin||{},ko:z.checkout||{},m:z.mitra,s:z.stasiun}))
+    .concat([{ci:r.checkin_at,co:r.checkout_at,c:c,ko:r.checkout||{},m:r.mitra,s:r.stasiun}]),N=SS.length,multi=N>1;
+  const st=SS.map(z=>siJam(z.ci));
+  const sidx=t=>{let k=0;st.forEach((x,i)=>{if(x!=='-'&&t>=x)k=i});return k};
+  const num=k=>multi?' ke-'+(k+1):'';
   /* catatan waktu tiap langkah pengisian (jam mulai mengisi sampai terakhir diubah) */
   Object.keys(r.stepT||{}).forEach(k=>{const s=r.stepT[k],i=+k;if(!s||!s.a||!SI_STEPN[i])return;const a=siJam(s.a),b=siJam(s.b);
     const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),d=a!=='-'&&b!=='-'?mm(b)-mm(a):0;
-    E.push({t:a,c:'#6366f1',h:'Mengisi '+SI_STEPN[i],d:d>0?`sampai ${b} (${d} menit)`:'',step:1})});
-  if(c.berangkat&&c.berangkat.jam)E.push({t:siJam(c.berangkat.jam),c:'#0891b2',h:'Berangkat ke tempat kerja',d:'',g:c.berangkat.geo});
-  if(r.checkin_at)E.push({t:siJam(r.checkin_at),c:'#1d4ed8',h:'Check-in',d:join([SI_LOK[c.lokasi]||'',c.kota||'',r.mitra,r.stasiun]),g:(c.selfie||{}).geo||(c.tempat||{}).geo});
+    E.push({t:a,s:a==='-'?0:sidx(a),o:1,c:'#6366f1',h:'Mengisi '+SI_STEPN[i],d:d>0?`sampai ${b} (${d} menit)`:'',step:1})});
+  if(c.berangkat&&c.berangkat.jam){const bj=siJam(c.berangkat.jam);E.push({t:bj,s:bj==='-'?0:sidx(bj),o:0,c:'#0891b2',h:'Berangkat ke tempat kerja',d:'',g:c.berangkat.geo})}
+  SS.forEach((z,k)=>{
+    if(z.ci)E.push({t:siJam(z.ci),s:k,o:0,c:'#1d4ed8',h:'Check-in'+num(k),d:join([SI_LOK[z.c.lokasi]||'',z.c.kota||'',z.m,z.s]),g:(z.c.selfie||{}).geo||(z.c.tempat||{}).geo});
+    if(z.co)E.push({t:siJam(z.co),s:k,o:9,c:'#15803d',h:'Check-out'+num(k)+(k===N-1?' · laporan dikirim':''),d:'',g:(z.ko.selfie||{}).geo});
+    else if(multi&&k<N-1)E.push({t:siJam(SS[k+1].ci),s:k,o:8,c:'#dc2626',h:'Belum check-out'+num(k),d:'Check-in berikutnya dibuat tanpa check-out',g:null});
+  });
   (r.visit||[]).forEach(v=>{
     const who=v.jenis==='ont'?['Fisik '+(v.fisik==null||v.fisik===''?'-':v.fisik)+' / catatan '+(v.catatan==null||v.catatan===''?'-':v.catatan),v.lok==='kantor'?'kantor':'gudang'].join(' · '):v.jenis==='odp'?(v.odp?'ODP '+v.odp+(v.pot==='ya'?' (potensial)':v.pot==='tidak'?' (tidak potensial)':''):''):v.jenis==='tawar'?[v.nama,v.hasil].filter(Boolean).join(' · '):(v.nama||'');
-    const nf2=Array.isArray(v.fotos)?v.fotos.length:0;
-    E.push({t:siJam(v.jam),c:{join:'#0f766e',ling:'#7c3aed',odp:'#d97706',ont:'#0369a1',tawar:'#b42318',temuan:'#475569'}[v.jenis]||'#475569',h:SI_VT[v.jenis]||v.jenis||'Visit',d:join([who,nf2?nf2+' foto':'']),g:v.geo});
+    const nf2=Array.isArray(v.fotos)?v.fotos.length:0,vt=siJam(v.jam);
+    E.push({t:vt,s:vt==='-'?0:sidx(vt),o:2,c:{join:'#0f766e',ling:'#7c3aed',odp:'#d97706',ont:'#0369a1',tawar:'#b42318',temuan:'#475569'}[v.jenis]||'#475569',h:SI_VT[v.jenis]||v.jenis||'Visit',d:join([who,nf2?nf2+' foto':'']),g:v.geo});
   });
-  if(r.checkout_at)E.push({t:siJam(r.checkout_at),c:'#15803d',h:'Check-out · laporan dikirim',d:'',g:((r.checkout||{}).selfie||{}).geo});
-  /* check-in ke-2 dst: garis waktu dimulai dari jam check-in tersebut (kegiatan sesi sebelumnya tidak ikut) */
-  const t0=(r.sesi||[]).length&&r.checkin_at?siJam(r.checkin_at):'';
-  return E.filter(e=>e.t&&e.t!=='-'&&(!t0||t0==='-'||e.t>=t0)).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
+  return E.filter(e=>e.t&&e.t!=='-').sort((a,b)=>a.s-b.s||(a.t<b.t?-1:a.t>b.t?1:0)||a.o-b.o);
 }
 function siTravel(a,b){const x=siJam(a),y=siJam(b);if(x==='-'||y==='-')return '-';const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),m=mm(y)-mm(x);return m<0?'-':m>=60?Math.floor(m/60)+' jam '+(m%60)+' menit':m+' menit'}
 function siTimeline(r){
@@ -11381,7 +11388,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214430000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214440000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
