@@ -620,7 +620,10 @@ async function demoApi(a,q){
       v.forEach(x=>{cnt[x.jenis]=(cnt[x.jenis]||0)+1;if(x.jenis==='tawar')tw[x.hasil||'-']=(tw[x.hasil||'-']||0)+1;if(x.jenis==='odp'&&x.pot==='ya')odpY++});
       return {id:r.id,d:r.tanggal,sid:sid(r.hp),own:hpK(r.hp)===me,n:r.nama,j:r.jabatan||'',rg:r.region||r.regional||'',m:r.mitra||'',s:r.stasiun||'',st:r.status,ci:r.checkin_at||'',co:r.checkout_at||'',kota:c.kota||'',lok:c.lokasi||'',nv:v.length,sf:((c.selfie||{}).id)||'',vis:cnt,tw,odpY,
         iss:(r.issue||[]).map(x=>({k:x.kat,u:x.urg,d:+x.dampak||0,t:String((x.poin||[])[0]||'').slice(0,110)})),pr:v.filter(x=>x.jenis==='tawar').map(x=>({n:x.nama||'',t:x.telp||'',a:x.alamat||'',h:x.hasil||''})),pen:(r.ach||{}).penyebab||[],ar:{r:au.reg,rl:au.reg_lw,a:au.act,al:au.act_lw,tr:au.tr_reg,ta:au.tr_act},tl:(r.tl||[]).length,tlx:(r.tl||[]).slice(0,10).map(x=>({m:String(x.masalah||'').slice(0,110),p:String(x.pic||'').slice(0,40),dl:String(x.deadline||''),s:String(x.status||'baru')}))}});
-    const im=(D.iss||[]).filter(x=>x.sumber==='mitra').map(x=>({sid:sid(x.hp),n:x.sales,d:x.tanggal,k:x.kategori,dl:x.deadline,st:x.status,sel:String(x.selesai_at||'').slice(0,10),key:x.mitra+'|'+x.stasiun+'|'+x.kategori}));
+    if(!out.length){const NM=['Sales Contoh A','Sales Contoh B','Sales Contoh C','Sales Contoh D'],RG=['JATENG','JABAR','JATIM','JABODEBEK - BANTEN'],HS=['Langsung registrasi','Tertarik','Pikir-pikir','Tidak tertarik'];
+      for(let i=0;i<14;i++){const k=i%4,day=addD(d,-(i%10)),pr=[];for(let j=0;j<2+(i%2);j++){const e=(i+j)%5;pr.push({n:'Calon '+(i+1)+'-'+(j+1),t:'0812345'+(e===0?'7890':e===1?'1111':String(1000+i*7+j)),a:'Jl. Contoh '+(j+1),h:HS[(i+j)%4]})}
+        const tw={};pr.forEach(x=>{tw[x.h]=(tw[x.h]||0)+1});
+        out.push({id:'demo_'+i,d:day,sid:'sdemo'+k,own:false,n:NM[k],j:'Sales Lead',rg:RG[k],m:'Mitra Contoh '+(k+1),s:'STA-'+(k+1),st:'lengkap',ci:day+' 09:00:00',co:day+' 16:00:00',kota:'Kota Contoh',lok:'lapangan',nv:3,sf:'',vis:{tawar:pr.length,odp:1},tw,odpY:1,iss:i%3===0?[{k:'network',u:'sedang',d:5,t:'Contoh issue jaringan di area '+(k+1)}]:[],pr,pen:[],ar:{},tl:0,tlx:[]})}}    const im=(D.iss||[]).filter(x=>x.sumber==='mitra').map(x=>({sid:sid(x.hp),n:x.sales,d:x.tanggal,k:x.kategori,dl:x.deadline,st:x.status,sel:String(x.selesai_at||'').slice(0,10),key:x.mitra+'|'+x.stasiun+'|'+x.kategori}));
     return {ok:true,today:d,reports:out,nsales:D.sal.length,im}}
   if(a==='sr_teammap'){const from=addD(d,-59),sid=h=>'s'+hpK(h).slice(-6),B=[[-6.2,106.85],[-6.91,107.61],[-7.0,110.42],[-7.25,112.75],[-7.8,110.37],[-7.98,112.63],[-6.59,106.8],[-7.43,109.25]];
     const hs=x=>{let t=0;for(const c of String(x))t=(t*31+c.charCodeAt(0))>>>0;return t};
@@ -777,11 +780,12 @@ const ITEMS=[['wo','WO open'],['wfp','Waiting first payment'],['iso','Isolir (su
 const ISS=[['community','Community case'],['apps','Apps issue'],['network','Network'],['mitra','Internal mitra'],['sdm','Kekurangan tim sales & IKR'],['area','Area belum siap (RFS) & terbatas'],['promosi','Kekurangan material promosi'],['kompetitor','Persaingan dengan pesaing & RT/RW net'],['insentif','Insentif sales belum cair'],['infra','ODP & kabel rusak / tidak rapi'],['lapangan','Potensi rendah & kendala lapangan'],['lain','Lainnya']];
 const URG=[['rendah','Rendah'],['sedang','Sedang'],['tinggi','Tinggi']];
 const PENY=['Jaringan / ODP penuh','Kendala aplikasi','Pembayaran pelanggan','IKR / mitra kurang','Pelanggan menolak','Cuaca','Lainnya'];
-const VT={join:['Join visit sales mitra','mendampingi sales mitra · 3-10 foto'],ling:['Visit lingkungan / affiliator','RT/RW, tokoh, komunitas · 3-10 foto'],odp:['Cek ODP & HP potensial','sisa port dan rumah sekitar · 3-10 foto'],tawar:['Penawaran langsung','nama & telepon calon pelanggan · 3-10 foto'],temuan:['Temuan di lapangan','hal penting lain · 3-10 foto']};
+const VT={join:['Join visit sales mitra','mendampingi sales mitra · 3-10 foto'],ling:['Visit lingkungan / affiliator','RT/RW, tokoh, komunitas · 3-10 foto'],odp:['Cek ODP & HP potensial','sisa port dan rumah sekitar · 3-10 foto'],ont:['Cek stok ONT mitra','hitung ONT di kantor / gudang mitra · 3-10 foto'],tawar:['Penawaran langsung','nama & telepon calon pelanggan · 3-10 foto'],temuan:['Temuan di lapangan','hal penting lain · 3-10 foto']};
 const VG={
  join:{t:'Mendampingi sales mitra saat menawarkan atau bertemu calon pelanggan, supaya cara kerja dan kendala mereka terlihat langsung.',f:['Foto bersama sales mitra yang didampingi','Foto lokasi atau area kegiatan','Foto kegiatan saat berlangsung (door-to-door, presentasi, materi yang dipakai)'],i:'Satu poin untuk satu hal: kegiatan yang dilakukan, hasilnya (jumlah rumah dikunjungi, jumlah yang tertarik), kendala, dan masukan Anda untuk sales mitra.',x:'Mendampingi sales Budi (Mitra XYZ) di Perum Griya Asri: 12 rumah dikunjungi, 3 tertarik. Kendala: brosur habis, harga paket belum dipahami warga.'},
  ling:{t:'Mengunjungi lingkungan atau affiliator (ketua RT/RW, tokoh masyarakat, komunitas) untuk membangun jaringan rekomendasi pelanggan.',f:['Foto gerbang, papan nama, atau tanda lingkungan','Foto kondisi area (rumah, ruko, jalan)','Foto bersama tokoh atau affiliator (jika bersedia)'],i:'Hasil pertemuan: respons mereka, perkiraan jumlah rumah yang berpotensi, dan kesepakatan tindak lanjut (siapa, apa, kapan).',x:'Bertemu Pak RT 05 Perum Griya Asri. Bersedia membagikan info paket di grup warga (±120 KK). Tindak lanjut: kirim brosur hari Jumat.'},
  odp:{t:'Memastikan ODP di stasiun masih punya sisa port dan ada rumah di sekitarnya yang bisa dilayani.',f:['Foto kotak ODP dengan label atau ID yang terbaca jelas','Foto bagian dalam ODP atau port yang tersisa','Foto lingkungan sekitar ODP (rumah-rumah yang terjangkau)'],i:'ID ODP persis seperti di label, sisa port, perkiraan jumlah rumah (HP) sekitar, lalu penilaian potensial atau tidak. Jika tidak potensial, tulis alasannya.',x:'ODP-CLG-FAA/012: sisa 4 port, sekitar 35 rumah dalam radius 100 m, potensial.'},
+ ont:{t:'Menghitung langsung stok ONT di kantor atau gudang mitra dan membandingkannya dengan catatan mitra, supaya ketersediaan perangkat untuk instalasi terpantau.',f:['Foto papan nama kantor atau gudang mitra','Foto tumpukan ONT yang dihitung (satu foto per rak atau kardus, jumlah terbaca)','Foto catatan atau layar stok mitra yang dibandingkan'],i:'Lokasi penyimpanan, jumlah ONT yang Anda hitung langsung, jumlah menurut catatan mitra, dan rincian baik atau rusak bila ada. Jika jumlahnya berbeda, tulis penyebabnya.',x:'Gudang mitra: ONT fisik 38, catatan mitra 45. Selisih 7 unit, menurut PIC sudah terpasang tetapi belum dicatat. Rusak 2 unit.'},
  tawar:{t:'Menawarkan layanan langsung ke calon pelanggan dan mencatat datanya agar bisa dihubungi tim Starlite.',f:['Foto lokasi rumah atau ruko calon pelanggan','Foto ODP terdekat dari lokasi','Foto suasana penawaran (hindari wajah orang tanpa izin)'],i:'Nama, nomor telepon aktif, alamat atau patokan, paket yang diminati, dan hasil penawaran. Calon pelanggan harus setuju datanya dicatat: centang persetujuan di bawah.',x:'Ibu Sari, 0812xxxx, Jl. Melati 3 no. 12, paket 30 Mbps, hasil: tertarik.'},
  temuan:{t:'Mencatat hal penting di lapangan di luar kegiatan lain: kendala jaringan, ODP rusak, pesaing, keluhan warga.',f:['Foto bukti kondisi (kabel menjuntai, ODP rusak, spanduk pesaing)','Foto yang menunjukkan lokasi (jalan, patokan, nomor tiang)','Foto pendukung dari sudut lain atau jarak dekat'],i:'Satu temuan per poin: apa yang terlihat, di mana, dan dampaknya ke penjualan atau pelanggan.',x:'ODP di Jl. Melati tiang 14 rusak, tutup terbuka. Dampak: 5 calon pelanggan menunda daftar.'}};
 const JABATAN=['Head Of Sales Region','Sales Lead','Assistant Manager sales','Head of Sales IJE','Lain nya'];
@@ -1145,6 +1149,12 @@ function visitBody(v,i){
   if(v.jenis==='odp')return gd+`<div class="g2"><div><label class="f">ID / nama ODP <em>*</em></label><div class="hint">Persis seperti label di kotak ODP.</div>${inp(p+'.odp',v.odp,'text','Contoh: ODP-CLG-FAA/012','maxlength="60"')}</div><div><label class="f">Penilaian <em>*</em></label><div class="hint">Potensial jika masih ada port dan rumah di sekitarnya.</div>${sel(p+'.pot',[['ya','Potensial'],['tidak','Tidak potensial']],v.pot,'Pilih…',1)}</div>
     <div><label class="f">Sisa port <i>opsional</i></label>${inp(p+'.port',v.port,'number','0','min="0" inputmode="numeric"')}</div><div><label class="f">Perkiraan rumah (HP) sekitar <i>opsional</i></label>${inp(p+'.hp',v.hp,'number','0','min="0" inputmode="numeric"')}</div></div>
     ${v.pot==='tidak'?`<label class="f">Alasan tidak potensial <em>*</em></label>${txt(p+'.alasan',v.alasan,'Contoh: port penuh, area sebagian besar ruko kosong')}`:''}${fl}`;
+  if(v.jenis==='ont'){const fi=v.fisik===''||v.fisik==null?null:+v.fisik,ca=v.catatan===''||v.catatan==null?null:+v.catatan,sl=fi!=null&&ca!=null?fi-ca:null;
+    return gd+`<div class="g2"><div><label class="f">Lokasi penyimpanan <em>*</em></label>${sel(p+'.lok',[['gudang','Gudang mitra'],['kantor','Kantor mitra']],v.lok,'Pilih…')}</div><div><label class="f">Nama PIC yang menemani <i>opsional</i></label>${inp(p+'.pic',v.pic,'text','Nama PIC / penjaga gudang','maxlength="80"')}</div>
+    <div><label class="f">ONT hasil hitung fisik (unit) <em>*</em></label><div class="hint">Jumlah yang Anda hitung langsung.</div>${inp(p+'.fisik',v.fisik,'number','0','min="0" inputmode="numeric" data-rr="1"')}</div><div><label class="f">ONT menurut catatan mitra (unit) <em>*</em></label><div class="hint">Jumlah di buku atau sistem stok mitra.</div>${inp(p+'.catatan',v.catatan,'number','0','min="0" inputmode="numeric" data-rr="1"')}</div>
+    <div><label class="f">Kondisi baik <i>opsional</i></label>${inp(p+'.baik',v.baik,'number','0','min="0" inputmode="numeric"')}</div><div><label class="f">Rusak / tidak layak <i>opsional</i></label>${inp(p+'.rusak',v.rusak,'number','0','min="0" inputmode="numeric"')}</div></div>
+    ${sl==null?'':`<div class="note${sl===0?' ok':' warn'}" style="margin-top:10px"><b>${sl===0?'Stok sesuai catatan.':'Selisih '+(sl>0?'+':'')+nf(sl)+' unit'}</b> ${sl===0?'':(sl<0?'Fisik lebih sedikit dari catatan mitra.':'Fisik lebih banyak dari catatan mitra.')+' Tulis penyebabnya di bawah.'}</div>`}
+    <label class="f">${sl?'Penyebab selisih dan catatan':'Catatan'} ${sl?'<em>*</em>':'<i>opsional</i>'}</label><div class="hint">Satu poin per hal: penyebab selisih, ONT terpasang yang belum dicatat, ONT rusak, kebutuhan tambahan stok.</div>${pts(p+'.poin',v.poin,'Contoh: 7 unit sudah terpasang tetapi belum dicatat')}${fl}`}
   if(v.jenis==='tawar')return gd+`<div class="g2"><div><label class="f">Nama calon pelanggan <em>*</em></label>${inp(p+'.nama',v.nama,'text','Nama','maxlength="100"')}</div><div><label class="f">Nomor telepon aktif <em>*</em></label>${inp(p+'.telp',v.telp,'tel','08xxxxxxxxxx','maxlength="20" inputmode="tel"')}</div></div>
     <label class="f">Alamat <i>opsional</i></label>${inp(p+'.alamat',v.alamat,'text','Alamat atau patokan','maxlength="200"')}
     <div class="g2"><div><label class="f">Paket diminati <i>opsional</i></label>${inp(p+'.paket',v.paket,'text','Contoh: 30 Mbps','maxlength="60"')}</div><div><label class="f">Hasil penawaran <em>*</em></label>${sel(p+'.hasil',HASIL,v.hasil,'Pilih…')}</div></div>
@@ -1209,6 +1219,7 @@ function checks(){
     if(x.jenis==='odp'){if(!String(x.odp||'').trim())m.push('ID ODP');if(!x.pot)m.push('penilaian');if(x.pot==='tidak'&&!String(x.alasan||'').trim())m.push('alasan')}
     if(x.jenis==='tawar'){if(!String(x.nama||'').trim())m.push('nama');if(String(x.telp||'').replace(/\D/g,'').length<9)m.push('telepon valid');if(!x.hasil)m.push('hasil');if(!x.setuju)m.push('persetujuan')}
     if(x.jenis==='temuan'&&!P(x.poin))m.push('isi temuan');
+    if(x.jenis==='ont'){if(!x.lok)m.push('lokasi penyimpanan');const fi=String(x.fisik==null?'':x.fisik).trim(),ca=String(x.catatan==null?'':x.catatan).trim();if(fi==='')m.push('ONT hasil hitung fisik');if(ca==='')m.push('ONT menurut catatan mitra');if(fi!==''&&ca!==''&&+fi!==+ca&&!P(x.poin))m.push('penyebab selisih')}
     const f=fb(x.fotos);if(f)m.push(f);if(m.length)vs.push(n+': '+m.join(', '))});e.push(vs);
   const iss=[];if(!R.issue.length&&!R.noIssue)iss.push('Tambah issue atau centang "Tidak ada issue baru"');
   R.issue.forEach((x,i)=>{if(!x.kat||!x.urg||!P(x.poin)||(x.kat==='lain'&&!String(x.lain||'').trim()))iss.push(`Issue ${i+1}: kategori, urgensi, dan detail`)});
@@ -1233,7 +1244,7 @@ function stepKirim(){
     <label class="f">Catatan penutup <i>opsional</i></label>${txt('penutup',R.penutup,'Hal lain yang perlu diketahui atasan')}
     ${phLost()?`<div class="note warn">${phLost()} foto hilang: aplikasi sempat tertutup sebelum foto terunggah dan file foto tidak ditemukan lagi di HP ini. Foto bertanda 'hilang' perlu dihapus lalu diambil ulang.</div>`:''}
     ${pend?`<div class="note warn">${pend} foto belum terunggah. Foto akan diunggah ulang saat laporan dikirim.</div>`:''}
-    ${R.sent.akhir?`<div class="note ok">Laporan lengkap terkirim pukul ${jam(R.sent.akhir)}. Anda masih bisa memperbaiki dan mengirim ulang hari ini.<div style="margin-top:8px"><button type="button" class="btn sec sm" id="bRe">Check-in lagi (sesi baru)</button></div></div>`:''}
+    ${R.sent.akhir?`<div class="note ok">Laporan lengkap terkirim pukul ${jam(R.sent.akhir)}. Anda masih bisa memperbaiki dan mengirim ulang hari ini.<div style="margin-top:8px"><b>Kunjungan hari ini: ${nSesi()}.</b> Dalam satu hari Anda boleh melakukan kunjungan berapa pun, dan dihimbau lebih dari satu kunjungan. Pindah ke mitra atau lokasi berikutnya? Mulai check-in baru.</div><div style="margin-top:8px"><button type="button" class="btn sec sm" id="bRe">Kunjungan berikutnya · check-in lagi</button></div></div>`:''}
     <div class="row" style="margin-top:14px"><button class="btn ok" id="bSend">${R.sent.akhir?'Kirim ulang laporan':'Kirim laporan & check-out'}</button></div></section>`;
 }
 const CST={active:'Aktif','waiting-for-installation':'Menunggu instalasi','waiting-first-payment':'Menunggu pembayaran pertama',suspend:'Isolir','ready-to-dismantle':'Ready to dismantle',dismantling:'Dismantling',dismantled:'Dismantled'};
@@ -1590,6 +1601,7 @@ function tlBring(op){
 /* ---------- 4 & 5. pengingat tindak lanjut jatuh tempo dan check-out ---------- */
 const pxNowMin=()=>{const n=nowWib();return +n.slice(11,13)*60+ +n.slice(14,16)};
 const PX_CO=16*60+30;
+const nSesi=()=>(R&&R.sesi?R.sesi.length:0)+(R&&R.sent&&R.sent.pagi?1:0);
 function remItems(){
   const o=[],today=S.today;
   ((S.open&&S.open.tl)||[]).filter(x=>String(x.status)!=='selesai'&&x.deadline).forEach(x=>{
@@ -1600,6 +1612,7 @@ function remItems(){
   if(R&&R.sent&&R.sent.pagi&&!R.sent.akhir&&pxNowMin()>=PX_CO){
     let left=[];try{checks().forEach((x,i)=>{if(i>=2&&x.length)left.push(STEPS[i][1])})}catch(e){}
     o.push({k:'co',c:'bad',a:'co',t:'Anda belum check-out. Kirim laporan akhir sebelum pulang.'+(left.length?' Belum lengkap: '+left.join(', ')+'.':'')})}
+  if(R&&R.sent&&R.sent.akhir&&nSesi()<2)o.push({k:'ses',c:'info',a:'ses',t:'Baru 1 kunjungan hari ini. Anda dihimbau melakukan lebih dari satu kunjungan per hari: check-in lagi di mitra atau lokasi berikutnya.'});
   if(homeMissing())o.push({k:'home',c:'bad',a:'home',t:'Lokasi rumah belum didaftarkan. Daftarkan saat Anda di rumah, sebelum check-in atau setelah check-out, agar laporan akurat.'});
   if(S.me&&!S.me.ho){const n=pfRows().filter(x=>x.due&&!x.fu.stop).length;if(n)o.push({k:'pf',c:'info',a:'pf',t:`${n} prospek perlu dihubungi lagi.`})}
   return o;
@@ -1785,7 +1798,7 @@ $('app').addEventListener('click',ev=>{
   }
   if(a==='pfdone'||a==='pfstop'){pfAct(b.dataset.k,a==='pfdone'?'done':'stop');return}
   if(a==='perm'){try{Notification.requestPermission().then(()=>remRefresh())}catch(e){}return}
-  if(a==='rgo'){const k=b.dataset.a;if(k==='tl')pxGo(4);else if(k==='co')pxGo(5);else if(k==='home')homeOpen();else if(k==='pf'){S.tab='rw';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='rw'));render();scrollTo(0,0)}return}
+  if(a==='rgo'){const k=b.dataset.a;if(k==='tl')pxGo(4);else if(k==='co')pxGo(5);else if(k==='home')homeOpen();else if(k==='ses')pxGo(5);else if(k==='pf'){S.tab='rw';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='rw'));render();scrollTo(0,0)}return}
   if(!R)return;
   if(a==='sug'){const s=sugList()[+b.dataset.i];if(s&&pxAddPlan(s.t)){save();render()}else toast('Saran ini sudah ada di rencana.');return}
   if(a==='copyplan'){
@@ -1881,7 +1894,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('woPop').hidden)
 /* ---------- bagian bersama dengan dashboard: tampilan laporan, analisis, cetak PDF ---------- */
 const SI_LOK={mitra:'Kantor mitra',lapangan:'Lapangan',ho:'Kantor Head Office Surge',kantor:'Kantor',lain:'Lainnya'};
 const SI_ISS=Object.fromEntries(ISS);
-const SI_VT={join:'Join visit sales mitra',ling:'Visit lingkungan / affiliator',odp:'Cek ODP',tawar:'Penawaran langsung',temuan:'Temuan lapangan'};
+const SI_VT={join:'Join visit sales mitra',ling:'Visit lingkungan / affiliator',odp:'Cek ODP',ont:'Cek stok ONT mitra',tawar:'Penawaran langsung',temuan:'Temuan lapangan'};
 const SI_ITEM={wo:'WO open',wfp:'Waiting first payment',iso:'Isolir (suspend)',rtd:'Ready to dismantle',dis:'Dismantle',reg:'Registrasi & aktivasi baru',akt:'Pelanggan aktif (retensi)',pro:'Prospek & penawaran',odp:'ODP & jaringan',ikr:'IKR & instalasi',lain:'Lainnya'};
 const siJam=s=>{if(!s)return '-';s=String(s);if(/Z$/.test(s))s=new Date(Date.parse(s)+7*36e5).toISOString();return s.length>=16?s.slice(11,16):'-'};
 const siHp=h=>{let x=String(h||'').replace(/\D/g,'');if(x[0]==='0')x='62'+x.slice(1);else if(x[0]==='8')x='62'+x;return x};
@@ -2016,7 +2029,7 @@ function siAnalisis(r){
   const fa=n=>Number(n||0).toLocaleString('id-ID',{maximumFractionDigits:1}),P=[],G=[],join=a=>a.filter(Boolean).join(' · ');
   /* ringkasan: hanya yang ada isinya */
   if(dur!=null&&r.status==='lengkap')G.push(['Durasi kerja',`${Math.floor(dur/60)} jam ${dur%60} menit (${siJam(r.checkin_at)} sampai ${siJam(r.checkout_at)})`]);
-  if(v.length){const t=[['join','join visit'],['ling','lingkungan/affiliator'],['odp','cek ODP'],['tawar','penawaran'],['temuan','temuan']].map(x=>cnt(x[0])?`${x[1]} ${cnt(x[0])}`:'').filter(Boolean);G.push(['Visit lapangan',`${v.length} kegiatan: ${t.join(', ')}`])}
+  if(v.length){const t=[['join','join visit'],['ling','lingkungan/affiliator'],['odp','cek ODP'],['ont','cek stok ONT'],['tawar','penawaran'],['temuan','temuan']].map(x=>cnt(x[0])?`${x[1]} ${cnt(x[0])}`:'').filter(Boolean);G.push(['Visit lapangan',`${v.length} kegiatan: ${t.join(', ')}`])}
   if(km&&kt){const sp=(kt.sepakat||[]).filter(Boolean).length,tm=(kt.temuan||[]).filter(Boolean).length;const t=join([kt.pic?`bertemu ${kt.pic}${kt.jab_pic?' ('+kt.jab_pic+')':''}`:'',tm?`${tm} temuan data`:'',sp?`${sp} kesepakatan`:'',kt.data_sama==='selisih'?'ada selisih data':kt.data_sama==='sama'?'data sesuai':'']);if(t)G.push(['Kantor mitra',t])}
   if(tw.length){const by={};tw.forEach(x=>{const k=x.hasil||'-';by[k]=(by[k]||0)+1});G.push(['Prospek',`${tw.length} prospek: ${Object.keys(by).map(k=>`${by[k]} ${String(k).toLowerCase()}`).join(', ')}`])}
   if(odp.length)G.push(['ODP',`${odp.length} dicek, ${odpY} potensial`]);
@@ -2069,9 +2082,9 @@ function siTlEvents(r){
   if(c.berangkat&&c.berangkat.jam)E.push({t:siJam(c.berangkat.jam),c:'#0891b2',h:'Berangkat ke tempat kerja',d:''});
   if(r.checkin_at)E.push({t:siJam(r.checkin_at),c:'#1d4ed8',h:'Check-in',d:join([SI_LOK[c.lokasi]||'',c.kota||'',r.mitra,r.stasiun])});
   (r.visit||[]).forEach(v=>{
-    const who=v.jenis==='odp'?(v.odp?'ODP '+v.odp+(v.pot==='ya'?' (potensial)':v.pot==='tidak'?' (tidak potensial)':''):''):v.jenis==='tawar'?[v.nama,v.hasil].filter(Boolean).join(' · '):(v.nama||'');
+    const who=v.jenis==='ont'?['Fisik '+(v.fisik==null||v.fisik===''?'-':v.fisik)+' / catatan '+(v.catatan==null||v.catatan===''?'-':v.catatan),v.lok==='kantor'?'kantor':'gudang'].join(' · '):v.jenis==='odp'?(v.odp?'ODP '+v.odp+(v.pot==='ya'?' (potensial)':v.pot==='tidak'?' (tidak potensial)':''):''):v.jenis==='tawar'?[v.nama,v.hasil].filter(Boolean).join(' · '):(v.nama||'');
     const nf2=Array.isArray(v.fotos)?v.fotos.length:0;
-    E.push({t:siJam(v.jam),c:{join:'#0f766e',ling:'#7c3aed',odp:'#d97706',tawar:'#b42318',temuan:'#475569'}[v.jenis]||'#475569',h:SI_VT[v.jenis]||v.jenis||'Visit',d:join([who,nf2?nf2+' foto':''])});
+    E.push({t:siJam(v.jam),c:{join:'#0f766e',ling:'#7c3aed',odp:'#d97706',ont:'#0369a1',tawar:'#b42318',temuan:'#475569'}[v.jenis]||'#475569',h:SI_VT[v.jenis]||v.jenis||'Visit',d:join([who,nf2?nf2+' foto':''])});
   });
   if(r.checkout_at)E.push({t:siJam(r.checkout_at),c:'#15803d',h:'Check-out · laporan dikirim',d:''});
   return E.filter(e=>e.t&&e.t!=='-').sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
@@ -2092,6 +2105,7 @@ function siReport(r,o){
     if(v.jenis==='join')b=kvg([['Sales mitra',dash(v.nama)]])+siPts(v.poin);
     else if(v.jenis==='ling')b=kvg([[esc(v.sub==='affiliator'?'Affiliator':'Lingkungan'),dash(v.nama)]])+siPts(v.poin);
     else if(v.jenis==='odp')b=kvg([['ODP',dash(v.odp)],['Penilaian',v.pot==='ya'?'<span class="si-st ok">Potensial</span>':'<span class="si-st no">Tidak potensial</span>'],['Sisa port',dash(v.port)],['HP sekitar',dash(v.hp)]].concat(v.alasan?[['Alasan',dash(v.alasan)]]:[]));
+    else if(v.jenis==='ont'){const fi=v.fisik===''||v.fisik==null?null:+v.fisik,ca=v.catatan===''||v.catatan==null?null:+v.catatan,sl=fi!=null&&ca!=null?fi-ca:null;b=kvg([['Lokasi',esc(v.lok==='kantor'?'Kantor mitra':'Gudang mitra')],['PIC',dash(v.pic)],['ONT fisik',dash(fi)],['Catatan mitra',dash(ca)],['Selisih',sl==null?'-':`<span class="si-st ${sl===0?'ok':'no'}">${sl>0?'+':''}${sl}</span>`],['Baik / rusak',dash((v.baik===''||v.baik==null?'-':v.baik)+' / '+(v.rusak===''||v.rusak==null?'-':v.rusak))]])+siPts(v.poin)}
     else if(v.jenis==='tawar')b=kvg([['Calon pelanggan',dash(v.nama)],['Telepon',dash(v.telp)],['Alamat',dash(v.alamat)],['Paket',dash(v.paket)],['Hasil penawaran',`<span class="si-st ${v.hasil==='Langsung registrasi'?'ok':'mid'}">${esc(v.hasil||'-')}</span>`]]);
     else b=siPts(v.poin);
     return `<div class="si-vi"><div class="si-vh"><b>${i+1}. ${esc(SI_VT[v.jenis]||v.jenis)}</b><span class="wo-mut">${siJam(v.jam)}${v.geo?` · <a href="https://maps.google.com/?q=${v.geo.lat},${v.geo.lng}" target="_blank" rel="noopener">lokasi</a>`:''}</span></div>${b}${siPhotos(vf(v))}</div>`}).join('')||'<p class="wo-mut">Belum ada kegiatan visit lapangan.</p>';
@@ -2457,7 +2471,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214300000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
+PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214340000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
   manifest:{name:'Daily Report Sales Internal Starlite',short_name:'Daily Report',description:'Laporan harian sales internal Starlite: absensi, briefing, visit, issue, dan evaluasi',
     start_url:'sales.html?'+(T?'t='+encodeURIComponent(T)+'&':'')+'pwa=1',scope:'sales.html',
     icons:[{src:'sales-icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'sales-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'sales-icon-512-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},
@@ -2488,7 +2502,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rpPop').hidden)
 S.dp=S.dp||'7';
 const DKAT={community:'Community case',apps:'Apps issue',network:'Network',mitra:'Internal mitra',lain:'Lainnya'};
 const DKC={community:'#0f766e',apps:'#1d4ed8',network:'#7c3aed',mitra:'#d97706',lain:'#475569'};
-const DVT={join:['Join visit sales mitra','#0f766e'],ling:['Lingkungan / affiliator','#7c3aed'],odp:['Cek ODP','#d97706'],tawar:['Penawaran langsung','#b42318'],temuan:['Temuan lapangan','#475569']};
+const DVT={join:['Join visit sales mitra','#0f766e'],ling:['Lingkungan / affiliator','#7c3aed'],odp:['Cek ODP','#d97706'],ont:['Cek stok ONT mitra','#0369a1'],tawar:['Penawaran langsung','#b42318'],temuan:['Temuan lapangan','#475569']};
 const DHARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 async function loadTeam(force){
   if(S.teamBusy)return;if(!force&&S.team&&Date.now()-(S.teamAt||0)<60000)return;
@@ -2892,7 +2906,7 @@ const TM_JAVA=[[-8.9,105.0],[-5.8,114.8]];
 const TM_MK={in:['#ea8a0c','Check-in, belum check-out'],out:['#15803d','Sudah check-out'],off:['#64748b','Belum check-in (lokasi check-out terakhir)']};
 const TM_AK={in:['#2563eb','Check-in'],visit:['#d97706','Visit'],out:['#15803d','Check-out']};
 const TM_BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const TM_VT={join:'Join visit sales mitra',ling:'Visit lingkungan / affiliator',odp:'Cek ODP',tawar:'Penawaran langsung',temuan:'Temuan lapangan'};
+const TM_VT={join:'Join visit sales mitra',ling:'Visit lingkungan / affiliator',odp:'Cek ODP',ont:'Cek stok ONT mitra',tawar:'Penawaran langsung',temuan:'Temuan lapangan'};
 const tmD3=d=>+d.slice(8)+' '+TM_BLN[+d.slice(5,7)-1];
 const tmGm=g=>'https://maps.google.com/?q='+g.lat+','+g.lng;
 const tmClock=t=>new Date(t+7*36e5).toISOString().slice(11,19);
@@ -3260,7 +3274,7 @@ $('tmX').onclick=tmClose;
 $('tmPop').addEventListener('click',e=>{if(e.target===$('tmPop'))tmClose()});
 
 /* ---------- notifikasi aktivitas petugas lain (tombol lonceng di header) ---------- */
-const NFT={in:['IN','telah check-in','#1d4ed8'],out:['OUT','telah check-out','#15803d'],join:['JV','telah melakukan join visit sales mitra','#0f766e'],ling:['LK','telah melakukan visit lingkungan / affiliator','#7c3aed'],odp:['ODP','telah melakukan cek ODP','#d97706'],tawar:['PN','telah melakukan penawaran langsung','#b42318'],temuan:['TM','telah mencatat temuan lapangan','#475569'],issue:['IS','melaporkan issue mitra','#9f1239']};
+const NFT={in:['IN','telah check-in','#1d4ed8'],out:['OUT','telah check-out','#15803d'],join:['JV','telah melakukan join visit sales mitra','#0f766e'],ling:['LK','telah melakukan visit lingkungan / affiliator','#7c3aed'],odp:['ODP','telah melakukan cek ODP','#d97706'],ont:['ONT','telah menghitung stok ONT mitra','#0369a1'],tawar:['PN','telah melakukan penawaran langsung','#b42318'],temuan:['TM','telah mencatat temuan lapangan','#475569'],issue:['IS','melaporkan issue mitra','#9f1239']};
 const nfSeenKey=()=>'srNfSeen.'+hpK(S.me.h);
 const nfSeen=()=>S.me?(lsGet(nfSeenKey())||''):'';
 const nfText=e=>{const t=NFT[e.t]||['•',e.t,'#475569'];return `${e.n} ${t[1]} pukul ${jam(e.ts)}`};
