@@ -1181,6 +1181,19 @@ html.vo .t1-cd{cursor:default}html.vo .t1-cd:hover{border-color:#dde2e9;box-shad
 .ds-note{background:#fff8e6;border:1px solid #f5dfa4;color:#78350f;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-top:10px;flex:none}
 .ds-day{margin-top:12px;flex:none}.ds-dayh{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin-bottom:6px}.ds-dayh::after{content:'';flex:1;height:1px;background:#e9edf4;order:2}.ds-dayh span{order:1;background:#12306b;color:#fff;border-radius:999px;padding:0 8px;font-size:10px}
 .ds-rep{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;border:1px solid #e9edf4;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;margin-bottom:6px}.ds-rep:hover{border-color:#a9c0f2;background:#f8faff}.ds-repm{flex:1;min-width:0}.ds-repm>b{display:block;font-size:13px}.ds-repm small{display:block;font-size:11.5px;color:#8a93a3;margin-bottom:4px}.ds-repr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.ds-tm{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-rep>em{font-style:normal;font-size:20px;color:#a9b6cc}
+/* garis waktu bertingkat: garis HARI (tebal, biru) -> garis CHECK-IN dalam hari (putus-putus, hijau toska) */
+#siHB .ds-day{position:relative;margin:0 0 0 10px;padding:14px 0 14px 26px;border-left:4px solid #12306b;border-image:linear-gradient(#12306b,#8aa4dc) 1}
+#siHB .ds-dayh{position:relative;font-size:12px;color:#12306b;margin-bottom:10px}
+#siHB .ds-dayh::after{height:2px;background:linear-gradient(90deg,#b8c7e6,transparent)}
+#siHB .ds-dayh::before{content:'';position:absolute;left:-39px;top:50%;z-index:1;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#12306b;border:4px solid #fff;box-shadow:0 0 0 3px #bcd0f5;box-sizing:border-box}
+#siHB .ds-ci{position:relative;margin-left:14px;padding-left:22px;border-left:2px dashed #14b8a6}
+#siHB .ds-ci::before{content:'';position:absolute;left:-44px;top:0;width:44px;height:2px;background:linear-gradient(90deg,#12306b,#14b8a6)}
+#siHB .ds-rep{--k:#64748b;--kb:#fff;position:relative;border:1.5px solid #d3dcec;border-left:5px solid var(--k);background:var(--kb);box-shadow:0 2px 6px rgba(15,27,61,.07)}
+#siHB .ds-rep[data-k=ok]{--k:#16a34a;--kb:#f5fcf7}#siHB .ds-rep[data-k=mid]{--k:#f59e0b;--kb:#fffaf0}#siHB .ds-rep[data-k=no]{--k:#dc2626;--kb:#fff7f6}#siHB .ds-rep[data-k=old]{--k:#7c3aed;--kb:#faf8ff}
+#siHB .ds-rep::before{content:'';position:absolute;left:-34px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--k);border:3px solid #fff;box-shadow:0 0 0 2px var(--k);box-sizing:border-box}
+#siHB .ds-rep::after{content:'';position:absolute;left:-20px;top:50%;width:15px;height:2px;margin-top:-1px;background:#14b8a6}
+#siHB .ds-gap{position:relative;height:34px;margin-bottom:0}#siHB .ds-gap span{position:absolute;left:-23px;top:50%;transform:translate(-50%,-50%);background:#e0f7f4;color:#0f766e;border:1.5px solid #14b8a6;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 0 0 3px #fff}#siHB .ds-gap.no span{background:#f1f5f9;color:#64748b;border-color:#cbd5e1}
+#siHB .ds-rep:hover{border-color:var(--k);box-shadow:0 4px 12px rgba(15,27,61,.14)}
 .ds-hfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-top:16px;padding-top:12px;border-top:1px dashed #e2e8f0;font-size:12px;color:#8a93a3;flex:none}.ds-hfoot .si-rm{margin:0}
 @media(max-width:1100px){.ds-row{grid-template-columns:34px minmax(0,1fr) minmax(0,1.3fr) 104px 96px;grid-auto-flow:row}.ds-row .ds-nums{grid-column:3/4;grid-row:2}.ds-row .ds-act{grid-column:2/6;grid-row:3;flex-direction:row;justify-content:flex-end;gap:10px}.ds-row .ds-state{grid-column:5;grid-row:1}.ds-cols{grid-template-columns:1fr}}
 @media(max-width:900px){.ds-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -8016,9 +8029,9 @@ function siHist(h){
   const td=todayWib();
   $('siHB').innerHTML=`<div class="ds-hsum">${siKpi('Laporan',nf(L.length),`${nf(T.l)} lengkap${T.b?' · '+nf(T.b)+' tidak lengkap':''}`,'#1d4ed8')}${siKpi('Visit',nf(T.v),'kegiatan','#0f766e')}${siKpi('Prospek',nf(T.p),'calon pelanggan','#d97706')}${siKpi('Issue',nf(T.i),'dilaporkan','#b42318')}</div>
     ${!days.has(td)?`<div class="ds-note">Belum ada check-in hari ini (${fmtD(td)}). Laporan sebelumnya ada di bawah.</div>`:''}
-    ${[...days.entries()].map(([d,rs])=>`<div class="ds-day"><div class="ds-dayh">${siDayName(d)}, ${fmtD(d)}${d===td?'<span>Hari ini</span>':''}</div>${rs.map(r=>{const k=(r.checkin||{}).kota||'',ss=r.sesi||[],n=ss.length+1,tag=(i)=>n>1?`<span class="ds-st rv" style="margin-left:6px">Check-in ke-${i}</span>`:'';
-      const old=ss.map((z,i)=>({z,i:i+1})).reverse().map(({z,i})=>`<button type="button" class="ds-rep" data-sio="${esc(r.id)}"><div class="ds-repm"><b>${esc(z.mitra||'-')}${tag(i)}</b><small>${esc(z.stasiun||'-')}</small><small>Isi kunjungan, prospek, dan issue ada di laporan hari ini (buka untuk melihat).</small></div><div class="ds-repr"><span class="ds-tm">${siJam(z.checkin_at)} – ${siJam(z.checkout_at)}</span></div><em aria-hidden="true">›</em></button>`).join('');
-      return `<button type="button" class="ds-rep" data-sio="${esc(r.id)}"><div class="ds-repm"><b>${esc(r.mitra||'-')}${tag(n)}</b><small>${esc(r.stasiun||'-')} · ${esc(SI_LOK[(r.checkin||{}).lokasi]||'-')}${k?' · '+esc(k):''}</small><div class="ds-nums">${siNums(siCounts(r))}</div>${n>1?`<small>Jumlah di atas = total ${nf(n)} check-in hari ini.</small>`:''}</div><div class="ds-repr"><span class="ds-tm">${siJam(r.checkin_at)} – ${siJam(r.checkout_at)}</span><span>${siRepStat(r)}${r.ditinjau_at?' <span class="ds-st rv">Ditinjau</span>':''}</span></div><em aria-hidden="true">›</em></button>`+old}).join('')}</div>`).join('')||'<p class="ds-empty">Petugas ini belum punya laporan dalam 60 hari terakhir.</p>'}
+    ${[...days.entries()].map(([d,rs])=>`<div class="ds-day"><div class="ds-dayh">${siDayName(d)}, ${fmtD(d)}${d===td?'<span>Hari ini</span>':''}</div><div class="ds-ci">${rs.map(r=>{const k=(r.checkin||{}).kota||'',ss=r.sesi||[],n=ss.length+1,gg=q=>{const g=((q||{}).selfie||{}).geo||((q||{}).tempat||{}).geo;return g&&isFinite(+g.lat)&&isFinite(+g.lng)?{lat:+g.lat,lng:+g.lng}:null},gl=ss.map(z=>gg(z.checkin)).concat([gg(r.checkin)]),dj=i=>{if(i<2)return '';const a=gl[i-2],b=gl[i-1];return `<div class="ds-gap${a&&b?'':' no'}" title="Estimasi jarak garis lurus antara check-in ke-${i-1} dan ke-${i}"><span>${a&&b?siKmTxt(siHav(a,b)):'? km'}</span></div>`},kk=r.status==='lengkap'?'ok':siBad(r)?'no':'mid',tag=(i)=>n>1?`<span class="ds-st rv" style="margin-left:6px">Check-in ke-${i}</span>`:'';
+      const old=ss.map((z,i)=>({z,i:i+1})).reverse().map(({z,i})=>`<button type="button" class="ds-rep" data-k="old" data-sio="${esc(r.id)}"><div class="ds-repm"><b>${esc(z.mitra||'-')}${tag(i)}</b><small>${esc(z.stasiun||'-')}</small><small>Isi kunjungan, prospek, dan issue ada di laporan hari ini (buka untuk melihat).</small></div><div class="ds-repr"><span class="ds-tm">${siJam(z.checkin_at)} – ${siJam(z.checkout_at)}</span></div><em aria-hidden="true">›</em></button>${dj(i)}`).join('');
+      return `<button type="button" class="ds-rep" data-k="${kk}" data-sio="${esc(r.id)}"><div class="ds-repm"><b>${esc(r.mitra||'-')}${tag(n)}</b><small>${esc(r.stasiun||'-')} · ${esc(SI_LOK[(r.checkin||{}).lokasi]||'-')}${k?' · '+esc(k):''}</small><div class="ds-nums">${siNums(siCounts(r))}</div>${n>1?`<small>Jumlah di atas = total ${nf(n)} check-in hari ini.</small>`:''}</div><div class="ds-repr"><span class="ds-tm">${siJam(r.checkin_at)} – ${siJam(r.checkout_at)}</span><span>${siRepStat(r)}${r.ditinjau_at?' <span class="ds-st rv">Ditinjau</span>':''}</span></div><em aria-hidden="true">›</em></button>`+dj(n)+old}).join('')}</div></div>`).join('')||'<p class="ds-empty">Petugas ini belum punya laporan dalam 60 hari terakhir.</p>'}
     <div class="ds-hfoot"><span>Petugas sudah tidak aktif atau data uji coba?</span><button type="button" class="si-rm" id="siHRm">Hapus dari daftar</button></div>`;
   $('siHB').querySelectorAll('[data-sio]').forEach(b=>b.onclick=()=>{document.body.appendChild(siPopEl());siPop(b.dataset.sio)});
   $('siHRm').onclick=()=>siRemoveSales(h,x.s.n,$('siHRm'));
@@ -8860,7 +8873,9 @@ function siTlEvents(r){
     E.push({t:siJam(v.jam),c:{join:'#0f766e',ling:'#7c3aed',odp:'#d97706',ont:'#0369a1',tawar:'#b42318',temuan:'#475569'}[v.jenis]||'#475569',h:SI_VT[v.jenis]||v.jenis||'Visit',d:join([who,nf2?nf2+' foto':'']),g:v.geo});
   });
   if(r.checkout_at)E.push({t:siJam(r.checkout_at),c:'#15803d',h:'Check-out · laporan dikirim',d:'',g:((r.checkout||{}).selfie||{}).geo});
-  return E.filter(e=>e.t&&e.t!=='-').sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
+  /* check-in ke-2 dst: garis waktu dimulai dari jam check-in tersebut (kegiatan sesi sebelumnya tidak ikut) */
+  const t0=(r.sesi||[]).length&&r.checkin_at?siJam(r.checkin_at):'';
+  return E.filter(e=>e.t&&e.t!=='-'&&(!t0||t0==='-'||e.t>=t0)).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
 }
 function siTravel(a,b){const x=siJam(a),y=siJam(b);if(x==='-'||y==='-')return '-';const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),m=mm(y)-mm(x);return m<0?'-':m>=60?Math.floor(m/60)+' jam '+(m%60)+' menit':m+' menit'}
 function siTimeline(r){
@@ -11366,7 +11381,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214370000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214430000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */

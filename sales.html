@@ -177,6 +177,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .bar .in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .bar .in .foot{flex:1;min-width:0}
 .hist{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.tlv{position:relative;margin:12px 0 0 10px;padding:0 0 14px 26px;border-left:4px solid #12306b;border-image:linear-gradient(#12306b,#8aa4dc) 1}
+.tlv-d{position:relative;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#12306b;margin:18px 0 10px}
+.tlv-d:first-child{margin-top:0}
+.tlv-d::before{content:'';position:absolute;left:-39px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#12306b;border:4px solid #fff;box-shadow:0 0 0 3px #bcd0f5;box-sizing:border-box;z-index:1}
+.tlv-ci{position:relative;margin-left:14px;padding-left:22px;border-left:2px dashed #14b8a6}
+.tlv-ci::before{content:'';position:absolute;left:-44px;top:0;width:44px;height:2px;background:linear-gradient(90deg,#12306b,#14b8a6)}
+.tlv .hist{--k:#64748b;position:relative;border:1.5px solid #d3dcec;border-left:5px solid var(--k);box-shadow:0 2px 6px rgba(15,27,61,.07);margin-bottom:6px}
+.tlv .hist[data-k=ok]{--k:#16a34a;background:#f5fcf7}.tlv .hist[data-k=mid]{--k:#f59e0b;background:#fffaf0}.tlv .hist[data-k=no]{--k:#dc2626;background:#fff7f6}.tlv .hist[data-k=old]{--k:#7c3aed;background:#faf8ff}
+.tlv .hist::before{content:'';position:absolute;left:-34px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--k);border:3px solid #fff;box-shadow:0 0 0 2px var(--k);box-sizing:border-box}
+.tlv .hist::after{content:'';position:absolute;left:-20px;top:28px;width:15px;height:2px;background:#14b8a6}
+.tlv .hist.clk:hover,.tlv .hist.clk:focus-visible{border-color:var(--k)}
+.tlv-gap{position:relative;height:34px}.tlv-gap span{position:absolute;left:-23px;top:50%;transform:translate(-50%,-50%);background:#e0f7f4;color:#0f766e;border:1.5px solid #14b8a6;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 0 0 3px #fff}.tlv-gap.no span{background:#f1f5f9;color:#64748b;border-color:#cbd5e1}
 .hist .hh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .tw{overflow-x:auto;border:1px solid var(--line2);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -582,10 +594,10 @@ async function demoApi(a,q){
   const D=dGet(),d=todayWib();
   if(a==='sr_init')return {ok:true,today:d,sales:D.sal.slice().sort((x,y)=>x.n.localeCompare(y.n))};
   if(a==='sr_photo'){const id='demo-'+Math.random().toString(36).slice(2,10);try{const P=JSON.parse(lsGet('srDemoPh')||'{}');P[id]=q.th;lsSet('srDemoPh',JSON.stringify(P))}catch(e){}return {ok:true,id}}
-  if(a==='sr_open'){const hp=hpK(q.hp),mine=D.lap.filter(r=>r.hp===hp).sort((x,y)=>x.tanggal<y.tanggal?1:-1);
+  if(a==='sr_open'){const gq=c=>{const g=((c||{}).selfie||{}).geo||((c||{}).tempat||{}).geo;return g&&isFinite(+g.lat)&&isFinite(+g.lng)?{lat:+g.lat,lng:+g.lng}:null};const hp=hpK(q.hp),mine=D.lap.filter(r=>r.hp===hp).sort((x,y)=>x.tanggal<y.tanggal?1:-1);
     const cur=mine.find(r=>r.tanggal===d),last=mine.find(r=>r.tanggal<d);
     return {ok:true,today:d,cur:cur||null,last:last?{tanggal:last.tanggal,target_reg:(last.rencana||{}).target_reg||'',stasiun:last.stasiun,kegiatan:((last.rencana||{}).kegiatan||[]).filter(z=>String(z).trim()),mitra:last.mitra||'',region:last.region||'',lokasi:(last.checkin||{}).lokasi||'',sts:last.sts||[]}:null,issues:D.iss.filter(x=>x.hp===hp&&x.status!=='selesai'),tl:D.tl.filter(x=>x.hp===hp&&x.status!=='selesai'),
-      mine:mine.slice(0,30).map(r=>({id:r.id,tanggal:r.tanggal,mitra:r.mitra,stasiun:r.stasiun,status:r.status,checkin_at:r.checkin_at,checkout_at:r.checkout_at,n_visit:(r.visit||[]).length,n_prospek:(r.visit||[]).filter(v=>v.jenis==='tawar').length,n_issue:(r.issue||[]).length,ditinjau_at:r.ditinjau_at||'',catatan_review:r.catatan_review||''})),
+      mine:mine.slice(0,30).map(r=>({id:r.id,tanggal:r.tanggal,mitra:r.mitra,stasiun:r.stasiun,status:r.status,checkin_at:r.checkin_at,checkout_at:r.checkout_at,n_visit:(r.visit||[]).length,n_prospek:(r.visit||[]).filter(v=>v.jenis==='tawar').length,n_issue:(r.issue||[]).length,ditinjau_at:r.ditinjau_at||'',catatan_review:r.catatan_review||'',ss:(r.sesi||[]).map(z=>({mitra:z.mitra||'',stasiun:z.stasiun||'',ci:z.checkin_at||'',co:z.checkout_at||'',g:gq(z.checkin)})),g:gq(r.checkin)})),
       prospek:mine.flatMap(r=>(r.visit||[]).filter(v=>v.jenis==='tawar').map(v=>({tanggal:r.tanggal,mitra:r.mitra,stasiun:r.stasiun,nama:v.nama,telepon:v.telp,alamat:v.alamat,paket:v.paket,status:v.hasil})))}}
   if(a==='sr_submit'){const r=JSON.parse(JSON.stringify(q.rec)),hp=hpK(r.hp),id=d+'_'+hp,ts=nowWib();
     const i=D.lap.findIndex(x=>x.id===id),old=i>=0?D.lap[i]:null;
@@ -1271,9 +1283,15 @@ function renderRiwayat(skip){
   if(!skip)S.rp={};
   const act=S.match?P.filter(p=>{const x=S.match[prosKey(p)];return x&&x.status==='active'}).length:null;
   $('app').innerHTML=`<section class="card"><h2>Riwayat laporan saya</h2><p class="sub">30 laporan terakhir. Ketuk laporan untuk melihat hasil lengkap beserta analisisnya, sama dengan yang dilihat atasan.</p>
-    ${M.map(r=>`<div class="hist clk" data-rp="${esc(r.id)}" role="button" tabindex="0"><div class="hh"><b>${fmtD(r.tanggal)} · ${esc(r.stasiun)}</b><span class="tag" style="${stCss(r.status,r.tanggal)}">${siRepSt(r.status,r.tanggal).l}</span></div>
-      <div class="foot">${esc(r.mitra)} · masuk ${jam(r.checkin_at)} · pulang ${jam(r.checkout_at)} · ${nf(r.n_visit)} visit · ${nf(r.n_prospek)} prospek · ${nf(r.n_issue)} issue</div>
-      ${r.ditinjau_at?`<div class="note ok" style="margin:6px 0 0">Ditinjau ${fmtD(String(r.ditinjau_at).slice(0,10))}${r.catatan_review?': '+esc(r.catatan_review):''}</div>`:''}<div class="rpl">Lihat laporan lengkap ›</div></div>`).join('')||'<p class="foot">Belum ada laporan.</p>'}</section>
+    ${M.length?`<div class="tlv">${M.map(r=>{const ss=r.ss||[],n=ss.length+1,ck=siRepSt(r.status,r.tanggal),gl=ss.map(z=>z.g||null).concat([r.g||null]),
+        hv=(a,b)=>{const q=Math.PI/180,dl=(b.lat-a.lat)*q,dg=(b.lng-a.lng)*q,x=Math.sin(dl/2)**2+Math.cos(a.lat*q)*Math.cos(b.lat*q)*Math.sin(dg/2)**2;return 2*6371*Math.asin(Math.sqrt(x))},
+        kt=k=>k<1?Math.round(k*1000)+' m':k<10?k.toFixed(1).replace('.',',')+' km':Math.round(k)+' km',
+        gap=i=>{if(i<2)return '';const a=gl[i-2],b=gl[i-1];return `<div class="tlv-gap${a&&b?'':' no'}" title="Estimasi jarak garis lurus antara check-in ke-${i-1} dan ke-${i}"><span>${a&&b?kt(hv(a,b)):'? km'}</span></div>`},
+        ct=i=>n>1?` <span class="tag" style="--c:#6d28d9;--bg2:#f3e8ff">Check-in ke-${i}</span>`:'',
+        old=ss.map((z,i)=>({z,i:i+1})).reverse().map(({z,i})=>`<div class="hist clk" data-k="old" data-rp="${esc(r.id)}" role="button" tabindex="0"><div class="hh"><b>${esc(z.mitra||'-')}${ct(i)}</b></div><div class="foot">${esc(z.stasiun||'-')} · masuk ${jam(z.ci)} · pulang ${jam(z.co)}</div><div class="rpl">Isi kunjungan ada di laporan hari ini ›</div></div>${gap(i)}`).join('');
+      return `<div class="tlv-d">${fmtD(r.tanggal)}</div><div class="tlv-ci"><div class="hist clk" data-k="${ck.k}" data-rp="${esc(r.id)}" role="button" tabindex="0"><div class="hh"><b>${esc(r.stasiun)}${ct(n)}</b><span class="tag" style="${stCss(r.status,r.tanggal)}">${ck.l}</span></div>
+      <div class="foot">${esc(r.mitra)} · masuk ${jam(r.checkin_at)} · pulang ${jam(r.checkout_at)} · ${nf(r.n_visit)} visit · ${nf(r.n_prospek)} prospek · ${nf(r.n_issue)} issue${n>1?' (total '+nf(n)+' check-in)':''}</div>
+      ${r.ditinjau_at?`<div class="note ok" style="margin:6px 0 0">Ditinjau ${fmtD(String(r.ditinjau_at).slice(0,10))}${r.catatan_review?': '+esc(r.catatan_review):''}</div>`:''}<div class="rpl">Lihat laporan lengkap ›</div></div>${gap(n)}${old}</div>`}).join('')}</div>`:'<p class="foot">Belum ada laporan.</p>'}</section>
   ${pipeHtml()}<section class="card"><h2>Prospek saya (${nf(P.length)})</h2><p class="sub">Calon pelanggan dari penawaran langsung${act!=null?` · ${nf(act)} sudah aktif`:''}. Status pelanggan dicocokkan otomatis dari nomor telepon dengan data pelanggan.${S.matchErr?' Pengecekan status sedang belum tersedia.':''}</p>
     ${P.length?`<div class="tw"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Telepon</th><th>Stasiun</th><th>Hasil penawaran</th><th>Status pelanggan</th><th>Tanggal aktif</th></tr></thead><tbody>${P.slice().sort((a,b)=>a.tanggal<b.tanggal?1:-1).map(p=>`<tr><td>${fmtD(p.tanggal)}</td><td>${esc(p.nama)}<div class="foot">${esc(p.alamat||'')}</div></td><td>${esc(String(p.telepon||'').replace(/^'/,''))}</td><td>${esc(p.stasiun)}</td><td>${esc(p.status)}</td>${prosCells(p)}</tr>`).join('')}</tbody></table></div>`:'<p class="foot">Belum ada prospek.</p>'}</section>`;
   if(!skip)matchPros();
@@ -2471,7 +2489,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214370000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
+PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214430000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
   manifest:{name:'Daily Report Sales Internal Starlite',short_name:'Daily Report',description:'Laporan harian sales internal Starlite: absensi, briefing, visit, issue, dan evaluasi',
     start_url:'sales.html?'+(T?'t='+encodeURIComponent(T)+'&':'')+'pwa=1',scope:'sales.html',
     icons:[{src:'sales-icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'sales-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'sales-icon-512-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},
