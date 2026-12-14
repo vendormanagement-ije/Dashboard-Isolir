@@ -2490,7 +2490,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214440000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
+PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214450000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
   manifest:{name:'Daily Report Sales Internal Starlite',short_name:'Daily Report',description:'Laporan harian sales internal Starlite: absensi, briefing, visit, issue, dan evaluasi',
     start_url:'sales.html?'+(T?'t='+encodeURIComponent(T)+'&':'')+'pwa=1',scope:'sales.html',
     icons:[{src:'sales-icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'sales-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'sales-icon-512-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},
@@ -3285,7 +3285,12 @@ function openTm(sid){
   const rs=(S.team||[]).filter(r=>r.sid===sid).sort((a,b)=>a.d<b.d?1:-1);if(!rs.length)return;
   const r0=rs[0];
   $('tmT').textContent=r0.n;$('tmS').textContent=`${r0.j||'-'} · ${rs.length} laporan`;
-  $('tmB').innerHTML=rs.map(r=>`<button type="button" class="d-rr" data-rid="${esc(r.id)}"><div><b>${esc(fmtD(r.d))} · ${DHARI[new Date(r.d+'T00:00:00Z').getUTCDay()]}</b><small>${esc(r.m)} · ${esc(r.s)}${r.kota?' · '+esc(r.kota):''}</small><small>masuk ${jam(r.ci)} · pulang ${jam(r.co)} · ${nf(r.nv)} visit · ${nf((r.iss||[]).length)} issue</small></div><span class="tag" style="${stCss(r.st,r.d)}">${siRepSt(r.st,r.d).l}</span><em aria-hidden="true">›</em></button>`).join('');
+  const hv=(a,b)=>{const q=Math.PI/180,dl=(b.lat-a.lat)*q,dg=(b.lng-a.lng)*q,x=Math.sin(dl/2)**2+Math.cos(a.lat*q)*Math.cos(b.lat*q)*Math.sin(dg/2)**2;return 2*6371*Math.asin(Math.sqrt(x))},kt=k=>k<1?Math.round(k*1000)+' m':k<10?k.toFixed(1).replace('.',',')+' km':Math.round(k)+' km';
+  $('tmB').innerHTML=`<div class="tlv" style="margin-top:4px">${rs.map(r=>{const ss=r.ss||[],n=ss.length+1,ck=siRepSt(r.st,r.d),gl=ss.map(z=>z.g||null).concat([r.g||null]),
+    gap=i=>{if(i<2)return '';const a=gl[i-2],b=gl[i-1];return `<div class="tlv-gap${a&&b?'':' no'}" title="Estimasi jarak garis lurus antara check-in ke-${i-1} dan ke-${i}"><span>${a&&b?kt(hv(a,b)):'? km'}</span></div>`},
+    ct=i=>n>1?` <span class="tag" style="--c:#6d28d9;--bg2:#f3e8ff">Check-in ke-${i}</span>`:'',
+    old=ss.map((z,i)=>({z,i:i+1})).reverse().map(({z,i})=>`<button type="button" class="hist clk" data-k="old" data-rid="${esc(r.id)}" style="width:100%;text-align:left;font:inherit;color:inherit"><div class="hh"><b>${esc(z.m||'-')}${ct(i)}</b></div><div class="foot">${esc(z.s||'-')}${z.kota?' · '+esc(z.kota):''} · masuk ${jam(z.ci)} · pulang ${jam(z.co)}</div></button>${gap(i)}`).join('');
+    return `<div class="tlv-d">${esc(fmtD(r.d))} · ${DHARI[new Date(r.d+'T00:00:00Z').getUTCDay()]}</div><div class="tlv-ci"><button type="button" class="hist clk" data-k="${ck.k}" data-rid="${esc(r.id)}" style="width:100%;text-align:left;font:inherit;color:inherit"><div class="hh"><b>${esc(r.m)}${ct(n)}</b><span class="tag" style="${stCss(r.st,r.d)}">${ck.l}</span></div><div class="foot">${esc(r.s)}${r.kota?' · '+esc(r.kota):''}</div><div class="foot">masuk ${jam(r.ci)} · pulang ${jam(r.co)} · ${nf(r.nv)} visit · ${nf((r.iss||[]).length)} issue${n>1?' (total '+nf(n)+' check-in)':''}</div></button>${gap(n)}${old}</div>`}).join('')}</div>`;
   $('tmB').querySelectorAll('[data-rid]').forEach(b=>b.onclick=()=>openRp(b.dataset.rid,true));
   $('tmPop').hidden=false;document.body.style.overflow='hidden';$('tmB').scrollTop=0;
 }
