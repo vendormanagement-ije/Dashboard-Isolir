@@ -1334,7 +1334,7 @@ $('app').addEventListener('click',ev=>{
   if(b.dataset.delph){const a=getP(R,b.dataset.delph),i=+b.dataset.i;if(!a||!confirm('Hapus foto ini?'))return;const x=a[i];if(x&&x.u){delete S.pend[x.u];idbDel('ph:'+x.u).catch(()=>{})}a.splice(i,1);save();render();return}
   if(b.dataset.cam){if(ev.target.closest('.x'))return;openCam(b.dataset.cam,b.dataset.face,b.dataset.lab);return}
   if(b.dataset.addpt){const a=getP(R,b.dataset.addpt)||[];a.push('');setP(R,b.dataset.addpt,a);save();render();const l=document.querySelectorAll(`[data-b^="${b.dataset.addpt}."]`);if(l.length)l[l.length-1].focus();return}
-  if(b.dataset.del){const a=getP(R,b.dataset.del);if(!a)return;if(['issue','visit','tl'].includes(b.dataset.del)&&!confirm('Hapus entri ini?'))return;a.splice(+b.dataset.i,1);save();render();return}
+  if(b.dataset.del){const a=getP(R,b.dataset.del);if(!a)return;if(['issue','visit','tl'].includes(b.dataset.del)&&!confirm('Hapus entri ini?'))return;if(b.dataset.del==='visit'){const v0=a[+b.dataset.i];if(v0)(R.delV=R.delV||[]).push(v0.eid?'e'+v0.eid:'k'+v0.jenis+'|'+v0.jam)}a.splice(+b.dataset.i,1);save();render();return}
   if(b.dataset.add){const a=getP(R,b.dataset.add),k=b.dataset.add;a.push(k==='wo.prior'?{item:'',tindakan:'',pic:''}:k==='issue'?{kat:'',urg:'',dampak:'',poin:[''],foto:null}:{masalah:'',solusi:'',pic:'',deadline:'',status:'baru'});if(k==='issue')R.noIssue=false;save();render();return}
   if(b.dataset.vt){const v={jenis:b.dataset.vt,jam:nowWib(),poin:[''],fotos:[],eid:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};R.visit.push(v);save();render();
     api('sr_event',{hp:S.me.h,nama:S.me.n,tipe:v.jenis,rid:v.eid}).catch(()=>{});geoOnce(g=>{v.geo=g;save()});setTimeout(()=>{const it=document.querySelectorAll('.item');if(it.length)it[it.length-1].scrollIntoView({behavior:'smooth',block:'start'})},50);return}
@@ -2471,7 +2471,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214340000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
+PWA.init({app:'sales',name:'Daily Report Sales Internal Starlite',buildId:20261214360000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'sls',bottom:88,
   manifest:{name:'Daily Report Sales Internal Starlite',short_name:'Daily Report',description:'Laporan harian sales internal Starlite: absensi, briefing, visit, issue, dan evaluasi',
     start_url:'sales.html?'+(T?'t='+encodeURIComponent(T)+'&':'')+'pwa=1',scope:'sales.html',
     icons:[{src:'sales-icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'sales-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'sales-icon-512-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},

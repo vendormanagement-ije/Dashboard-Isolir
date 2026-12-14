@@ -8016,7 +8016,7 @@ function siHist(h){
   const td=todayWib();
   $('siHB').innerHTML=`<div class="ds-hsum">${siKpi('Laporan',nf(L.length),`${nf(T.l)} lengkap${T.b?' · '+nf(T.b)+' tidak lengkap':''}`,'#1d4ed8')}${siKpi('Visit',nf(T.v),'kegiatan','#0f766e')}${siKpi('Prospek',nf(T.p),'calon pelanggan','#d97706')}${siKpi('Issue',nf(T.i),'dilaporkan','#b42318')}</div>
     ${!days.has(td)?`<div class="ds-note">Belum ada check-in hari ini (${fmtD(td)}). Laporan sebelumnya ada di bawah.</div>`:''}
-    ${[...days.entries()].map(([d,rs])=>`<div class="ds-day"><div class="ds-dayh">${siDayName(d)}, ${fmtD(d)}${d===td?'<span>Hari ini</span>':''}</div>${rs.map(r=>{const k=(r.checkin||{}).kota||'';return `<button type="button" class="ds-rep" data-sio="${esc(r.id)}"><div class="ds-repm"><b>${esc(r.mitra||'-')}</b><small>${esc(r.stasiun||'-')} · ${esc(SI_LOK[(r.checkin||{}).lokasi]||'-')}${k?' · '+esc(k):''}</small><div class="ds-nums">${siNums(siCounts(r))}</div></div><div class="ds-repr"><span class="ds-tm">${siJam(r.checkin_at)} – ${siJam(r.checkout_at)}</span><span>${siRepStat(r)}${r.ditinjau_at?' <span class="ds-st rv">Ditinjau</span>':''}</span></div><em aria-hidden="true">›</em></button>`}).join('')}</div>`).join('')||'<p class="ds-empty">Petugas ini belum punya laporan dalam 60 hari terakhir.</p>'}
+    ${[...days.entries()].map(([d,rs])=>`<div class="ds-day"><div class="ds-dayh">${siDayName(d)}, ${fmtD(d)}${d===td?'<span>Hari ini</span>':''}</div>${rs.map(r=>{const k=(r.checkin||{}).kota||'';return `<button type="button" class="ds-rep" data-sio="${esc(r.id)}"><div class="ds-repm"><b>${esc(r.mitra||'-')}</b><small>${esc(r.stasiun||'-')} · ${esc(SI_LOK[(r.checkin||{}).lokasi]||'-')}${k?' · '+esc(k):''}</small><div class="ds-nums">${siNums(siCounts(r))}</div>${(r.sesi||[]).length?`<small>${nf((r.sesi||[]).length+1)} check-in hari ini. Sebelumnya: ${(r.sesi||[]).map(z=>esc((z.mitra||'-')+(z.stasiun?' · '+z.stasiun:''))+' ('+siJam(z.checkin_at)+' – '+siJam(z.checkout_at)+')').join(', ')}</small>`:''}</div><div class="ds-repr"><span class="ds-tm">${siJam(r.checkin_at)} – ${siJam(r.checkout_at)}</span><span>${siRepStat(r)}${r.ditinjau_at?' <span class="ds-st rv">Ditinjau</span>':''}</span></div><em aria-hidden="true">›</em></button>`}).join('')}</div>`).join('')||'<p class="ds-empty">Petugas ini belum punya laporan dalam 60 hari terakhir.</p>'}
     <div class="ds-hfoot"><span>Petugas sudah tidak aktif atau data uji coba?</span><button type="button" class="si-rm" id="siHRm">Hapus dari daftar</button></div>`;
   $('siHB').querySelectorAll('[data-sio]').forEach(b=>b.onclick=()=>{document.body.appendChild(siPopEl());siPop(b.dataset.sio)});
   $('siHRm').onclick=()=>siRemoveSales(h,x.s.n,$('siHRm'));
@@ -9067,6 +9067,7 @@ function siPop(id){
   $('siPT').textContent=r.nama+(r.jabatan?' ('+r.jabatan+')':'')+' · '+fmtD(r.tanggal);
   $('siPS').innerHTML=`${esc(r.mitra)} · <b>${esc(r.stasiun)}</b> · masuk ${siJam(r.checkin_at)} · pulang ${siJam(r.checkout_at)} · ${siRepSt(r.status,r.tanggal).k==='ok'?'laporan lengkap':siRepSt(r.status,r.tanggal).k==='no'?'laporan tidak lengkap':'baru check-in'}`;
     $('siPB').innerHTML=`<iframe id="siRf" title="Laporan lengkap" scrolling="no" style="width:100%;height:480px;border:0;display:block;flex:none"></iframe>
+    <div id="siRec" data-id="${esc(r.id)}"></div>
     <h4 class="rg-h4">Tinjauan atasan</h4>
     <textarea id="siRv" class="si-rv" maxlength="1000" placeholder="Catatan untuk sales (opsional), tampil di riwayat form sales">${esc(r.catatan_review||'')}</textarea>
     <div class="ctl" style="margin-top:8px"><button id="siRvB" class="xls">${r.ditinjau_at?'Perbarui tinjauan':'Tandai sudah ditinjau'}</button><button id="siRvP" class="xls">Unduh PDF</button></div>
@@ -9099,6 +9100,28 @@ function siPop(id){
     try{const j=await siApi('sr_review',{id:r.id,note:$('siRv').value.trim(),pw});r.ditinjau_at=j.ditinjau_at;r.catatan_review=$('siRv').value.trim();toast('Tinjauan tersimpan');siPop(id);renderSi()}
     catch(e){toast('Gagal menyimpan: '+e.message);b.disabled=false;b.textContent=r.ditinjau_at?'Perbarui tinjauan':'Tandai sudah ditinjau'}};
   el.hidden=false;document.body.style.overflow='hidden';$('siPB').scrollTop=0;
+  siRecLoad(r);
+}
+/* data yang hilang / tertimpa: dicari di riwayat laporan, draf, dan log aktivitas server */
+async function siRecLoad(r){
+  const box=$('siRec');if(!box||!siCfg().url)return;
+  let j;try{j=await siApi('sr_recover',{id:r.id})}catch(e){return}
+  const b=$('siRec');if(!b||b.dataset.id!==r.id)return;
+  const m=j.missing||{},nv=(m.visit||[]).length,ni=(m.issue||[]).length,nt=(m.tl||[]).length,lost=(j.evt||[]).filter(x=>x.hilang);
+  if(!nv&&!ni&&!nt&&!lost.length)return;
+  const vd=v=>{const f=Array.isArray(v.fotos)?v.fotos.length:0,t=[v.nama||v.odp||'',v.hasil||(v.pot==='ya'?'potensial':v.pot==='tidak'?'tidak potensial':''),(v.poin||[]).filter(Boolean).join('; ')].filter(Boolean).join(' · ');return `<div class="si-vi"><div class="si-vh"><b>${esc(SI_VT[v.jenis]||v.jenis||'Visit')}</b><span class="wo-mut">${siJam(v.jam)} · dari ${esc(v._dari||'-')}</span></div>${t?`<p style="margin:4px 0">${esc(t)}</p>`:''}${f?`<span class="wo-mut">${f} foto</span>`:''}</div>`};
+  b.innerHTML=`<h4 class="rg-h4">Data yang bisa dipulihkan</h4>
+    <p class="foot" style="margin:0 0 8px">Ditemukan di riwayat tersimpan atau draf, tetapi tidak ada di laporan ini (kemungkinan tertimpa oleh pengiriman berikutnya).</p>
+    ${(m.visit||[]).map(vd).join('')}
+    ${ni?`<div class="rp-sub">Issue (${ni})</div>${m.issue.map(x=>`<div class="si-vi"><div class="si-vh"><b>${esc(SI_ISS[x.kat]||x.kat)}</b><span class="wo-mut">dari ${esc(x._dari||'-')}</span></div>${siPts(x.poin)}</div>`).join('')}`:''}
+    ${nt?`<div class="rp-sub">Evaluasi (${nt})</div>${m.tl.map(x=>`<div class="si-vi"><div class="si-vh"><b>${esc(x.masalah||'-')}</b><span class="wo-mut">dari ${esc(x._dari||'-')}</span></div><p style="margin:4px 0">${esc(x.solusi||'')} ${x.pic?'· PIC '+esc(x.pic):''}</p></div>`).join('')}`:''}
+    ${lost.length?`<p class="foot">Tercatat di log aktivitas tetapi isinya tidak ditemukan: ${lost.map(x=>esc((SI_VT[x.tipe]||x.tipe)+' '+siJam(x.ts))).join(', ')}. Foto kegiatan ini mungkin masih ada di folder Foto Google Drive.</p>`:''}
+    ${nv+ni+nt?`<div class="ctl" style="margin-top:8px"><button type="button" id="siRecB" class="xls">Pulihkan ke laporan ini</button></div>`:''}`;
+  const bt=$('siRecB');if(bt)bt.onclick=async()=>{
+    const pw=await siDelAuth('Pulihkan data laporan','Data yang ditemukan akan dimasukkan kembali ke laporan ini. Salinan laporan sekarang disimpan dulu di Riwayat Laporan.');if(!pw)return;
+    bt.disabled=true;bt.textContent='Memulihkan…';
+    try{const k=await siApi('sr_restore',{id:r.id,pw});toast('Dipulihkan: '+nf(k.restored.visit)+' kunjungan, '+nf(k.restored.issue)+' issue, '+nf(k.restored.tl)+' evaluasi');SI.data=null;await siLoad(true);renderSi();updateHeader();siPop(r.id)}
+    catch(e){toast('Gagal memulihkan: '+(e.message||e));bt.disabled=false;bt.textContent='Pulihkan ke laporan ini'}};
 }
 function siExport(){
   if(!SI.data){toast('Data belum dimuat');return}
@@ -11341,7 +11364,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214340000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214360000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
