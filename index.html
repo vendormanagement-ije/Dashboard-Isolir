@@ -8568,7 +8568,9 @@ function saIsoAn(C){
   const g2=agB('Umur isolir',SI_AGL.sus,bs,['#15803d','#d97706','#b42318'],L,'bs')+agB('Umur dismantle',SI_AGL.dis,bd,['#15803d','#d97706','#b42318'],L,'bd');
   /* grafik 3: faktor menurut laporan sales */
   const fm=Math.max(1,...FR.map(f=>f[1].length)),FC=['#b42318','#d97706','#7c3aed','#0f766e','#1d4ed8','#be185d','#475569'];
-  const g3=FR.length?FR.map(([k,A],i)=>`<div class="sx-b sx-bw" ${sxA(tpop(k,`${nf(A.length)} penyebutan di ${nf(new Set(A.map(x=>x.m)).size)} mitra`,A))}><span>${esc(k)}</span><span class="sx-tr"><i style="width:${Math.max(3,A.length/fm*100)}%;background:${k===NOEX?'#98a2b3':FC[i%FC.length]}"></i></span><b>${nf(A.length)}</b><small>${nf(new Set(A.map(x=>x.m)).size)} mitra</small></div>`).join(''):'<p class="ds-empty">Belum ada laporan yang menyinggung isolir atau dismantle.</p>';
+  const g3r=FR.map(([k,A],i)=>`<div class="sx-b sx-bw" ${sxA(tpop(k,`${nf(A.length)} penyebutan di ${nf(new Set(A.map(x=>x.m)).size)} mitra`,A))}><span>${esc(k)}</span><span class="sx-tr"><i style="width:${Math.max(3,A.length/fm*100)}%;background:${k===NOEX?'#98a2b3':FC[i%FC.length]}"></i></span><b>${nf(A.length)}</b><small>${nf(new Set(A.map(x=>x.m)).size)} mitra</small></div>`);
+  const g3k=g3r.length>5?sxKey(()=>sxShow('Pengelompokan per issue · semua',nf(g3r.length)+' kelompok',g3r.join(''))):'';
+  const g3=g3r.length?g3r.slice(0,5).join('')+(g3r.length>5?`<p class="sa-ex-b"><button type="button" class="btn sm sec" ${sxA(g3k)}>Lihat ${nf(g3r.length-5)} kelompok lainnya</button></p>`:''):'<p class="ds-empty">Belum ada laporan yang menyinggung isolir atau dismantle.</p>';
   const NX=FM.get(NOEX)||[],TG=new Map();NX.forEach(x=>{const r=saIsi(x.tx),a=TG.get(r[0])||{r,A:[]};a.A.push(x);TG.set(r[0],a)});
   const TL=[...TG.values()].sort((a,b)=>(a.r===SA_ISI_X?1:0)-(b.r===SA_ISI_X?1:0)||b.A.length-a.A.length),tm=Math.max(1,...TL.map(o=>o.A.length));
   const g4=TL.length?`<h3 class="sa-h3">Isi laporan yang belum menyebut penyebab</h3><p class="foot" style="margin:0 0 8px">${nf(NX.length)} penyebutan di ${nf(new Set(NX.map(x=>x.m)).size)} mitra dikelompokkan ulang berdasarkan isi laporannya.</p>`+TL.map(o=>`<div class="sx-b sx-bw" ${sxA(tpop(o.r[0],`${nf(o.A.length)} penyebutan di ${nf(new Set(o.A.map(x=>x.m)).size)} mitra · dikelompokkan dari isi laporan`,o.A))}><span>${esc(o.r[0])}</span><span class="sx-tr"><i style="width:${Math.max(3,o.A.length/tm*100)}%;background:${o.r[2]}"></i></span><b>${nf(o.A.length)}</b><small>${nf(new Set(o.A.map(x=>x.m)).size)} mitra</small></div>`).join(''):'';
@@ -8835,7 +8837,29 @@ function saBindEsc(){
   el.querySelectorAll('[data-saem]').forEach(b=>{b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}};b.onclick=()=>{const o=SA.EM[+b.dataset.saem];if(o)saPopList(o.mitra+' · '+o.reg,o.sta.length+' stasiun · '+o.L.length+' kasus · skor '+o.sk,o.L,saRekBox(o))}});
   const al=$('saAll');if(al)al.onclick=()=>sxShow('Mitra wajib eskalasi dan follow up',nf((SA.EM||[]).length)+' mitra',saEscHtml(true));
 }
-function saView(){
+/* ---------- kartu laporan stok ONT mitra (kegiatan "Cek stok ONT mitra") ---------- */
+function saOnt(C){
+  const V=[];
+  C.reps.forEach(r=>(r.visit||[]).forEach(v=>{if(v.jenis!=='ont')return;
+    const n=x=>x===''||x==null?null:+x,f=n(v.fisik),c=n(v.catatan);
+    V.push({id:r.id,m:r.mitra||'-',s:r.stasiun||'',tgl:r.tanggal,jam:String(v.jam||''),f,c,sl:f!=null&&c!=null?f-c:null,baik:n(v.baik),rusak:n(v.rusak),lok:v.lok==='kantor'?'Kantor mitra':'Gudang mitra',sales:r.nama||'-',pic:v.pic||'',
+      ph:(Array.isArray(v.fotos)?v.fotos:[(v.foto||{}).a,(v.foto||{}).b]).filter(x=>x&&x.id),sb:Array.isArray(v.poin)?v.poin.filter(Boolean).join('; '):String(v.poin||'')})}));
+  const ttl='Laporan Stock ONT Mitra';
+  if(!V.length)return sxSec(ttl,'Hasil kegiatan "Cek stok ONT mitra" saat kunjungan.',`<p class="ds-empty">Belum ada pengecekan stok ONT pada periode ini.</p>`);
+  const by=new Map();V.forEach(x=>{const k=x.m+'|'+x.s;let o=by.get(k);if(!o)by.set(k,o={m:x.m,s:x.s,H:[]});o.H.push(x)});
+  const M=[...by.values()].map(o=>{o.H.sort((a,b)=>(a.tgl+a.jam<b.tgl+b.jam)?1:-1);o.l=o.H[0];return o}).sort((a,b)=>(a.l.tgl+a.l.jam<b.l.tgl+b.l.jam)?1:-1);
+  const sl=x=>x.sl==null?'-':`<span class="si-st ${x.sl===0?'ok':'no'}">${x.sl>0?'+':''}${x.sl}</span>`,v0=x=>x==null?'-':nf(x);
+  const th=(a,cap)=>a.slice(0,3).map((f,i)=>saThumb(f,cap+' · foto '+(i+1),40)).join('');
+  const histT=o=>sxTbl(['Tanggal','Sales','Lokasi','~Fisik','~Catatan','~Baik / rusak','Penyebab selisih','Foto'],o.H.map(x=>`<tr><td>${esc(fmtD(x.tgl))}<small class="sa-sm">${esc(siJam(x.jam))}</small></td><td>${esc(x.sales)}${x.pic?`<small class="sa-sm">PIC ${esc(x.pic)}</small>`:''}</td><td>${esc(x.lok)}</td><td class="c">${v0(x.f)}</td><td class="c">${v0(x.c)}</td><td class="c">${v0(x.baik)} / ${v0(x.rusak)}</td><td>${x.sb?esc(x.sb):'<span class="sa-sm">-</span>'}</td><td style="min-width:130px"><div style="display:flex;gap:4px;flex-wrap:wrap">${th(x.ph,x.m)}</div></td></tr>`));
+  const pop=o=>sxKey(()=>sxShow(o.m+(o.s?' · '+o.s:''),`${nf(o.H.length)} pengecekan stok ONT`,histT(o)));
+  const row=o=>{const x=o.l;return `<tr ${sxA(pop(o))}><td><b>${esc(o.m)}</b><small class="sa-sm">${esc(o.s)} · ${esc(x.lok)}</small></td><td class="c">${v0(x.f)}</td><td class="c">${v0(x.c)}</td><td class="c">${v0(x.baik)} / ${v0(x.rusak)}</td><td>${esc(fmtD(x.tgl))}<small class="sa-sm">${esc(x.sales)}</small></td><td style="min-width:130px"><div style="display:flex;gap:4px;flex-wrap:wrap">${th(x.ph,o.m)}</div></td></tr>`};
+  const head=['Mitra · stasiun','~Fisik','~Catatan mitra','~Baik / rusak','Pengecekan terakhir','Foto'];
+  const nSl=M.filter(o=>o.l.sl).length,tF=M.reduce((t,o)=>t+(o.l.f||0),0),tC=M.reduce((t,o)=>t+(o.l.c||0),0),tR=M.reduce((t,o)=>t+(o.l.rusak||0),0);
+  const kAll=sxKey(()=>sxShow(ttl+' · semua mitra',nf(M.length)+' mitra',sxTbl(head,M.map(row))));
+  const chips=`<div class="sa-kcs">${sxChip('pengecekan',V.length,'#0369a1')}${sxChip('mitra dicek',M.length,'#1d4ed8')}${sxChip('ONT rusak (cek terakhir)',tR,'#d97706')}</div>`;
+  const sum=`<p class="foot">Total pada pengecekan terakhir tiap mitra: fisik <b>${nf(tF)}</b> · catatan mitra <b>${nf(tC)}</b> · selisih <b>${tF-tC>0?'+':''}${nf(tF-tC)}</b>. Klik baris untuk riwayat pengecekan, foto, dan penyebab selisih.</p>`;
+  return sxSec(ttl,'Hasil kegiatan "Cek stok ONT mitra" saat kunjungan ('+esc(fmtD(C.from))+' – '+esc(fmtD(C.day))+').',chips+sum+sxTbl(head,M.slice(0,10).map(row))+(M.length>10?`<p class="sa-ex-b"><button type="button" class="btn sm sec" ${sxA(kAll)}>Lihat semua ${nf(M.length)} mitra</button></p>`:''));
+}function saView(){
   const C=siCalc(saPer()),items=saItems(C),G=saGroups(items),E=saEscal(items,C);SA.I=items;SA.E=E;
   const REG=[...new Set(items.map(x=>x.reg))].sort((a,b)=>a.localeCompare(b,'id'));
   const nIs=items.filter(x=>x.type==='Issue').length,nTm=items.length-nIs,nFt=items.filter(x=>x.fotos.length).length;
@@ -8860,10 +8884,11 @@ function saView(){
   const EM=saEscMitra(E);SA.EM=EM;SA.pk={n:G.length,rk:()=>rkL(999),exp:()=>grpL.join('')};
   const esc2=`<div class="sa-sq"><input type="search" id="saQ" placeholder="Cari mitra atau stasiun…" value="${esc(SA.q||'')}" aria-label="Cari mitra atau stasiun"><select id="saRg" aria-label="Filter region"><option value="">Semua region</option>${[...new Set(EM.map(o=>o.reg))].filter(Boolean).sort().map(r=>`<option value="${esc(r)}"${SA.rg===r?' selected':''}>${esc(r)}</option>`).join('')}</select></div><div id="saEsc">${saEscHtml()}</div>`;
 
-  const xS=saSepakat(C),xT=saTren(C),xI=saIsoAn(C);
+  const xS=saSepakat(C),xT=saTren(C),xI=saIsoAn(C);const xO=saOnt(C);
   return `${tiles}
     <section class="card rg-sec ds-sec"><div class="lg-hd"><div><h2>Kelompok issue &amp; temuan</h2><p>Dikelompokkan otomatis dari isi laporan. Klik judul kelompok, foto, atau nama mitra untuk melihat detail dan foto bukti.</p></div></div>${G.length?`<div class="sa-gs">${grp}</div>`:'<p class="ds-empty">Belum ada issue atau temuan pada periode ini.</p>'}</section>
     <section class="card rg-sec ds-sec"><div class="lg-hd"><div><h2>Issue &amp; temuan per regional</h2><p>Tiga masalah terbesar di tiap regional. Klik nama regional atau baris masalah untuk melihat kasus, mitra, dan foto.</p></div></div>${regT}</section>
+    ${xO}
     ${xI}
     <section class="card rg-sec ds-sec"><div class="lg-hd"><div><h2>Mitra wajib eskalasi dan follow up</h2></div></div>${esc2}</section>${xS}${xT}`;
 }
@@ -8875,7 +8900,7 @@ function renderSa(){
     ${ok?`<div class="sa-pb">${trSeg('saper',[['all','Semua'],['7','7 hari'],['14','14 hari'],['30','30 hari']],saPer())}</div>`:''}
     ${SI.need||SI.err?`<p class="note"><b>Data belum bisa dimuat.</b> ${esc(SI.err||'Masukkan ADMIN_KEY di menu Daily Report Internal Sales Starlite FTTH (Pengaturan), lalu buka menu ini lagi.')}</p>`:''}
     ${ok?saView():(SI.err||SI.need?'':'<section class="card"><p class="wo-mut">Memuat laporan sales internal…</p></section>')}`;
-  window.scrollTo(0,y);siHomeBind(el);
+  window.scrollTo(0,y);
   const sc=(s,fn)=>el.querySelectorAll(s).forEach(fn);
   sc('[data-saper]',b=>b.onclick=()=>{SA.per=b.dataset.saper;SA.tlAll=false;SA.isAll=false;renderSa();updateHeader()});
   const rk=$('saRk');if(rk)rk.onclick=()=>sxShow('Semua kelompok issue & temuan',nf(SA.pk.n)+' kelompok','<ol class="sa-rk">'+SA.pk.rk()+'</ol>');
@@ -11421,7 +11446,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214510000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214550000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
