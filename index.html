@@ -7567,7 +7567,7 @@ const SI_DEF='https://script.google.com/macros/s/AKfycbxaak82utIbXtR_U9EqeYqz_ya
 /*CORE-BEGIN*/const SI_LOK={mitra:'Kantor mitra',lapangan:'Lapangan',ho:'Kantor Head Office Surge',kantor:'Kantor',lain:'Lainnya'};/*CORE-END*/
 const SI_KEY='9b56a213a8804a0d8e1af64c814e14ea';
 const siCfg=()=>{let c=null;try{c=JSON.parse(localStorage.getItem('siCfg')||'null')}catch(e){}return {url:(c&&c.url)||SI_DEF||'',key:(c&&c.key)||SI_KEY||''}};
-/*CORE-BEGIN*/const SI_ISS={community:'Community case',apps:'Apps issue',network:'Network',mitra:'Internal mitra',sdm:'Kekurangan tim sales & IKR',area:'Area belum siap (RFS) & terbatas',promosi:'Kekurangan material promosi',kompetitor:'Persaingan dengan pesaing & RT/RW net',insentif:'Insentif sales belum cair',infra:'ODP & kabel rusak / tidak rapi',lapangan:'Potensi rendah & kendala lapangan',lain:'Lainnya'};
+/*CORE-BEGIN*/const SI_ISS={community:'Community case',apps:'Apps issue',network:'Network',mitra:'Internal mitra',sdm:'Kekurangan tim sales & IKR',area:'Area belum siap (RFS) & terbatas',promosi:'Kekurangan material promosi',kompetitor:'Persaingan dengan pesaing & RT/RW net',insentif:'Insentif sales belum cair',infra:'Vandalisme jaringan',lapangan:'Potensi rendah & kendala lapangan',lain:'Lainnya'};
 const SI_VT={join:'Join visit sales mitra',ling:'Visit lingkungan / affiliator',odp:'Cek ODP',ont:'Cek stok ONT mitra',tawar:'Penawaran langsung',temuan:'Temuan lapangan'};
 const SI_ITEM={wo:'WO open',wfp:'Waiting first payment',iso:'Isolir (suspend)',rtd:'Ready to dismantle',dis:'Dismantle',reg:'Registrasi & aktivasi baru',akt:'Pelanggan aktif (retensi)',pro:'Prospek & penawaran',odp:'ODP & jaringan',ikr:'IKR & instalasi',lain:'Lainnya'};
 const siJam=s=>{if(!s)return '-';s=String(s);if(/Z$/.test(s))s=new Date(Date.parse(s)+7*36e5).toISOString();return s.length>=16?s.slice(11,16):'-'};
@@ -8667,7 +8667,7 @@ function saEscMitra(E){
 const SA_G=[
   ['gangguan','Gangguan layanan & jaringan',/gangguan|\bdown\b|mati|putus|lemot|lambat|intermittent|trouble|redaman|\blos\b|no internet|tidak bisa konek|tidak ada sinyal|tidak nyala|tpi no inet/i,'Koordinasi NOC dan teknisi; pastikan tiket gangguan dibuat dan dipantau sampai selesai.',1],
   ['odpfull','ODP penuh / port tidak tersedia',/penuh|port habis|tidak ada port|port 0|sisa port\s*0|kapasitas|\bfull\b/i,'Evaluasi kapasitas ODP dan ajukan penambahan atau migrasi port.',1],
-  ['odprusak','ODP & kabel rusak / tidak rapi',/label|rusak|kabel|tiang|odp.{0,20}(hilang|miring|terbuka|salah|tidak sesuai|tidak terkoneksi)|jalur|splitter|drop ?core|tidak rapi|tidak rapih|vandal|semut|ring pengaman|box/i,'Minta mitra memperbaiki fisik atau label dan kirim foto sesudah perbaikan.',0],
+  ['odprusak','Vandalisme jaringan',/label|rusak|kabel|tiang|odp.{0,20}(hilang|miring|terbuka|salah|tidak sesuai|tidak terkoneksi)|jalur|splitter|drop ?core|tidak rapi|tidak rapih|vandal|semut|ring pengaman|box/i,'Minta mitra memperbaiki fisik atau label dan kirim foto sesudah perbaikan.',0],
   ['data','Data pelanggan & koordinat salah',/koordinat|alamat|titik|tidak ditemukan|salah (input|data|nomor|titik)|data (tidak|salah)|duplikat|nomor (hp|telepon|wa)/i,'Validasi data WO bersama mitra sebelum penjadwalan, lalu koreksi di sistem.',0],
   ['wo','Pemasangan lambat / belum aktif',/\bwo\b|instalasi|pemasangan|pasang|jadwal|antre|pending|teknisi|belum (dipasang|diinstal|install)|reschedule|aktifasi|aktivasi|belum aktif/i,'Percepat WO yang tertahan; tetapkan PIC dan tanggal target pemasangan.',0],
   ['bayar','Kendala pembayaran & tagihan',/bayar|payment|tagihan|isolir|invoice|\bwfp\b/i,'Dorong pembayaran pertama dan cek kendala tagihan bersama tim terkait.',0],
@@ -8677,7 +8677,9 @@ const SA_G=[
   ['sdm','Kekurangan tim sales & IKR',/kurang(nya)?\s+(tim|team|sales|man ?power)|penambahan\s+(tim|team|sales|man ?power)|add tim|perlu(nya)? (penambahan|tambah)|perbanyak|merangkap|belum ada sales|hanya (ada )?1|recruit|candidat|kandidat|coaching|belum (ber)?pengalaman|sales representatif|tumpang tindih|area (sales )?(yang )?sama|rebutan/i,'Susun rencana penambahan atau pendampingan tim sales dan IKR bersama mitra.',0],
   ['insentif','Insentif sales belum cair',/donasi|insentif|komisi|belum cair|\bcair\b|\bfee\b|bonus|tidak semangat/i,'Cek status pencairan insentif ke mitra dan beri kepastian jadwal ke sales.',0],
   ['promosi','Kekurangan material promosi',/banner|media promosi|bahan hc|\bhc\b|brosur|spanduk|material/i,'Penuhi kebutuhan material promosi dan bahan HC di stasiun terkait.',0],
-  ['area','Area belum siap (RFS) & terbatas',/\brfs\b|expand|ekspansi|area (terbatas|baru|kurang)|relokasi|tumpang tindih|bloking|pembangunan|\bodc\b|take ?over|migrasi|\bolt\b|drm|stasiun baru/i,'Percepat RFS atau ekspansi area dan rapikan pembagian wilayah sales.',0],
+  ['olt','Issue OLT',/\bolt\b|\bdrm\b/i,'Koordinasi dengan tim jaringan dan mitra soal kondisi, pemindahan, atau kapasitas OLT.',0],
+  ['permit','Issue Permit',/permit|izin|ijin|perizinan|perijinan|\bimb\b|pemda|\bdinas\b|\bpln\b|sewa tiang|\brow\b|galian|\bpjp\b/i,'Percepat pengurusan permit dan izin bersama mitra dan pihak terkait.',0],
+  ['expand','Proses Expand',/expand|ekspansi|\brfs\b|\bodc\b|pembangun|bangun|area (baru|terbatas|belum siap)|stasiun baru|odp baru|penambahan odp|build/i,'Percepat proses expand dan RFS area, lalu kabari sales soal jadwalnya.',0],
   ['lapangan','Potensi rendah & kendala lapangan',/hujan|cuaca|rumah kosong|lansia|penghuni|trauma|potensi|paralel|capel|berpikir|belum berminat|monitoring|\bto\b/i,'Sesuaikan jadwal dan sasaran kunjungan dengan kondisi lapangan dan potensi area.',0],
   ['mitra','Kinerja mitra kurang',/mitra|\bikr\b|vendor|target|tidak aktif|\bsdm\b|personel|pelatihan/i,'Bahas di evaluasi mitra dan susun rencana pendampingan.',0],
   ['lain','Lainnya',/./,'Tinjau manual dan kelompokkan ulang bila ada yang berulang.',0]
@@ -8704,10 +8706,13 @@ const SA_P=[
   ['wo',/\bwo\b|instalasi|pemasangan|pasang|jadwal|antre|pending|teknisi|reschedule|aktifasi|aktivasi|belum aktif/i],
   ['mitra',/mitra|\bikr\b|vendor|target|tidak aktif|\bsdm\b|personel|pelatihan/i]
 ];
+/* isian yang dulu masuk "Area belum siap (RFS) & terbatas" dipecah ke Issue OLT, Issue Permit, Proses Expand; yang tidak cocok masuk Lainnya */
+function saAreaSub(tx){for(const k of ['permit','olt','expand']){if(SA_GM[k][2].test(tx||''))return k}return 'lain'}
 function saGrp(it){
-  if(it.kat&&SA_KAT[it.kat]&&!['mitra','network','apps','community'].includes(it.kat))return SA_KAT[it.kat];
-  for(const [k,re] of SA_P){if(re.test(it.tx))return k}
-  return SA_KAT[it.kat]||'lain';
+  const fx=k=>k==='area'?saAreaSub(it.tx):k;
+  if(it.kat&&SA_KAT[it.kat]&&!['mitra','network','apps','community'].includes(it.kat))return fx(SA_KAT[it.kat]);
+  for(const [k,re] of SA_P){if(re.test(it.tx))return fx(k)}
+  return fx(SA_KAT[it.kat]||'lain');
 }
 const saFt=a=>{const o=[];(Array.isArray(a)?a:[a]).forEach(f=>{if(!f)return;if(typeof f==='string'){if(f.length>8)o.push({id:f});return}if(f.id)o.push(f)});return o};
 function saItems(C){
@@ -11446,7 +11451,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214570000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214590000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
