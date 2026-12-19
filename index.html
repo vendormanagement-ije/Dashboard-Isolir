@@ -7567,7 +7567,7 @@ const SI_DEF='https://script.google.com/macros/s/AKfycbxaak82utIbXtR_U9EqeYqz_ya
 /*CORE-BEGIN*/const SI_LOK={mitra:'Kantor mitra',lapangan:'Lapangan',ho:'Kantor Head Office Surge',kantor:'Kantor',lain:'Lainnya'};/*CORE-END*/
 const SI_KEY='9b56a213a8804a0d8e1af64c814e14ea';
 const siCfg=()=>{let c=null;try{c=JSON.parse(localStorage.getItem('siCfg')||'null')}catch(e){}return {url:(c&&c.url)||SI_DEF||'',key:(c&&c.key)||SI_KEY||''}};
-/*CORE-BEGIN*/const SI_ISS={community:'Community case',apps:'Apps issue',network:'Network',mitra:'Internal mitra',sdm:'Kekurangan tim sales & IKR',area:'Area belum siap (RFS) & terbatas',promosi:'Kekurangan material promosi',kompetitor:'Persaingan dengan pesaing & RT/RW net',insentif:'Insentif sales belum cair',infra:'Vandalisme jaringan',lapangan:'Area tidak potensial',cuaca:'Kendala Cuaca',lain:'Lainnya'};
+/*CORE-BEGIN*/const SI_ISS={community:'Community case',apps:'Apps issue',network:'Network',mitra:'Internal mitra',sdm:'Kekurangan tim sales & IKR',area:'Area belum siap (RFS) & terbatas',promosi:'Kekurangan material promosi',kompetitor:'Persaingan dengan pesaing & RT/RW net',insentif:'Insentif sales belum cair',infra:'Vandalisme jaringan',lapangan:'Area tidak potensial',cuaca:'Kendala Cuaca',rfs:'Belum RFS',lain:'Lainnya'};
 const SI_VT={join:'Join visit sales mitra',ling:'Visit lingkungan / affiliator',odp:'Cek ODP',ont:'Cek stok ONT mitra',tawar:'Penawaran langsung',temuan:'Temuan lapangan'};
 const SI_ITEM={wo:'WO open',wfp:'Waiting first payment',iso:'Isolir (suspend)',rtd:'Ready to dismantle',dis:'Dismantle',reg:'Registrasi & aktivasi baru',akt:'Pelanggan aktif (retensi)',pro:'Prospek & penawaran',odp:'ODP & jaringan',ikr:'IKR & instalasi',lain:'Lainnya'};
 const siJam=s=>{if(!s)return '-';s=String(s);if(/Z$/.test(s))s=new Date(Date.parse(s)+7*36e5).toISOString();return s.length>=16?s.slice(11,16):'-'};
@@ -8681,12 +8681,13 @@ const SA_G=[
   ['permit','Issue Permit',/permit|izin|ijin|perizinan|perijinan|\bimb\b|pemda|\bdinas\b|\bpln\b|sewa tiang|\brow\b|galian|\bpjp\b/i,'Percepat pengurusan permit dan izin bersama mitra dan pihak terkait.',0],
   ['expand','Proses Expand',/expand|ekspansi|\brfs\b|\bodc\b|pembangun|bangun|area (baru|terbatas|belum siap)|stasiun baru|odp baru|penambahan odp|build/i,'Percepat proses expand dan RFS area, lalu kabari sales soal jadwalnya.',0],
   ['cuaca','Kendala Cuaca',/hujan|cuaca|banjir|gerimis|mendung|petir|badai|angin kencang|longsor|musim hujan|becek|licin/i,'Atur ulang jadwal kunjungan dan pemasangan sesuai cuaca, serta siapkan perlengkapan lapangan.',0],
+  ['rfs','Belum RFS',/belum\s+(di\s?)?rfs|belum siap|butuh.{0,20}(rfs|expan|ekspan)|(rfs|expan\w*).{0,20}butuh|dibutuhkan expand/i,'Percepat RFS area yang belum siap, lalu kabari sales dan mitra soal jadwalnya.',0],
   ['lapangan','Area tidak potensial',/rumah kosong|lansia|penghuni|trauma|potensi|paralel|capel|berpikir|belum berminat|monitoring|\bto\b/i,'Sesuaikan jadwal dan sasaran kunjungan dengan kondisi lapangan dan potensi area.',0],
   ['mitra','Kinerja mitra kurang',/mitra|\bikr\b|vendor|target|tidak aktif|\bsdm\b|personel|pelatihan/i,'Bahas di evaluasi mitra dan susun rencana pendampingan.',0],
   ['lain','Lainnya',/./,'Tinjau manual dan kelompokkan ulang bila ada yang berulang.',0]
 ];
 /* kategori baru di form issue langsung dipetakan ke kelompok analisis */
-const SA_KAT={network:'gangguan',apps:'app',community:'komplain',mitra:'mitra',sdm:'sdm',area:'area',promosi:'promosi',kompetitor:'pesaing',insentif:'insentif',infra:'odprusak',lapangan:'lapangan',cuaca:'cuaca'};
+const SA_KAT={network:'gangguan',apps:'app',community:'komplain',mitra:'mitra',sdm:'sdm',area:'area',promosi:'promosi',kompetitor:'pesaing',insentif:'insentif',infra:'odprusak',lapangan:'lapangan',cuaca:'cuaca',rfs:'rfs'};
 const SA_GM=Object.fromEntries(SA_G.map(g=>[g[0],g]));
 /* aturan pengelompokan (urutan = prioritas); kata kunci khusus ditaruh di atas */
 const SA_P=[
@@ -8711,6 +8712,7 @@ function saAreaSub(tx){for(const k of ['permit','olt','expand']){if(SA_GM[k][2].
 function saGrp(it){
   const fx=k=>k==='area'?saAreaSub(it.tx):k;
   if(SA_GM.cuaca[2].test(it.tx||''))return 'cuaca';
+  if(SA_GM.rfs[2].test(it.tx||''))return 'rfs';
   if(it.kat&&SA_KAT[it.kat]&&!['mitra','network','apps','community'].includes(it.kat))return fx(SA_KAT[it.kat]);
   for(const [k,re] of SA_P){if(re.test(it.tx))return fx(k)}
   return fx(SA_KAT[it.kat]||'lain');
@@ -11452,7 +11454,7 @@ const PWA=(function(){
   return {init,install,help,dataLoaded,tick,load:{start:ldStart,set:ldSet,done:ldDone},state:()=>({bip:!!ST.bip,standalone:standalone(),isIOS,isAndroid,s0:ST.s0,latest:ST.latest,showing:ST.showing}),_st:ST};
 })();
 
-PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214610000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
+PWA.init({app:'dashboard',name:'Dashboard Analisa Homeconnect',buildId:20261214620000,stampUrl:'https://data.110-239-85-120.sslip.io/stamp.json',stampKey:'isolir',
   refreshData:()=>typeof loadLive==='function'?loadLive(true):location.reload(),
   busy:()=>!!document.querySelector('.mback:not([hidden])')});
 /* ===== Pemuatan data (versi mandiri untuk GitHub Pages) ===== */
